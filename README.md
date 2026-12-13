@@ -10,6 +10,10 @@ Le programme Windows est dans le dossier [`telecharger`](telecharger/). Double-c
 
 Le programme vérifie au démarrage s'il existe une nouvelle version dans ce dépôt (`version.json`), et le bouton « Mettre à jour » fait la même vérification à la demande. Sans connexion, il garde la dernière version installée.
 
-## Source
+## Sources et calculs
 
-Ranges d'après Preflop Wizard, « MTT Preflop Strategy » (septembre 2026). Valeurs approximatives, à utiliser pour étudier hors des tables.
+- Ouvertures à 100, 50 et 40 bb : Preflop Wizard, « MTT Preflop Strategy » (septembre 2026).
+- Tapis ou coucher à 20, 15 et 10 bb : équilibre de Nash calculé (9 joueurs, tapis égaux, ante de grosse blinde, chip EV, sans ICM, relances multiples ignorées), comparé à Preflop Wizard et PokerExplore.
+- Pourcentages de victoire : simulation, 30 000 donnes par main contre une main au hasard et contre les 10 % meilleures mains ; matrice main contre main à 12 000 donnes par paire.
+
+À utiliser pour étudier, hors des tables.
