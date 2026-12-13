@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='2.1.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.2.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -207,6 +207,15 @@ details.more p{margin:8px 0}
 .by b{white-space:nowrap}
 .mgrid{max-width:420px}
 @media(max-width:600px){.tabs button{padding:0 10px;font-size:14px}.clbl{min-width:72px}}
+
+.tbl{margin:0 0 12px}
+.tbl svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px}
+.tlg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:0;font-size:13px}
+.tlg span{display:inline-flex;align-items:center;gap:6px}
+.tlg .d{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #bfe8c9}
+.tlg .p{background:#06301a;border-color:#3f6b50}.tlg .m{background:#f2c230;border-color:#fff}.tlg .b{background:#2f8f58}
+.felt .tlg{color:#fff}
+#v-tab .tlg{color:var(--soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -215,7 +224,7 @@ details.more p{margin:8px 0}
 <header class="band top"><div class="inner">
 <div class="upd" id="upd" hidden><span class="v" id="updVer"></span><button id="updBtn">Mettre à jour</button><span id="updMsg" role="status"></span></div>
 <h1>Ranges MTT</h1>
-<p>Les mains à jouer avant le flop selon ta position et ton tapis, pour des tournois à 9 joueurs avec antes. À utiliser pour étudier, hors des tables.</p>
+<p>Les mains à jouer avant le flop selon ta position et ton tapis, pour des tournois à 9 ou 6 joueurs avec antes. À utiliser pour étudier, hors des tables.</p>
 <div class="tabs" role="tablist">
 <button role="tab" data-v="tab" aria-selected="true">Tableau</button>
 <button role="tab" data-v="quiz" aria-selected="false">Entraînement</button>
@@ -227,6 +236,7 @@ details.more p{margin:8px 0}
 <main class="band"><div class="inner main">
 <section>
 <div class="ctrls">
+<div class="seg" id="tsel"></div>
 <div class="seg" id="stacks"></div>
 <div class="seg" id="poss"></div>
 <div class="seg" id="views"></div>
@@ -275,10 +285,12 @@ details.more p{margin:8px 0}
 <main class="band"><div class="inner main">
 <section>
 <div class="ctrls">
+<div class="seg" id="qtsel"></div>
 <div class="seg" id="qstacks"></div>
 <div class="seg" id="qposs"></div>
 </div>
 <div class="felt">
+<div class="tbl" id="qtable"></div>
 <div class="pos">Tout le monde s'est couché avant toi. Tu es</div>
 <div class="posn" id="qpos"></div>
 <div class="cards" id="qcards"></div>
@@ -308,7 +320,7 @@ details.more p{margin:8px 0}
 <div id="qintro">
 <h2>Comment ça marche</h2>
 <p style="margin-top:0">Une main et une position tombent au hasard, avec la fréquence réelle des mains. Tu décides de jouer ou de te coucher, puis la grille de la position s'affiche avec ta main entourée.</p>
-<p class="read">L'entraînement couvre 40 et 20 bb, où la source donne des limites claires. À 100 bb, elle ne liste que les mains à toujours ouvrir, ce qui ne suffit pas pour noter une réponse « se coucher ». Les paires et as encadrés en or à 40 bb ne sont pas proposés.</p>
+<p class="read">Choisis une table à 9, à 6, ou les deux au hasard pour t'entraîner aux deux. La table dessinée au-dessus montre où tu es assis : les joueurs couchés devant toi, et ceux qui restent à parler derrière.</p>
 </div>
 <h2 style="margin-top:18px;font-size:18px">Mains ratées récemment</h2>
 <div class="miss" id="qmiss"><span>Aucune pour l'instant</span></div>
@@ -420,7 +432,7 @@ function expand(t){
   if(m=t.match(/^([AKQJT2-9])([AKQJT2-9])([so])(\+)?$/)){const h=ix(m[1]),k=ix(m[2]);if(m[4])for(let i=k;i>h;i--)o.push(m[1]+R[i]+m[3]);else o.push(t);return o}
   return o;
 }
-const D={
+const D9={
   '100':{name:'100 bb',title:'Ouverture à 100 bb',rc:true,pos:[
     {id:'UTG',name:'Début de table',src:13,core:'TT+, AJs+, AQo+, KQs'},
     {id:'UTG+1',name:'Début de table +1',src:null,core:''},
@@ -452,6 +464,7 @@ const D={
     {id:'BTN',name:'Bouton',src:50,r:'22+, A2s+, A3o+, K2s+, K7o+, Q8s+, Q9o+, J9s+'},
     {id:'SB',name:'Petite blinde',src:40,r:'22+, A2s+, A5o+, K5s+, K9o+, Q9s+, QTo+'}]}
 };
+let D=D9;
 D['15']={name:'15 bb',title:'Tapis ou coucher à 15 bb',push:true,pos:[
     {id:'BTN',name:'Bouton',src:null,r:'22+, A2s+, A2o+, K2s+, K7o+, Q8s+, Q9o+, J8s+, J9o+, T8s+'},
     {id:'SB',name:'Petite blinde',src:null,r:'22+, A2s+, A7o+, K5s+, K9o+, Q9s+, QTo+, J9s+'}]};
@@ -471,18 +484,24 @@ const rcSet=(id,k)=>new Set(RC[id]?RC[id][k].split(',').flatMap(expand):[]);
 for(const P of D['100'].pos)P.r=[P.src?`Preflop Wizard (MTT) : ~${P.src} %`:'Preflop Wizard : pas de chiffre pour cette place',`Solveur 9 joueurs (RangeConverter) : ${String(RC[P.id].p).replace('.',',')} %`].join(' | ');
 const NASH={"20":[{"id":"UTG","name":"Début de table","w":{"44":0.09,"55":0.18,"66":0.35,"77":0.8,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":0.83,"A9s":0.18,"A8s":0.11,"A7s":0.07,"A6s":0.05,"A5s":0.05,"AKo":1,"KK":1,"KQs":0.22,"KJs":0.07,"AQo":1,"KQo":0.06,"QQ":1,"AJo":0.72,"JJ":1,"ATo":0.23,"TT":1,"A9o":0.1,"A8o":0.06},"r":"Preflop Wizard : ~12 %"},{"id":"UTG+1","name":"Début de table +1","w":{"44":0.1,"55":0.24,"66":0.53,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":0.23,"A8s":0.13,"A7s":0.09,"A6s":0.06,"A5s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":0.09,"KTs":0.05,"AQo":1,"KQo":0.07,"QQ":1,"AJo":1,"JJ":1,"ATo":0.3,"TT":1,"A9o":0.12,"A8o":0.07},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"33":0.07,"44":0.23,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":0.36,"A7s":0.15,"A6s":0.09,"A5s":0.1,"A4s":0.07,"A3s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":0.73,"AQo":1,"KQo":0.41,"QQ":1,"QJs":0.64,"QTs":0.36,"AJo":1,"KJo":0.05,"JJ":1,"JTs":0.25,"ATo":1,"TT":1,"A9o":0.2,"A8o":0.1,"A7o":0.06},"r":"Preflop Wizard : ~16 %"},{"id":"HJ","name":"Hijack","w":{"33":0.58,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.19,"A5s":0.43,"A4s":0.12,"A3s":0.09,"A2s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.47,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.78,"Q9s":0.22,"AJo":1,"KJo":0.44,"JJ":1,"JTs":0.71,"J9s":0.15,"ATo":1,"TT":1,"T9s":0.2,"A9o":0.5,"A8o":0.18,"A7o":0.09,"A6o":0.05,"A5o":0.05},"r":"Preflop Wizard : ~22 %"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.96,"K8s":0.46,"K7s":0.39,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.72,"Q8s":0.19,"AJo":1,"KJo":1,"QJo":0.69,"JJ":1,"JTs":0.91,"J9s":0.7,"J8s":0.36,"ATo":1,"KTo":0.8,"QTo":0.49,"JTo":0.45,"TT":1,"T9s":0.72,"T8s":0.45,"A9o":1,"98s":0.45,"A8o":1,"A7o":0.33,"A6o":0.12,"A5o":0.12,"A4o":0.06},"r":"Preflop Wizard : ~32 % | PokerExplore : ~14,5 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":0.96,"K6s":0.86,"K5s":0.58,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.83,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.92,"J8s":0.82,"ATo":1,"KTo":1,"QTo":0.91,"JTo":0.85,"TT":1,"T9s":0.92,"T8s":0.84,"T7s":0.56,"A9o":1,"K9o":0.06,"T9o":0.48,"98s":0.85,"97s":0.7,"A8o":1,"87s":0.78,"86s":0.39,"A7o":1,"76s":0.65,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~50 % | PokerExplore : ~21,9 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":0.97,"J5s":0.96,"J4s":0.93,"J3s":0.16,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":0.96,"T5s":0.77,"T4s":0.05,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":0.99,"96s":0.97,"95s":0.92,"A8o":1,"K8o":1,"Q8o":1,"J8o":0.96,"T8o":0.95,"98o":0.95,"87s":0.99,"86s":0.97,"85s":0.94,"A7o":1,"K7o":1,"97o":0.18,"87o":0.92,"76s":0.98,"75s":0.96,"74s":0.89,"A6o":1,"K6o":1,"76o":0.29,"65s":0.97,"64s":0.94,"A5o":1,"K5o":1,"54s":0.96,"53s":0.77,"A4o":1,"K4o":1,"A3o":1,"K3o":1,"A2o":1,"K2o":0.45},"r":"Preflop Wizard : ~40 % | PokerExplore : ~39,1 %"}],"15":[{"id":"UTG","name":"Début de table","w":{"33":0.09,"44":0.22,"55":0.62,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":0.5,"A8s":0.25,"A7s":0.15,"A6s":0.1,"A5s":0.1,"A4s":0.08,"A3s":0.07,"A2s":0.05,"AKo":1,"KK":1,"KQs":1,"KJs":0.22,"KTs":0.09,"AQo":1,"KQo":0.13,"QQ":1,"QJs":0.05,"AJo":1,"KJo":0.06,"JJ":1,"ATo":0.62,"TT":1,"A9o":0.2,"A8o":0.12,"A7o":0.07},"r":"PokerExplore : ~3,5 %"},{"id":"UTG+1","name":"Début de table +1","w":{"33":0.11,"44":0.31,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":0.35,"A7s":0.19,"A6s":0.12,"A5s":0.13,"A4s":0.09,"A3s":0.08,"A2s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":0.28,"AQo":1,"KQo":0.17,"QQ":1,"QJs":0.06,"AJo":1,"KJo":0.07,"JJ":1,"ATo":1,"TT":1,"A9o":0.26,"A8o":0.14,"A7o":0.09,"A6o":0.05,"A5o":0.05},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"22":0.08,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.37,"A5s":1,"A4s":0.21,"A3s":0.15,"A2s":0.1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.3,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.76,"AJo":1,"KJo":0.31,"JJ":1,"JTs":0.69,"ATo":1,"KTo":0.07,"TT":1,"A9o":1,"A8o":0.31,"A7o":0.15,"A6o":0.08,"A5o":0.08,"A4o":0.06},"r":"Pas de chiffre publié pour cette place"},{"id":"HJ","name":"Hijack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":0.26,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.82,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.51,"AJo":1,"KJo":1,"QJo":0.42,"JJ":1,"JTs":0.89,"J9s":0.51,"ATo":1,"KTo":0.45,"TT":1,"T9s":0.57,"A9o":1,"A8o":1,"A7o":0.39,"A6o":0.15,"A5o":0.15,"A4o":0.09,"A3o":0.07},"r":"Pas de chiffre publié pour cette place"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.72,"K7s":0.51,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.87,"Q8s":0.36,"AJo":1,"KJo":1,"QJo":0.88,"JJ":1,"JTs":1,"J9s":0.83,"J8s":0.55,"ATo":1,"KTo":1,"QTo":0.69,"JTo":0.66,"TT":1,"T9s":0.85,"T8s":0.65,"A9o":1,"K9o":0.05,"98s":0.69,"A8o":1,"87s":0.36,"A7o":1,"A6o":1,"A5o":1,"A4o":1,"A3o":0.34,"A2o":0.12},"r":"PokerExplore : ~19,5 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":0.74,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":0.71,"Q6s":0.5,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":0.9,"J7s":0.71,"ATo":1,"KTo":1,"QTo":1,"JTo":0.97,"TT":1,"T9s":0.98,"T8s":0.91,"T7s":0.78,"A9o":1,"K9o":1,"J9o":0.29,"T9o":0.7,"98s":0.91,"97s":0.84,"96s":0.53,"A8o":1,"K8o":0.07,"87s":0.87,"86s":0.71,"A7o":1,"76s":0.81,"A6o":1,"65s":0.64,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"PokerExplore : ~32,4 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":1,"J5s":1,"J4s":1,"J3s":0.97,"J2s":0.92,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":1,"T5s":0.95,"T4s":0.93,"T3s":0.11,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":1,"96s":1,"95s":0.95,"A8o":1,"K8o":1,"Q8o":1,"J8o":1,"T8o":1,"98o":0.99,"87s":1,"86s":1,"85s":0.96,"84s":0.88,"A7o":1,"K7o":1,"Q7o":1,"J7o":0.62,"T7o":0.92,"97o":0.93,"87o":0.95,"76s":1,"75s":0.98,"74s":0.93,"A6o":1,"K6o":1,"Q6o":1,"76o":0.92,"65s":0.99,"64s":0.96,"63s":0.84,"A5o":1,"K5o":1,"Q5o":1,"54s":0.98,"53s":0.92,"A4o":1,"K4o":1,"43s":0.88,"A3o":1,"K3o":1,"A2o":1,"K2o":1},"r":"PokerExplore : ~46,0 %"}],"10":[{"id":"UTG","name":"Début de table","w":{"22":0.3,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.61,"A5s":0.68,"A4s":0.43,"A3s":0.32,"A2s":0.22,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.14,"K8s":0.07,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.15,"AJo":1,"KJo":0.26,"QJo":0.06,"JJ":1,"JTs":0.07,"ATo":1,"KTo":0.14,"TT":1,"A9o":1,"K9o":0.06,"A8o":0.65,"A7o":0.35,"A6o":0.2,"A5o":0.19,"A4o":0.13,"A3o":0.1,"A2o":0.08},"r":"Preflop Wizard : ~13 % | PokerExplore : ~5,3 %"},{"id":"UTG+1","name":"Début de table +1","w":{"22":0.49,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":0.72,"A3s":0.47,"A2s":0.3,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.17,"K8s":0.08,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.65,"AJo":1,"KJo":0.35,"QJo":0.07,"JJ":1,"JTs":0.5,"ATo":1,"KTo":0.16,"TT":1,"A9o":1,"K9o":0.07,"A8o":1,"A7o":0.47,"A6o":0.24,"A5o":0.23,"A4o":0.15,"A3o":0.12,"A2o":0.09},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.12,"K7s":0.09,"K6s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.08,"AJo":1,"KJo":1,"QJo":0.11,"JJ":1,"JTs":1,"J9s":0.25,"ATo":1,"KTo":0.43,"QTo":0.06,"TT":1,"T9s":0.49,"A9o":1,"K9o":0.09,"A8o":1,"A7o":1,"A6o":1,"A5o":1,"A4o":0.41,"A3o":0.26,"A2o":0.16},"r":"Pas de chiffre publié pour cette place"},{"id":"HJ","name":"Hijack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.29,"K7s":0.17,"K6s":0.1,"K5s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.8,"ATo":1,"KTo":1,"QTo":0.09,"JTo":0.11,"TT":1,"T9s":0.83,"T8s":0.31,"A9o":1,"K9o":0.14,"98s":0.47,"A8o":1,"K8o":0.06,"A7o":1,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":0.86},"r":"Pas de chiffre publié pour cette place"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":0.12,"K3s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":0.75,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":0.8,"A9o":1,"K9o":1,"98s":0.83,"97s":0.52,"A8o":1,"K8o":0.13,"87s":0.72,"A7o":1,"K7o":0.07,"76s":0.4,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"PokerExplore : ~27,6 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":0.91,"Q4s":0.5,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":0.88,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":0.87,"T6s":0.54,"A9o":1,"K9o":1,"Q9o":1,"J9o":0.91,"T9o":0.86,"98s":0.97,"97s":0.89,"96s":0.73,"A8o":1,"K8o":1,"Q8o":0.05,"87s":0.91,"86s":0.81,"A7o":1,"K7o":1,"76s":0.87,"75s":0.6,"A6o":1,"K6o":1,"65s":0.81,"A5o":1,"K5o":1,"54s":0.6,"A4o":1,"K4o":0.09,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~34 % | PokerExplore : ~45,4 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":1,"J5s":1,"J4s":1,"J3s":1,"J2s":1,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":1,"T5s":1,"T4s":1,"T3s":1,"T2s":1,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":1,"96s":1,"95s":1,"94s":0.92,"93s":0.83,"A8o":1,"K8o":1,"Q8o":1,"J8o":1,"T8o":1,"98o":1,"87s":1,"86s":1,"85s":1,"84s":0.94,"A7o":1,"K7o":1,"Q7o":1,"J7o":1,"T7o":1,"97o":1,"87o":1,"76s":1,"75s":1,"74s":0.96,"A6o":1,"K6o":1,"Q6o":1,"J6o":1,"T6o":1,"96o":0.89,"86o":0.91,"76o":0.95,"65s":1,"64s":0.99,"63s":0.89,"A5o":1,"K5o":1,"Q5o":1,"J5o":1,"65o":0.89,"54s":1,"53s":0.95,"A4o":1,"K4o":1,"Q4o":1,"J4o":1,"43s":0.92,"A3o":1,"K3o":1,"Q3o":1,"A2o":1,"K2o":1,"Q2o":1},"r":"Preflop Wizard : ~26 % | PokerExplore : ~58,1 %"}]};
 for(const sk of ['20','15','10'])D[sk]={name:sk+' bb',title:`Tapis ou coucher à ${sk} bb`,push:true,nash:true,pos:NASH[sk]};
+/* table à 6 : une place a la même range que la place à 9 qui a autant de joueurs derrière (LJ = UTG à 6, HJ, CO, BTN, SB) */
+const SIX=['LJ','HJ','CO','BTN','SB'];const D6={};
+for(const sk in D9){const S0=D9[sk];D6[sk]={...S0,pos:S0.pos.filter(p=>SIX.includes(p.id)).map(p=>p.id==='LJ'?{...p,key:'LJ',id:'UTG',name:'Début de table'}:{...p,key:p.id})}}
+let TS='9';
+const useTable=t=>{TS=t==='6'?'6':'9';D=TS==='6'?D6:D9};
+const tsn=()=>TS==='6'?'6 joueurs':'9 joueurs';
 const ORDER=['100','50','40','20','15','10'];
 const setOf=p=>new Set(p.r.split(',').flatMap(expand));
 function state(sk,k){
   const S=D[sk],P=S.pos[k],cls={};
   let own,prev=new Set();
-  if(S.rc){own=new Set([...P.core.split(',').flatMap(expand),...rcSet(P.id,'a')]);for(const l of rcSet(P.id,'h'))if(!own.has(l))cls[l]='lim'}
+  if(S.rc){own=new Set([...P.core.split(',').flatMap(expand),...rcSet(P.key||P.id,'a')]);for(const l of rcSet(P.key||P.id,'h'))if(!own.has(l))cls[l]='lim'}
   else if(S.nash){own=new Set(Object.keys(P.w).filter(l=>P.w[l]>=0.8));for(const l in P.w)if(P.w[l]>=0.2&&P.w[l]<0.8)cls[l]='lim'}
   else if(S.floor){own=new Set([...(P.x||[]),...(P.ot?P.ot.split(',').flatMap(expand):[])]);for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i===j)continue;if(i<j?Math.max(i,j)<=ix(P.s):(!P.ot&&Math.max(i,j)<=ix(P.o)))own.add(lab(i,j))}}
   else{own=setOf(P);if(S.cumul)for(let q=0;q<k;q++)setOf(S.pos[q]).forEach(h=>prev.add(h))}
   const all=new Set([...prev,...own]);
   all.forEach(h=>{cls[h]=(S.prem||[]).includes(h)?'prem':(S.cumul&&k>0&&!prev.has(h))?'new':'in'});
-  if(S.floor){const A=rcSet(P.id,'a'),H=rcSet(P.id,'h'),ep=sk==='40'&&['UTG','UTG+1','LJ'].includes(P.id);
+  if(S.floor){const A=rcSet(P.key||P.id,'a'),H=rcSet(P.key||P.id,'h'),ep=sk==='40'&&['UTG','UTG+1','LJ'].includes(P.key||P.id);
     for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);if(all.has(l)||!(i===j||i===0||j===0))continue;
       if(i===j&&ep&&j>=8)continue;
       if(A.has(l)||(sk==='40'&&P.id==='HJ'&&l==='55')){all.add(l);cls[l]='in'}else if(H.has(l))cls[l]='lim'}}
@@ -503,11 +522,28 @@ function gridHTML(cls,hit,heat){let g='';for(let i=0;i<13;i++)for(let j=0;j<13;j
   if(heat){const t=tierOf(EQ[l][0]);const on=['in','prem','new'].includes(cls[l]);g+=`<div class="c h${t[3]?' d':''}${on?' in2':['chk','lim'].includes(cls[l])?' ck':' o'}${l===hit?' hit':''}" style="background:${t[2]}">${l}</div>`;continue}
   g+=`<div class="c${i===j?' p':''} ${cls[l]||''}${l===hit?' hit':''}">${l}</div>`}return g}
 
+/* table de poker */
+const SEATS9=['UTG','UTG+1','UTG+2','LJ','HJ','CO','BTN','SB','BB'],SEATS6=['UTG','HJ','CO','BTN','SB','BB'];
+function tableHTML(heroId){
+  const seats=TS==='6'?SEATS6:SEATS9,N=seats.length,hi=seats.indexOf(heroId);
+  const W=520,H=266,cx=260,cy=122,rx=212,ry=92;
+  const pt=i=>{const th=(i-hi)*2*Math.PI/N;return [cx-rx*Math.sin(th),cy+ry*Math.cos(th)]};
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Table à ${N} joueurs : tu es en ${heroId}"><rect width="${W}" height="${H}" rx="16" fill="#0a4a29"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-36}" ry="${ry-26}" fill="#0f6b3b" stroke="#083c21" stroke-width="8"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#fff" fill-opacity=".55" font-size="15" font-weight="700">Table à ${N}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#fff" fill-opacity=".4" font-size="11">on joue dans le sens des aiguilles d'une montre</text>`;
+  seats.forEach((id,i)=>{const [x,y]=pt(i),me=i===hi,past=i<hi;
+    const fill=me?'#f2c230':past?'#06301a':'#2f8f58',stroke=me?'#fff':past?'#3f6b50':'#bfe8c9',tc=me?'#111':past?'#8fb09d':'#fff',r=me?26:22;
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${me?3:1.5}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" fill="${tc}" font-size="${id.length>3?10:12}" font-weight="800">${id}</text>`;
+    if(me)g+=`<text x="${x.toFixed(1)}" y="${(y+r+14).toFixed(1)}" text-anchor="middle" fill="#f2c230" font-size="12" font-weight="800">TOI</text>`;
+    if(id==='BTN'){const bx=cx+(x-cx)*.74,by=cy+(y-cy)*.74;g+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="10" fill="#fff"/><text x="${bx.toFixed(1)}" y="${(by+4).toFixed(1)}" text-anchor="middle" fill="#111" font-size="11" font-weight="800">D</text>`}
+  });
+  g+='</svg>';
+  const behind=N-1-hi;
+  return g+`<p class="tlg"><span><i class="d p"></i>Couchés devant toi : ${hi}</span><span><i class="d m"></i>Toi</span><span><i class="d b"></i>Restent à parler après toi : ${behind}</span></p>`}
 /* tableau */
 let st='100',pi=0,hm=false;
 function render(){
   const S=D[st];if(pi>=S.pos.length)pi=0;
   const P=S.pos[pi],s=state(st,pi);
+  $('tsel').innerHTML=`<button data-ts="9" aria-pressed="${TS==='9'}">Table à 9 joueurs</button><button data-ts="6" aria-pressed="${TS==='6'}">Table à 6 joueurs</button>`;
   $('stacks').innerHTML=ORDER.map(k=>`<button data-s="${k}" aria-pressed="${k===st}">${D[k].name}</button>`).join('');
   $('poss').innerHTML=S.pos.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===pi}">${p.id}</button>`).join('');
   $('views').innerHTML=`<button data-hm="0" aria-pressed="${!hm}">Couleurs de la range</button><button data-hm="1" aria-pressed="${hm}">Force des mains</button>`;
@@ -519,19 +555,20 @@ function render(){
     ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance)</li><li><span class="sw" style="background:color-mix(in srgb,var(--gold) 35%,var(--bg))"></span>Zone limite : les deux se défendent</li>${grey}Se coucher</li>`
     :`<li><span class="sw" style="background:var(--felt)"></span>Tapis (all-in) en premier</li>${S.prem?`<li><span class="sw" style="background:var(--gold)"></span>${S.prem.join(', ')} : tu peux aussi relancer petit et payer le tapis</li>`:''}${s.lim?`<li><span class="sw" style="background:color-mix(in srgb,var(--gold) 35%,var(--bg))"></span>Zone limite : les deux se défendent</li>`:''}${grey}Se coucher</li>`;
   const warn=S.floor
-    ?`<p class="warn">Assorties et dépareillées : limites de Preflop Wizard à ${S.name}. Paires et as, que cette source ne détaille pas : complétés avec les ranges de solveur 9 joueurs à 100 bb (RangeConverter).${st==='40'?' En début de table, les petites paires 22 à 55 se couchent à ce tapis (Preflop Wizard : tapis ou coucher, pas d\'ouverture).':''} Ce tableau montre ${fmt(s.pct)} % contre environ ${P.src} % annoncés.</p>`
+    ?`<p class="warn">Assorties et dépareillées : limites de Preflop Wizard à ${S.name}. Paires et as, que cette source ne détaille pas : complétés avec les ranges de solveur ${tsn()} à 100 bb (RangeConverter).${st==='40'?' En début de table, les petites paires 22 à 55 se couchent à ce tapis (Preflop Wizard : tapis ou coucher, pas d\'ouverture).':''} Ce tableau montre ${fmt(s.pct)} % contre environ ${P.src} % annoncés.</p>`
     :S.rc
-    ?`<p class="warn">Ranges de solveur pour 9 joueurs à 100 bb (RangeConverter, calculées pour le cash game, sans ante), recoupées avec Preflop Wizard (MTT) : les pourcentages concordent à 3 points près. Les mains que le solveur joue une fois sur deux sont en zone limite. Avec des antes, on ouvre un peu plus large : penche vers « ouvrir » sur les mains limites.</p>`
-    :S.nash?`<p class="warn">Ranges calculées par Claude : équilibre de Nash en tapis ou coucher, 9 joueurs, tapis égaux, ante de grosse blinde (pot de départ 2,5 bb), sans ICM. Les cases dorées sont des mains mixtes. Les sources publiées varient beaucoup selon leurs hypothèses (antes, 6 ou 9 joueurs, ICM) : avec une ante de grosse blinde, le calcul pousse souvent plus large qu'elles, surtout en petite blinde. Près de la bulle, resserre.</p>`
+    ?`<p class="warn">Ranges de solveur pour ${tsn()} à 100 bb (RangeConverter, calculées pour le cash game, sans ante), recoupées avec Preflop Wizard (MTT) : les pourcentages concordent à 3 points près. Les mains que le solveur joue une fois sur deux sont en zone limite. Avec des antes, on ouvre un peu plus large : penche vers « ouvrir » sur les mains limites.</p>`
+    :S.nash?`<p class="warn">Ranges calculées par Claude : équilibre de Nash en tapis ou coucher, ${tsn()}, tapis égaux, ante de grosse blinde (pot de départ 2,5 bb), sans ICM. Les cases dorées sont des mains mixtes. Les sources publiées varient beaucoup selon leurs hypothèses (antes, 6 ou 9 joueurs, ICM) : avec une ante de grosse blinde, le calcul pousse souvent plus large qu'elles, surtout en petite blinde. Près de la bulle, resserre.</p>`
     :`<p class="warn">À ${S.name}, si une main est assez bonne pour ouvrir, pousse-la à tapis. Près de la bulle, resserre un peu ces ranges.${s.lim?` La source annonce environ ${P.src} % de mains à cette place, mais sa liste n'en couvre que ${fmt(s.pct)} %. Les ${fmt(s.lim)} % manquants sont les mains les plus solides juste en dessous, marquées « zone limite ».`:''}${st!=='20'?' La source ne donne ce tapis que pour les places affichées.':''}</p>`;
   $('panel').innerHTML=`
+    <div class="tbl">${tableHTML(P.id)}</div>
     <h2>${S.title} · ${P.name} (${P.id})</h2>
     <div class="big">${fmt(s.pct)} %</div>
     <p class="sub">des mains dans ce tableau${P.src?`, la source indique environ ${P.src} %`:''}${s.added?` · ${s.added} mains ajoutées ici`:''}</p>
     ${hm?`<p style="margin:0 0 6px;font-size:15px">Couleur = force de la main (victoires contre une main au hasard). Couleur pleine et encadrée = jouée ici, pâle = pas jouée ici.</p>${tierLegend(s.lim?'Zone limite : les deux se défendent':'')}<div style="height:14px"></div>`:`<ul class="leg">${leg}</ul>`}
     <div style="font-size:14px;color:var(--soft)">${S.nash||S.rc?"Comparaison des sources pour cette place":"Ce que dit la source pour cette place"}</div>
     <div class="tok">${P.r.replace('broadways','toutes les grosses cartes').split(S.nash||S.rc?' | ':S.floor?/, (?=Assorties|Dépareillées|Relance)/:',').map(t=>`<span>${t.trim()}</span>`).join('')}</div>
-    ${warn}`;
+    ${warn}${TS==='6'?'<p class="warn">Table à 6 joueurs : la range d\'une place ne dépend que du nombre de joueurs encore à parler (les blindes et l\'ante sont les mêmes). Le début de table à 6 reprend donc le Lojack à 9, les autres places gardent leur nom. Je n\'ai pas trouvé de source publique de ranges MTT à 6 joueurs par profondeur de tapis : ces tableaux sont déduits de ceux à 9 joueurs. Les solveurs ouvrent souvent 1 à 3 points de plus à 6 joueurs ; les cases dorées sont là pour ça.</p>':''}`;
   $('minis').innerHTML=S.pos.map((p,k)=>{const m=state(st,k);let c='';for(let i=0;i<13;i++)for(let j=0;j<13;j++)c+=`<i class="${m.cls[lab(i,j)]||''}"></i>`;return `<button class="mini" data-p="${k}" aria-pressed="${k===pi}"><div class="g">${c}</div><b>${p.id} · ${p.name}</b><small>${fmt(m.pct)} % ici${p.src?` · ~${p.src} % source`:''}</small></button>`}).join('');
 }
 
@@ -542,13 +579,16 @@ const QALL=['100','50','40','20','10'];
 let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null;
 try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
 if(!QS.includes(q.stack))q.stack='40';
+if(!['9','6','mix'].includes(q.tmode))q.tmode='9';
+useTable(q.tmode==='6'?'6':'9');
 const save=()=>{try{localStorage.setItem('rangesmtt',JSON.stringify(q))}catch(e){}};
 const rk=c=>c==='T'?'10':c;
 function deal(){
   clearTimeout(timer);$('qnextwrap').hidden=true;$('qbar').style.transition='none';$('qbar').style.width='0';
+  if(q.tmode==='mix')useTable(Math.random()<.5?'6':'9');
   const sk=q.stack==='all'?QALL[Math.floor(Math.random()*QALL.length)]:q.stack;
   const S=D[sk];
-  const qp=q.stack==='all'?'all':q.pos;
+  const qp=q.stack==='all'||q.tmode==='mix'?'all':q.pos;
   const k=qp==='all'?Math.floor(Math.random()*S.pos.length):Math.min(+qp,S.pos.length-1);
   const s=state(sk,k);
   const pool=[];let w=0;
@@ -556,8 +596,9 @@ function deal(){
   const r=Math.random()*w;const hand=pool.find(p=>r<p[1])[0];
   const a=Math.floor(Math.random()*4);let b=a;
   if(hand.length===2||hand[2]==='o'){while(b===a)b=Math.floor(Math.random()*4)}
-  cur={sk,k,hand,s,suits:[a,b],done:false};
-  $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name}`;
+  cur={sk,k,hand,s,suits:[a,b],done:false,ts:TS};
+  $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name} · table à ${TS==='6'?6:9}`;
+  $('qtable').innerHTML=tableHTML(S.pos[k].id);
   $('qcards').innerHTML=[hand[0],hand[1]].map((c,n)=>{const su=SUITS[cur.suits[n]];return `<div class="card ${su[1]}"><span class="r">${rk(c)}</span><span class="s">${su[0]}</span></div>`}).join('');
   $('qyes').textContent=S.push?'Tapis':'Ouvrir';
   $('qyes').disabled=$('qno').disabled=false;
@@ -576,7 +617,7 @@ function explain(sk,k,hand,inR,good,lim){
   const S=D[sk],P=S.pos[k];
   const pair=hand.length===2,suited=hand[2]==='s',hi=hand[0],lo=hand[1];
   const [eR,eG]=EQ[hand];
-  const n=BEHIND[P.id]??4;
+  const n=BEHIND[P.key||P.id]??4;
   const prem=100*(1-Math.pow(1-34/1326,n));
   const freq=Math.round(1326/combos(hand));
   const t=tierOf(eR);
@@ -587,9 +628,9 @@ function explain(sk,k,hand,inR,good,lim){
   const pcol=prem>=15?'#b3261e':prem>=8?'#d98a00':'#0b6b3a';
   const pos=Math.max(0,Math.min(100,(eR-30)/(86-30)*100));
   let rule;
-  if(S.rc){rule=inR?`Le solveur 9 joueurs ouvre toujours cette main depuis cette place.`:lim?`Le solveur l'ouvre une fois sur deux ici : ouvrir ou se coucher se défendent.`:`Le solveur ne l'ouvre pas depuis cette place.`}
+  if(S.rc){rule=inR?`Le solveur ${tsn()} ouvre toujours cette main depuis cette place.`:lim?`Le solveur l'ouvre une fois sur deux ici : ouvrir ou se coucher se défendent.`:`Le solveur ne l'ouvre pas depuis cette place.`}
   else if(S.nash){const w=P.w[hand]||0;rule=w>=0.8?`À l'équilibre calculé, cette main part à tapis depuis cette place.`:w>=0.2?`Main mixte à l'équilibre : tapis et coucher rapportent à peu près autant.`:`À l'équilibre calculé, cette main se couche depuis cette place.`}
-  else if(S.floor&&(pair||(hi==='A'&&!(suited?R.indexOf(lo)<=R.indexOf(P.s):P.ot?P.ot.split(',').flatMap(expand).includes(hand):R.indexOf(lo)<=R.indexOf(P.o))))){rule=inR?`Paires et as : le solveur 9 joueurs ouvre cette main depuis cette place.`:lim?`Le solveur l'ouvre une fois sur deux ici : ouvrir ou se coucher se défendent.`:`Le solveur ne l'ouvre pas depuis cette place${pair&&sk==='40'?' (et à 40 bb, les petites paires de début de table se jouent tapis ou coucher)':''}.`}
+  else if(S.floor&&(pair||(hi==='A'&&!(suited?R.indexOf(lo)<=R.indexOf(P.s):P.ot?P.ot.split(',').flatMap(expand).includes(hand):R.indexOf(lo)<=R.indexOf(P.o))))){rule=inR?`Paires et as : le solveur ${tsn()} ouvre cette main depuis cette place.`:lim?`Le solveur l'ouvre une fois sur deux ici : ouvrir ou se coucher se défendent.`:`Le solveur ne l'ouvre pas depuis cette place${pair&&sk==='40'?' (et à 40 bb, les petites paires de début de table se jouent tapis ou coucher)':''}.`}
   else if(S.floor&&!suited&&P.ot){const hit=P.ot.split(',').map(x=>x.trim()).find(x=>expand(x).includes(hand));rule=hit?`Les dépareillées jouées ici : ${P.ot}. Ta main en fait partie.`:`Les dépareillées jouées ici : seulement ${P.ot}.`}
   else if(S.floor){const f=suited?P.s:P.o;rule=`Ici, les ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte : ${nm1(lo).toLowerCase()}, ${inR?'ça passe.':'trop bas.'}`}
   else{const toks=P.r.split(',').map(x=>x.trim());const hit=toks.find(x=>expand(x).includes(hand));const same=toks.filter(x=>pair?/^(.)\1/.test(x):x[0]===hi&&x[2]===hand[2]);
@@ -625,7 +666,7 @@ function answer(play){
   const inR=['in','prem'].includes(cur.s.cls[cur.hand]);
   const lim=cur.s.cls[cur.hand]==='lim';
   const good=lim||play===inR;
-  q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[cur.sk].pos[cur.k].id} ${D[cur.sk].name}`,...q.miss].slice(0,12)}
+  q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[cur.sk].pos[cur.k].id} ${D[cur.sk].name} (${cur.ts} j.)`,...q.miss].slice(0,12)}
   save();
   const verb=D[cur.sk].push?'tapis':'ouverture';
   $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${lim?'zone limite, les deux réponses sont justes':inR?(D[cur.sk].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
@@ -647,8 +688,9 @@ function stats(){
   $('qmiss').innerHTML=q.miss.length?q.miss.map(m=>`<span>${m}</span>`).join(''):'<span>Aucune pour l\'instant</span>';
 }
 function qctrls(){
+  $('qtsel').innerHTML=[['9','Table à 9'],['6','Table à 6'],['mix','Les deux, au hasard']].map(([k,l])=>`<button data-qt="${k}" aria-pressed="${(q.tmode||'9')===k}">${l}</button>`).join('');
   $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${k==='all'?'Tous les tapis':D[k].name}</button>`).join('');
-  $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'}">Toutes les places</button>`+(q.stack==='all'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
+  $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'||q.tmode==='mix'}">Toutes les places</button>`+(q.stack==='all'||q.tmode==='mix'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
 }
 
 let view='tab';
@@ -656,6 +698,8 @@ function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
+  else if(b.dataset.ts){const key=D[st].pos[pi].key||D[st].pos[pi].id;useTable(b.dataset.ts);q.tmode=b.dataset.ts;save();const i=D[st].pos.findIndex(p=>(p.key||p.id)===key);pi=i<0?0:i;cur=null;render()}
+  else if(b.dataset.qt){q.tmode=b.dataset.qt;if(q.tmode!=='mix')useTable(q.tmode);q.pos='all';save();qctrls();deal()}
   else if(b.dataset.s){st=b.dataset.s;pi=0;render()}
   else if(b.dataset.hm!==undefined){hm=b.dataset.hm==='1';render()}
   else if(b.dataset.p!==undefined){pi=+b.dataset.p;render()}
@@ -678,13 +722,14 @@ if(q.delay===undefined)q.delay=10;
 $('qdelay').value=String(q.delay);
 $('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
 const LABS=[];for(let i=0;i<13;i++)for(let j=0;j<13;j++)LABS.push(lab(i,j));
-window.RMDATA={D,state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
+window.RMDATA={get D(){return D},get TS(){return TS},state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
 render();
 }
 
 {
 const $=id=>document.getElementById(id);
 const RM=()=>window.RMDATA;
+const posLbl=p=>p==='LJ'?(RM().TS==='6'?'UTG':'Lojack'):p;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -871,14 +916,14 @@ function nashCls(S,pos){const P=RM().NASH[S].find(p=>p.id===pos),cls={};for(cons
 function mkBBcall(){
   const R=RM();
   for(let t=0;t<200;t++){
-    const S=pick([10,15,20]),pos=pick(['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);
+    const S=pick([10,15,20]),pos=pick(RM().TS==='6'?['LJ','HJ','CO','BTN','SB']:['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);
     const hand=pick(R.labs);const need=(S-1)/(2*S+1.5)*100;const eq=eqrOf(S,pos,hand);
     if(Math.abs(eq-need)<3)continue;
     const call=eq>=need;const {cls,P}=nashCls(S,pos);
     const a=ri(0,3);let b=a;if(hand.length===2||hand[2]==='o')while(b===a)b=ri(0,3);else b=a;
     const h=[{r:hand[0],s:a},{r:hand[1],s:b}];
     const pct=R.EQR[S][pos].pct;
-    return {kind:'Défendre face à un tapis',cards:cardsRow(h,'Ta main (grosse blinde)'),q:`Tapis effectif ${S} bb. Le joueur en ${pos} fait tapis (sa range de tapis : environ ${n0(pct)} % des mains). Tout le monde se couche avant toi. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+    return {kind:'Défendre face à un tapis',cards:cardsRow(h,'Ta main (grosse blinde)'),q:`Tapis effectif ${S} bb. Le joueur en ${posLbl(pos)} fait tapis (sa range de tapis : environ ${n0(pct)} % des mains). Tout le monde se couche avant toi. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
       why:`Tu paies ${S-1} de plus pour un pot final de ${S} + ${S} + 1,5 = ${n1(2*S+1.5)}. Equity minimale : ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>.<br>Contre sa range de tapis, ${hand} a <b>${n1(eq)} %</b> d'equity. ${call?`${n1(eq)} ≥ ${n1(need)} : payer.`:`${n1(eq)} &lt; ${n1(need)} : se coucher.`}<br><span class="hyp">Plus la range adverse est large, plus ta main a d'equity. Voici sa range de tapis (vert = toujours, jaune = parfois) :</span>${miniGridHTML(cls,hand)}<span class="hyp">Simplification : on suppose qu'aucun autre joueur ne peut payer après toi.</span>`}}
   return mkPot()}
 function mkIcm(){
@@ -1189,10 +1234,10 @@ const CASES=[
     {q:'Autre joueur : agressif, il bluffe souvent à la river quand le tableau est sec. Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Si au moins 1 mise sur 3 est un bluff ou une main moins bonne, ta main gagne assez. Contre un bluffeur, ta paire d'as est un call rentable.`}
   ],lesson:`À la river, le chiffre (33 %) est le même ; ce qui change, c'est <b>la fréquence de bluff de l'adversaire</b>. C'est là que lire les joueurs rapporte.`}}},
 {id:'cs8',title:'Défendre ta grosse blinde face à un tapis',tag:'Tournoi · 10 à 20 bb',sum:'Quatre tapis, quatre décisions : l\'equity dépend de la range qui pousse.',build(){
-  const R=RM(),sets=[[15,'BTN','A9o'],[15,'UTG','A9o'],[10,'SB','K5o'],[20,'CO','KTo']];
+  const R=RM(),sets=[[15,'BTN','A9o'],[15,'LJ','A9o'],[10,'SB','K5o'],[20,'CO','KTo']];
   const steps=sets.map(([S,pos,hand],i)=>{const need=(S-1)/(2*S+1.5)*100,eq=eqrOf(S,pos,hand),call=eq>=need,{cls}=nashCls(S,pos),pct=R.EQR[S][pos].pct;
     return {intro:i===0?'Tu es en grosse blinde. Tout le monde se couche jusqu\'au joueur qui fait tapis. On suppose que personne d\'autre ne peut payer.':null,cards:`${cardsRow([{r:hand[0],s:0},{r:hand[1],s:hand.length===2||hand[2]==='o'?1:0}],'Ta main')}`,
-      q:`Tapis effectif ${S} bb. Le joueur en ${pos} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
+      q:`Tapis effectif ${S} bb. Le joueur en ${posLbl(pos)} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
       why:`Il te faut ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>. Contre sa range, ${hand} a <b>${n1(eq)} %</b> → ${call?'payer':'se coucher'}.${miniGridHTML(cls,hand)}`}});
   return {hand:[],board:[],steps,lesson:`<b>La même main change de valeur selon la range qui pousse</b> : A9o paie contre un bouton à 15 bb mais pas contre un début de table. Plus la range adverse est large, plus tu défends.`}}},
 {id:'cs9',title:'Pousser 10 bb au bouton',tag:'Tournoi · 10 bb',sum:'Le tableau dit « tapis ». L\'EV dit pourquoi.',build(){
