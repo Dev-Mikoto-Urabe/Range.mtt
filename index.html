@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.2.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='1.3.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -107,6 +107,18 @@ footer a{color:inherit}
 .upd button{font-family:inherit;font-weight:700;font-size:14px;min-height:36px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
 .upd button:hover{background:rgba(255,255,255,.12)}
 .upd .v{opacity:.75}
+.whyc{font-size:16px;line-height:1.5}
+.whyc h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:800}
+.whyc h3.ok{color:var(--felt)}.whyc h3.ko{color:var(--red)}
+.whyc .lead{margin:0 0 14px;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.num{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.num b{display:block;font-size:28px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
+.whyc h4{font-size:15px;margin:14px 0 6px;font-weight:700}
+.whyc ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.calc{background:var(--off);border-radius:10px;padding:10px 12px;margin:0}
+.hyp{font-size:13px;color:var(--soft);margin:6px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -198,9 +210,10 @@ footer a{color:inherit}
 <div class="stat"><b id="sPct">0 %</b><span>réussite</span></div>
 <div class="stat"><b id="sStreak">0</b><span>série</span></div>
 </div>
+<div id="qwhy" hidden></div>
 <div id="qgridwrap" hidden>
 <div style="font-size:14px;color:var(--soft);margin-bottom:6px" id="qgridlab"></div>
-<div class="grid" id="qgrid" style="max-width:420px"></div>
+<div class="grid" id="qgrid" style="max-width:340px"></div>
 </div>
 <div id="qintro">
 <h2>Comment ça marche</h2>
@@ -326,41 +339,56 @@ function deal(){
   $('qyes').textContent=q.stack==='20'?'Tapis':'Ouvrir';
   $('qyes').disabled=$('qno').disabled=false;
   $('qfb').innerHTML='';
-  $('qgridwrap').hidden=true;$('qintro').hidden=false;
+  $('qgridwrap').hidden=true;$('qwhy').hidden=true;$('qintro').hidden=false;
 }
-const NM={A:'as',K:'roi',Q:'dame',J:'valet',T:'10'};
-const nm=c=>NM[c]||c;
+const EQ={"22":[50.4,39.2],"33":[53.4,39.3],"44":[57.1,39.8],"55":[60.1,40.5],"66":[62.8,40.7],"77":[66.1,41.8],"88":[69.2,45.5],"99":[72,48.6],"AA":[85.2,84.2],"AKs":[67.2,59.1],"AQs":[66.6,52.6],"AJs":[65.3,45.5],"ATs":[64.5,42.6],"A9s":[62.6,39.5],"A8s":[61.3,38.7],"A7s":[61.3,37.4],"A6s":[59.7,37.3],"A5s":[59.8,38.7],"A4s":[59.1,37.8],"A3s":[58.3,38.1],"A2s":[57.4,37.5],"AKo":[65,56.9],"KK":[82.6,73.4],"KQs":[63.2,42.1],"KJs":[62.3,37.9],"KTs":[61.8,37],"K9s":[60.1,35],"K8s":[58.3,33.7],"K7s":[57.6,32.6],"K6s":[56.6,32.6],"K5s":[56,33.2],"K4s":[55.5,33.1],"K3s":[53.7,32.5],"K2s":[53,31.8],"AQo":[64.7,50.1],"KQo":[61.6,38.5],"QQ":[79.6,64.6],"QJs":[60.3,36.1],"QTs":[59.8,35.2],"Q9s":[57.6,34],"Q8s":[56.1,32.5],"Q7s":[54.4,31],"Q6s":[53.9,31.5],"Q5s":[52.7,31.4],"Q4s":[51.8,30.9],"Q3s":[50.8,30.4],"Q2s":[50.2,30.3],"AJo":[63.6,43.2],"KJo":[60.2,34.3],"QJo":[58.1,32.2],"JJ":[77.6,57.8],"JTs":[57.5,36.3],"J9s":[55,34.5],"J8s":[53.9,33.1],"J7s":[52.1,31.5],"J6s":[51,31],"J5s":[50.3,31.2],"J4s":[49.3,30.4],"J3s":[48.5,29.8],"J2s":[47.7,29.4],"ATo":[63,39.4],"KTo":[59.6,33.6],"QTo":[57.1,31.8],"JTo":[55.7,32.3],"TT":[75.1,53.1],"T9s":[53.9,35.3],"T8s":[52.5,34.4],"T7s":[50.6,32.5],"T6s":[48.8,31.3],"T5s":[47.4,30.5],"T4s":[46.1,30.7],"T3s":[45.8,30.3],"T2s":[44.4,30],"A9o":[60.8,35.8],"K9o":[57.4,31.4],"Q9o":[55.5,29.8],"J9o":[53.2,30.9],"T9o":[51.5,31.6],"98s":[50.7,34.7],"97s":[48.4,33],"96s":[47.7,32.5],"95s":[45.8,30.9],"94s":[43.4,29.8],"93s":[43.5,30],"92s":[42.1,29],"A8o":[60,34.7],"K8o":[56.2,29.7],"Q8o":[53.1,28.5],"J8o":[51.4,29.4],"T8o":[49.3,30.2],"98o":[48.3,31],"87s":[47.9,33.3],"86s":[46.4,33],"85s":[44.6,32.1],"84s":[42.7,30.9],"83s":[40.9,29.4],"82s":[40.2,29.2],"A7o":[59,34.6],"K7o":[55.6,29.1],"Q7o":[51.3,27.2],"J7o":[49.8,27.8],"T7o":[48,28.9],"97o":[46.3,29.6],"87o":[44.3,29.9],"76s":[45.3,33.3],"75s":[43.8,32],"74s":[41.9,30.8],"73s":[40.5,29.8],"72s":[38.4,28.1],"A6o":[57,33.8],"K6o":[54.5,28.9],"Q6o":[51.5,27.7],"J6o":[47.9,27.3],"T6o":[46,28.1],"96o":[44.8,28.4],"86o":[43.4,28.9],"76o":[42.4,29.7],"65s":[43.1,33.2],"64s":[41.5,31.4],"63s":[39.7,30.5],"62s":[37.2,29.3],"A5o":[57.5,34.9],"K5o":[53.8,29.5],"Q5o":[50.2,27.1],"J5o":[46.7,27.2],"T5o":[44.7,26.7],"95o":[42.8,27.7],"85o":[42.2,28.3],"75o":[40.4,28.8],"65o":[40.1,29.8],"54s":[40.9,33.1],"53s":[39.5,31.6],"52s":[37.8,30.3],"A4o":[56.5,34.1],"K4o":[52.1,28.8],"Q4o":[49,27.4],"J4o":[46.6,26.1],"T4o":[43.4,26.7],"94o":[40.8,26],"84o":[38.8,27.1],"74o":[38.3,27.6],"64o":[38.1,28.4],"54o":[38.2,29.6],"43s":[38.7,31.6],"42s":[36.9,30.7],"A3o":[56,34.2],"K3o":[51.1,28.2],"Q3o":[48.2,26.4],"J3o":[45.1,26.3],"T3o":[43,25.9],"93o":[39.6,26.5],"83o":[37.3,25.6],"73o":[36.1,25.8],"63o":[35.7,27.1],"53o":[36.4,28.6],"43o":[35.3,27.7],"32s":[36,30.2],"A2o":[54.9,33.9],"K2o":[50.3,28],"Q2o":[47.2,26.4],"J2o":[44.6,25.4],"T2o":[41.5,26.1],"92o":[39,25.8],"82o":[36.5,25.4],"72o":[34.6,24.5],"62o":[34.1,25.4],"52o":[34.2,26.8],"42o":[33.6,26.2],"32o":[32.1,26.5]};
+const PL={A:'as',K:'rois',Q:'dames',J:'valets',T:'10'};
+const SG={A:'As',K:'Roi',Q:'Dame',J:'Valet',T:'10'};
+const nm1=c=>SG[c]||c;
+const handName=h=>h.length===2?`Paire de ${PL[h[0]]||h[0]}`:`${nm1(h[0])}-${nm1(h[1])} ${h[2]==='s'?'assortis':'dépareillés'}`;
 const BEHIND={'UTG':8,'UTG+1':7,'LJ':6,'HJ':5,'CO':4,'BTN':2,'SB':1};
-function explain(sk,k,hand,inR){
-  const S=D[sk],P=S.pos[k],out=[];
-  const pair=hand.length===2,suited=hand[2]==='s',hi=hand[0],lo=hand[1],gap=ix(lo)-ix(hi);
-  const type=pair?'paire':suited?'assortie':'dépareillée';
-  if(S.floor){
-    const f=suited?P.s:P.o;
-    out.push(['La règle à cette place',`${S.name} depuis ${P.id} : les mains ${type}s s'ouvrent à partir d'une petite carte ${nm(f)}. Ici ta petite carte est ${nm(lo)}, ${inR?'donc tu ouvres.':'trop basse, donc tu te couches.'}`]);
-  }else{
-    const toks=P.r.split(',').map(t=>t.trim());
-    const hit=toks.find(t=>expand(t).includes(hand));
-    const same=toks.filter(t=>pair?/^(.)\1/.test(t):t[0]===hi&&t[2]===hand[2]);
-    let txt;
-    if(hit)txt=`ta main fait partie de « ${hit} », donc tu pousses à tapis.`;
-    else if(same.length)txt=`pour ce type de main, la limite ici est « ${same.join(', ')} ». ${hand} est en dessous, donc tu te couches.`;
-    else txt=`aucune main ${pair?'de ce type':hi+'x '+type} n'est poussée depuis cette place, donc tu te couches.`;
-    out.push([`La règle à cette place`,`${S.name} depuis ${P.id} : ${txt}`]);
-  }
+const pc=x=>String(Math.round(x)).replace('.',',')+' %';
+function explain(sk,k,hand,inR,good){
+  const S=D[sk],P=S.pos[k];
+  const pair=hand.length===2,suited=hand[2]==='s',hi=hand[0],lo=hand[1];
+  const [eR,eG]=EQ[hand];
   const n=BEHIND[P.id]??4;
-  out.push(['La position',`Il reste ${n} joueur${n>1?'s':''} à parler derrière toi. ${n>=6?'Plus il y en a, plus il y a de chances que l\'un d\'eux ait mieux, donc on joue serré.':n<=2?'Avec si peu d\'adversaires derrière, tu peux voler les blindes avec beaucoup de mains.':'Ta range s\'élargit à mesure que tu te rapproches du bouton.'}`]);
-  let q;
-  if(pair)q='Une paire part légèrement devant contre deux cartes plus hautes, et nettement devant contre les plus basses.';
-  else if(hi==='A')q='Un as part devant contre les mains à roi et à dame, et il rend moins probables les gros as chez l\'adversaire.';
-  else if(!suited&&ix(hi)<=3&&ix(lo)>=5)q='Une grosse carte avec une petite à côté est souvent dominée : si on te paie, c\'est souvent avec la même grosse carte et une meilleure seconde carte.';
-  else if(!suited&&gap>1)q='Dépareillée et pas connectée : pas de couleur possible, peu de suites, elle touche rarement un bon flop.';
-  else if(!suited)q='Dépareillée : sans couleur possible, elle a besoin de cartes hautes pour être jouée.';
-  else q='Assortie : la couleur possible lui donne un petit bonus, c\'est pour ça que son seuil est plus bas que celui des dépareillées.';
-  out.push(['La main',q]);
+  const prem=100*(1-Math.pow(1-34/1326,n));
+  const freq=Math.round(1326/combos(hand));
+  const act=sk==='20'?'pousser à tapis':'ouvrir';
+  const lead=inR
+    ?`Ta main gagne ${pc(eR)} du temps contre une main au hasard, et encore ${pc(eG)} contre une bonne main : assez fort pour ${act} depuis ${P.name.toLowerCase()}.`
+    :`Contre une bonne main, elle ne gagne que ${pc(eG)} du temps, et ${n} joueur${n>1?'s':''} peu${n>1?'vent':'t'} encore se réveiller derrière toi.`;
+  const flop=pair?['12 %','de toucher un brelan au flop (1 fois sur 8,5)']
+    :suited?['11 %','d\'avoir un tirage couleur au flop, et moins de 1 % une couleur faite']
+    :['32 %','de toucher au moins une paire avec tes cartes au flop (1 fois sur 3)'];
+  const tiles=[
+    [pc(eR),'de victoires contre une main au hasard'],
+    [pc(eG),'contre une bonne main (les 10 % meilleures : 77+, AJ, KQ…)'],
+    flop,
+    [pc(prem),`de chances qu'un des ${n} joueur${n>1?'s':''} derrière toi ait AA, KK, QQ ou AK`]];
+  const why=[];
+  if(S.floor){const f=suited?P.s:P.o;why.push(`Depuis ${P.id} à ${S.name}, les mains ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte est ${nm1(lo).toLowerCase()} : ${inR?'c\'est bon.':'c\'est trop bas.'}`)}
+  else{const toks=P.r.split(',').map(t=>t.trim());const hit=toks.find(t=>expand(t).includes(hand));const same=toks.filter(t=>pair?/^(.)\1/.test(t):t[0]===hi&&t[2]===hand[2]);
+    why.push(hit?`Depuis ${P.id} à ${S.name}, ta main fait partie de « ${hit} ».`:same.length?`Depuis ${P.id} à ${S.name}, la limite pour ce type de main est « ${same.join(', ')} ». Ta main est en dessous.`:`Depuis ${P.id} à ${S.name}, aucune main de ce type n'est poussée.`)}
+  if(!pair&&hi!=='A'&&!suited&&R.indexOf(hi)<=3&&R.indexOf(lo)>=5)why.push(`Une grosse carte avec une petite à côté est souvent dominée : si on te paie avec ${nm1(hi)}-${nm1(hi==='K'?'Q':'K')} par exemple, tu as la même grosse carte mais une seconde carte plus faible.`);
+  else if(!pair&&!suited)why.push('Dépareillée : pas de couleur possible, elle doit gagner avec des cartes hautes ou une paire.');
+  else if(suited)why.push('Assortie : la couleur possible lui ajoute quelques points de victoire, d\'où un seuil plus bas que pour les dépareillées.');
+  else why.push('Une paire est déjà une main faite : elle part devant contre toutes les mains non appariées plus basses.');
+  why.push(`Tu reçois cette main 1 fois sur ${freq} environ.`);
+  let calc;
+  if(sk==='20'){calc=`Tu mets 20 bb pour gagner les 2,5 bb déjà au milieu. Pour que ce soit rentable sans jamais être payé, il faudrait que tout le monde se couche 89 % du temps. Le reste de la rentabilité vient de tes chances quand on te paie : ici ${pc(eG)} contre une bonne main.`}
+  else{calc=`Tu relances à 2,2 bb pour gagner les 2,5 bb déjà au milieu. Si tout le monde se couche plus de 47 % du temps, la relance rapporte même sans rien toucher. Quand on te paie, ce sont tes ${pc(eG)} contre une bonne main qui comptent.`}
   const first=S.pos.find((p,j)=>['in','prem'].includes(state(sk,j).cls[hand]));
-  out.push(['Où elle se joue',first?`À ${S.name}, elle se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, elle ne se joue depuis aucune place. C'est le cas de beaucoup de petites mains dépareillées : même au bouton, elles perdent plus qu'elles ne rapportent.`]);
-  return '<ul class="why">'+out.map(([t,x])=>`<li><span>${t}</span>${x}</li>`).join('')+'</ul>';
+  const where=first?`À ${S.name}, elle se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, elle ne se joue depuis aucune place.`;
+  return `<div class="whyc">
+    <h3 class="${good?'ok':'ko'}">${good?'Juste':'Raté'} : ${inR?(sk==='20'?'tapis':'on ouvre'):'on se couche'} avec ${handName(hand).toLowerCase().replace(/^paire/,'une paire').replace(/^(?!une)/,'')}</h3>
+    <p class="lead">${lead}</p>
+    <div class="nums">${tiles.map(([b,t])=>`<div class="num"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+    <h4>Pourquoi</h4><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>
+    <h4>Le calcul de rentabilité</h4><p class="calc">${calc}</p>
+    <p class="hyp">${where} Pot de départ : petite blinde 0,5 + grosse blinde 1 + ante de grosse blinde 1 = 2,5 bb. Pourcentages calculés par simulation (30 000 donnes par main).</p>
+  </div>`;
 }
 function answer(play){
   if(!cur||cur.done)return;cur.done=true;
@@ -369,7 +397,8 @@ function answer(play){
   q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[q.stack].pos[cur.k].id} ${D[q.stack].name}`,...q.miss].slice(0,12)}
   save();
   const verb=q.stack==='20'?'tapis':'ouverture';
-  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${cur.hand} est ${inR?'dans':'hors de'} la range (${verb}) depuis cette place.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''}${explain(q.stack,cur.k,cur.hand,inR)}`;
+  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(q.stack==='20'?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} L'explication est à droite.`;
+  $('qwhy').innerHTML=explain(q.stack,cur.k,cur.hand,inR,good);$('qwhy').hidden=false;
   $('qyes').disabled=$('qno').disabled=true;
   $('qgridlab').textContent=`${D[q.stack].pos[cur.k].name} · ${D[q.stack].name} : ta main est entourée`;
   $('qgrid').innerHTML=gridHTML(cur.s.cls,cur.hand);
