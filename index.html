@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.9.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.0.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -153,6 +153,12 @@ footer a{color:inherit}
 details.more{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
 details.more summary{cursor:pointer;font-weight:700;min-height:32px}
 details.more p{margin:8px 0}
+.th h2{font-size:21px;margin-top:6px}
+.th p{margin:0 0 12px}
+.formula{background:var(--feltdeep);color:#fff;border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.5;margin:6px 0 12px}
+.oopt{background:#fff;color:#08502b;border:0;border-radius:12px;font-family:inherit;font-weight:800;font-size:18px;min-height:52px;min-width:110px;padding:0 16px;cursor:pointer}
+.oopt.ok{background:#bfe8c9}.oopt.ko{background:#f6c3c3;color:#7a1010}
+.oopt:disabled{cursor:default}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -165,6 +171,7 @@ details.more p{margin:8px 0}
 <div class="tabs" role="tablist">
 <button role="tab" data-v="tab" aria-selected="true">Tableau</button>
 <button role="tab" data-v="quiz" aria-selected="false">Entraînement</button>
+<button role="tab" data-v="odds" aria-selected="false">Cotes et equity</button>
 </div>
 </div></header>
 
@@ -259,6 +266,73 @@ details.more p{margin:8px 0}
 <div class="miss" id="qmiss"><span>Aucune pour l'instant</span></div>
 <p><button class="btn" id="qreset">Remettre le score à zéro</button></p>
 </aside>
+</div></main>
+</div>
+
+<div id="v-odds" hidden>
+<main class="band"><div class="inner">
+<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="ex" aria-pressed="false">Exercices</button></div>
+<section id="o-th" class="cols th">
+<div>
+<h2>L'equity : ta part du pot</h2>
+<p>L'equity, c'est le pourcentage de fois où ta main gagnerait si toutes les cartes étaient distribuées jusqu'au bout. Avec 30 % d'equity dans un pot de 100, ta part « théorique » vaut 30.</p>
+<p>Dans l'onglet Entraînement, les chiffres « contre une main au hasard » et « contre une bonne main » sont des equity.</p>
+<h2>La value : ce que rapporte une décision</h2>
+<p>La value (espérance de gain), c'est ce qu'une décision te rapporte en moyenne si tu la répétais mille fois. Une décision rentable a une espérance positive, même si elle perd souvent.</p>
+<div class="calc"><b>Exemple :</b> le pot fait 30, tu paies 10 avec 30 % d'equity.<br>Gain moyen = 30 % × 40 (le pot final) − 10 (ta mise) = 12 − 10 = <b>+2</b>. Tu perds 7 fois sur 10, mais tu gagnes en moyenne.</div>
+<p>« Miser pour de la value », c'est miser parce que des mains moins bonnes que la tienne vont payer.</p>
+</div>
+<div>
+<h2>La cote du pot : l'equity qu'il te faut</h2>
+<div class="formula">Equity minimale = <b>ce que tu paies</b> ÷ <b>pot final</b> (pot + mise adverse + ton paiement)</div>
+<p>Exemple : pot de 20, l'adversaire mise 10. Tu paies 10 pour un pot final de 40 : 10 ÷ 40 = <b>25 %</b>. Si ta main gagne plus de 25 % du temps, payer est rentable.</p>
+<div class="scroll"><table>
+<thead><tr><th>Mise adverse</th><th>Equity minimale</th></tr></thead>
+<tbody><tr><td>1/3 du pot</td><td>20 %</td></tr><tr><td>1/2 pot</td><td>25 %</td></tr><tr><td>2/3 du pot</td><td>29 %</td></tr><tr><td>3/4 du pot</td><td>30 %</td></tr><tr><td>Le pot</td><td>33 %</td></tr><tr><td>2 fois le pot</td><td>40 %</td></tr></tbody></table></div>
+</div>
+<div>
+<h2>Les outs et la règle du 2 et 4</h2>
+<p>Les outs sont les cartes qui améliorent ta main en une main qui gagne. Pour estimer ton equity :</p>
+<div class="formula">Sur le flop, jusqu'à la river (2 cartes) : <b>outs × 4</b><br>Sur la turn, 1 carte à venir : <b>outs × 2</b></div>
+<p class="read" style="margin-top:6px">Au-delà de 8 outs, la règle ×4 surestime un peu : retire (outs − 8). Avec 15 outs : 60 − 7 = 53 % (réel 54 %).</p>
+<p>Attention : la règle ×4 suppose que tu verras les deux cartes. Face à une mise sur le flop qui n'est pas un tapis, compte plutôt une carte (×2), car il y aura une autre mise à la turn.</p>
+</div>
+<div>
+<h2>Les tirages à connaître</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tirage</th><th>Outs</th><th>Turn seule</th><th>Flop → river</th></tr></thead>
+<tbody id="outsTable"></tbody></table></div>
+<p class="read">Pourcentages exacts, calculés sur les cartes restantes (47 après le flop, 46 après la turn).</p>
+</div>
+</section>
+<section id="o-ex" hidden>
+<div class="main">
+<div>
+<div class="seg" id="otypes" style="margin-bottom:14px"></div>
+<div class="felt" style="text-align:left">
+<div class="pos" id="okind"></div>
+<div class="posn" id="oq" style="font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:6px 0 18px"></div>
+<div class="ans" id="oans" style="justify-content:flex-start"></div>
+</div>
+<div id="ofb" class="panel" style="margin-top:14px" hidden></div>
+<p><button class="btn" id="onext" hidden>Question suivante</button></p>
+</div>
+<aside class="panel">
+<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="stat"><b id="oOk">0</b><span>justes</span></div>
+<div class="stat"><b id="oTot">0</b><span>questions</span></div>
+<div class="stat"><b id="oPct">0 %</b><span>réussite</span></div>
+</div>
+<h2 style="font-size:18px">Trois types d'exercices</h2>
+<ul style="padding-left:20px;margin:0;display:grid;gap:6px;font-size:15px">
+<li><b>Cote du pot :</b> quelle equity faut-il pour payer cette mise ?</li>
+<li><b>Outs :</b> combien de cartes t'améliorent avec ce tirage ?</li>
+<li><b>Payer ou se coucher :</b> ton tirage a-t-il assez d'equity face à cette mise ?</li>
+</ul>
+<p><button class="btn" id="oreset">Remettre le score à zéro</button></p>
+</aside>
+</div>
+</section>
 </div></main>
 </div>
 
@@ -512,7 +586,7 @@ function qctrls(){
 }
 
 let view='tab';
-function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
+function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';$('v-odds').hidden=v!=='odds';if(v==='odds')window.oddsInit&&window.oddsInit();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
@@ -538,6 +612,55 @@ if(q.delay===undefined)q.delay=10;
 $('qdelay').value=String(q.delay);
 $('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
 render();
+}
+
+{
+const $=id=>document.getElementById(id);
+const DRAWS=[['Tirage couleur',9],['Suite par les deux bouts (ex. 8-9 sur 7-10-x)',8],['Suite ventrale (ex. 8-9 sur 6-10-x, il manque le 7)',4],['Deux overcards (ex. A-K sur 9-6-2), pour faire une paire',6],['Couleur + suite par les deux bouts',15],['Couleur + suite ventrale',12],['Paire servie, pour faire un brelan',2],['Brelan sur la turn, pour améliorer en full ou carré',10],['Double paire, pour faire un full',4],['Une overcard (ex. A-x sur 9-6-2), pour faire une paire d\'as',3]];
+const pct=x=>Math.round(x)+' %';
+const one=o=>o/46*100,oneF=o=>o/47*100,two=o=>(1-(47-o)*(46-o)/(47*46))*100;
+$('outsTable').innerHTML=DRAWS.slice(0,9).map(([n,o])=>`<tr><td style="white-space:normal;font-weight:600">${n.replace(/ \(.*\)/,'')}</td><td>${o}</td><td>${pct(one(o))}</td><td>${/sur la turn/.test(n)?'—':pct(two(o))}</td></tr>`).join('');
+let os={ok:0,tot:0,type:'all'},cur=null;
+try{const v=JSON.parse(localStorage.getItem('rm_odds')||'null');if(v)Object.assign(os,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){}};
+const TYPES=[['all','Tous'],['pot','Cote du pot'],['outs','Outs'],['call','Payer ou se coucher']];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FR=[[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[3/4,'3/4 du pot'],[1,'le pot'],[2,'2 fois le pot']];
+function make(){
+  const t=os.type==='all'?['pot','outs','call'][ri(0,2)]:os.type;
+  if(t==='pot'){const pot=ri(2,20)*10,[f,fn]=FR[ri(0,FR.length-1)],bet=Math.round(pot*f);const need=bet/(pot+2*bet)*100;
+    const right=Math.round(need);const pool=[Math.round(bet/(pot+bet)*100),right+5,right-5,right+10,right-8].filter(x=>x>=8&&x<=70&&x!==right);const opts=[right,...shuffle([...new Set(pool)]).slice(0,3)];
+    return {t,kind:'Cote du pot',q:`Le pot fait ${pot}. Ton adversaire mise ${bet} (${fn}). Quelle equity minimale te faut-il pour payer ?`,opts:shuffle(opts).map(o=>o+' %'),ans:right+' %',
+      why:`Tu paies <b>${bet}</b> pour un pot final de ${pot} + ${bet} + ${bet} = <b>${pot+2*bet}</b>. ${bet} ÷ ${pot+2*bet} = <b>${need.toFixed(1).replace('.',',')} %</b>. Repère : face à ${fn}, il faut environ ${right} %.`}}
+  if(t==='outs'){const [n,o]=DRAWS[ri(0,DRAWS.length-1)];const set=new Set([o]);while(set.size<4){const x=o+ri(-5,6);if(x>0&&x<=16)set.add(x)}
+    return {t,kind:'Outs',q:`Ton tirage : ${n}. Combien d'outs as-tu ?`,opts:shuffle([...set]).map(String),ans:String(o),
+      why:`<b>${o} outs.</b> ${o===9?'13 cartes de la couleur, moins les 4 visibles (2 en main, 2 au flop) = 9.':o===8?'Deux hauteurs complètent la suite, 4 cartes chacune = 8.':o===4&&/ventrale/.test(n)?'Une seule hauteur complète la suite : 4 cartes.':o===6?'3 cartes pour chaque overcard = 6.':o===15?'9 pour la couleur + 8 pour la suite, moins 2 cartes comptées deux fois = 15.':o===12?'9 pour la couleur + 4 pour la suite, moins 1 carte comptée deux fois = 12.':o===2?'Il reste 2 cartes de ta hauteur.':o===10?'1 carte pour le carré, plus 3 cartes pour chacune des 3 autres cartes du tableau (qui te donnent un full) = 10.':o===4?'2 cartes pour chacune de tes paires = 4.':'Il reste 3 as.'} Avec la règle : ×4 sur le flop ≈ ${Math.min(o*4,100)} %, ×2 sur la turn ≈ ${o*2} %.`}}
+  const [n,o]=DRAWS[ri(0,6)];const street=ri(0,1)?'turn':'flop';const pot=ri(3,20)*10,[f,fn]=FR[ri(0,FR.length-1)],bet=Math.round(pot*f);
+  const allin=street==='flop'&&ri(0,1)===1;const eq=street==='turn'?one(o):allin?two(o):oneF(o);const need=bet/(pot+2*bet)*100;const call=eq>=need;
+  return {t:'call',kind:'Payer ou se coucher',q:`${street==='turn'?'Sur la turn':'Sur le flop'}, tu as : ${n.replace(/ \(.*\)/,'')}. Pot de ${pot}, ton adversaire ${allin?'fait tapis':'mise'} ${bet} (${fn}). Tu paies ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+    why:`Il te faut <b>${pct(need)}</b> (${bet} ÷ ${pot+2*bet}). ${street==='turn'?'Il reste 1 carte':allin?'C\'est un tapis : tu verras turn et river':'Ce n\'est pas un tapis : compte une seule carte, il y aura une autre mise'}, donc avec ${o} outs, ton equity est d'environ <b>${pct(eq)}</b> (règle : ${o} × ${street==='flop'&&allin?4:2} ≈ ${o*(street==='flop'&&allin?4:2)} %). ${call?`${pct(eq)} ≥ ${pct(need)} : payer est rentable.`:`${pct(eq)} < ${pct(need)} : se coucher, sauf si tu comptes gagner beaucoup plus quand tu touches.`}`}}
+function render(){
+  $('otypes').innerHTML=TYPES.map(([k,l])=>`<button data-ot="${k}" aria-pressed="${os.type===k}">${l}</button>`).join('');
+  cur=make();$('okind').textContent=cur.kind;$('oq').textContent=cur.q;
+  $('oans').innerHTML=cur.opts.map(o=>`<button class="oopt" data-oa="${o}">${o}</button>`).join('');
+  $('ofb').hidden=true;$('onext').hidden=true;stats();
+}
+function stats(){$('oOk').textContent=os.ok;$('oTot').textContent=os.tot;$('oPct').textContent=os.tot?Math.round(os.ok/os.tot*100)+' %':'0 %'}
+function answer(a){if(!cur||cur.done)return;cur.done=true;const good=a===cur.ans;os.tot++;if(good)os.ok++;save();
+  document.querySelectorAll('.oopt').forEach(b=>{b.disabled=true;if(b.dataset.oa===cur.ans)b.classList.add('ok');else if(b.dataset.oa===a)b.classList.add('ko')});
+  $('ofb').innerHTML=`<h3 style="margin:0 0 6px;font-size:20px;color:${good?'var(--felt)':'var(--red)'}">${good?'Juste':'Raté'} : ${cur.ans}</h3><p style="margin:0;font-size:16px;line-height:1.5">${cur.why}</p>`;
+  $('ofb').hidden=false;$('onext').hidden=false;$('onext').focus();stats()}
+let started=false;
+window.oddsInit=()=>{if(!started){started=true;render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.os){$('o-th').hidden=b.dataset.os!=='th';$('o-ex').hidden=b.dataset.os!=='ex';document.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b.dataset.ot){os.type=b.dataset.ot;save();render()}
+  else if(b.dataset.oa!==undefined)answer(b.dataset.oa);
+  else if(b.id==='onext')render();
+  else if(b.id==='oreset'){os.ok=0;os.tot=0;save();stats()}});
+document.addEventListener('keydown',e=>{if(view_is_odds()&&e.key==='Enter'&&cur&&cur.done){e.preventDefault();render()}});
+function view_is_odds(){return !$('v-odds').hidden&&!$('o-ex').hidden}
 }
 {
 const upd=document.getElementById('upd'),msg=document.getElementById('updMsg');
