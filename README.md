@@ -1,6 +1,6 @@
 # Ranges MTT
 
-Logiciel d'étude des ranges préflop pour les tournois de poker (MTT) : une grille de mains par position et par tapis, pour des tables à 9 ou à 6 joueurs. Cinq onglets : **Théorie** (15 chapitres), **Range** (tableau des ranges + entraînement préflop, avec mode chrono), **Cotes et equity** (calculateur), **Exercices et études de cas** (entraînement préflop, exercices de cotes avec de vraies cartes et chrono, 29 études de cas reliées aux tableaux de ranges) et **Sources** (en bref, chiffres par tapis, listes de mains, forums) qui compare les ranges 6 joueurs publiées en ligne (sites, guides, forums).
+Logiciel d'étude des ranges préflop pour les tournois de poker (MTT) : une grille de mains par position et par tapis, pour des tables à 9 ou à 6 joueurs. Cinq onglets : **Théorie** (15 chapitres en 6 parties), **Range** (tableau des ranges + entraînement préflop, avec mode chrono 10 / 6 / 4 / 2 s), **Exercices et études de cas** (exercices de calcul avec de vraies cartes et chrono, 41 études de cas rangées par thème et par niveau, dont 6 aléatoires), **Cotes et equity** (calculateur, fiches de référence, equity des 169 mains à 2, 6 et 9 joueurs) et **Sources** (en bref, chiffres par tapis, listes de mains, forums) qui compare les ranges 6 joueurs publiées en ligne (sites, guides, forums).
 
 ## Télécharger
 

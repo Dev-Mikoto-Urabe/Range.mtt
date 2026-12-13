@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='2.5.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.6.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1310);--ink:light-dark(#111614,#e9efeb);--soft:light-dark(#5b6661,#9fb0a7);--line:light-dark(#dfe5e1,#24322b);--off:light-dark(#f1f4f2,#16211c);--felt:light-dark(#0b6b3a,#1f9a5a);--feltdeep:light-dark(#08502b,#0d3d24);--red:light-dark(#d0152f,#ff4d63);--gold:light-dark(#e0a400,#f2c230);--onfelt:#ffffff}
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f0,#0b1310);--ink:light-dark(#1b211e,#e9efeb);--soft:light-dark(#5a615c,#9fb0a7);--line:light-dark(#dcd8cb,#24322b);--off:light-dark(#eeebe1,#16211c);--felt:light-dark(#0b6b3a,#1f9a5a);--feltdeep:light-dark(#08502b,#0d3d24);--red:light-dark(#d0152f,#ff4d63);--gold:light-dark(#e0a400,#f2c230);--onfelt:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
@@ -275,6 +275,21 @@ details.more p{margin:8px 0}
 @container (max-width:520px){.pt-mid .pot small,.pt-mid .eff{display:none}.pt-mid{top:30%}#qpt .cards{top:60%}}
 [hidden]{display:none!important}
 .c.x6{position:relative}.c.x6::after{content:'';position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#f2c230;box-shadow:0 0 0 1px #000a}.gx{margin:6px 0 0;font-size:14px;color:var(--soft)}.gx b{color:var(--ink)}
+
+.th{font-size:17px;line-height:1.7}.th p,.th .li{max-width:72ch}.th .cols p,.th .cols .li{max-width:none}
+.chnav{display:grid;gap:8px;margin-bottom:18px}
+.chgrp{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chg{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--felt);padding-top:11px}
+@media(max-width:700px){.chgrp{grid-template-columns:1fr;gap:2px}.chg{padding-top:0}}
+.refgrid{display:grid;gap:16px}
+.rt th,.rt td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.rt thead th{background:var(--off);font-size:13px}.rt tbody th{font-weight:800}
+.rt td.up{color:#0b6b3a;font-weight:700}.rt td.dn{color:#b3261e;font-weight:700}
+.eqscroll{max-height:70vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}.eqscroll thead th{position:sticky;top:0}
+.csf{margin:8px 0 6px}.csf small{opacity:.7;font-weight:700}
+.cg{margin-top:6px}.cgd{margin:-2px 0 10px}
+.lv{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:1px 8px;background:var(--off);color:var(--soft);margin-right:4px}
+.lv.l1{background:#dff1e4;color:#0b6b3a}.lv.l2{background:#f6ebc6;color:#7a5b00}.lv.l3{background:#f6d7d2;color:#8d2418}
 </style>
 </head>
 <body>
@@ -286,8 +301,8 @@ details.more p{margin:8px 0}
 <div class="tabs" role="tablist">
 <button role="tab" data-v="th" aria-selected="true">Théorie</button>
 <button role="tab" data-v="range" aria-selected="false">Range</button>
-<button role="tab" data-v="odds" aria-selected="false">Cotes et equity</button>
 <button role="tab" data-v="ex" aria-selected="false">Exercices et études de cas</button>
+<button role="tab" data-v="odds" aria-selected="false">Cotes et equity</button>
 <button role="tab" data-v="src" aria-selected="false">Sources</button>
 </div>
 </div></header>
@@ -409,6 +424,7 @@ details.more p{margin:8px 0}
 </div>
 <div id="v-odds" hidden>
 <main class="band"><div class="inner">
+<div class="seg" id="cqsub" style="margin-bottom:18px"><button data-cq="calc" aria-pressed="true">Calculateur</button><button data-cq="ref" aria-pressed="false">Fiches de référence</button><button data-cq="eqh" aria-pressed="false">Equity des mains</button></div>
 <section id="o-calc">
 <div class="main">
 <div class="panel">
@@ -425,14 +441,15 @@ details.more p{margin:8px 0}
 <div class="panel" id="cOut"></div>
 </div>
 </section>
+<section id="o-ref" hidden><h2 style="margin-top:0">Fiches de référence</h2><p class="read" style="margin-top:0">Les chiffres à connaître, calculés exactement. À relire avant de jouer, ou pour vérifier ton calcul de tête.</p><div id="refbody"></div></section>
+<section id="o-eqh" hidden><h2 style="margin-top:0">Equity des mains de départ</h2><p class="read" style="margin-top:0">Les 169 mains, classées selon leur equity contre des mains au hasard. Contre un seul adversaire, les grosses cartes dominent ; à plusieurs, les paires et les assorties connectées gagnent des places. Les chiffres sont simulés (30 000 tirages par main).</p><div id="eqhctl"></div><div class="scroll eqscroll"><table id="eqhtbl" class="rt"></table></div></section>
 
 
 </div></main>
 </div>
 <div id="v-ex" hidden>
-<div class="band"><div class="inner"><div class="seg" id="xsub" style="margin:18px 0 0"><button data-xs="ranges" aria-pressed="true">Ranges préflop</button><button data-xs="odds" aria-pressed="false">Cotes et equity</button><button data-xs="cases" aria-pressed="false">Études de cas</button></div></div></div>
-<div id="x-ranges"></div>
-<div id="x-odds" hidden>
+<div class="band"><div class="inner"><div class="seg" id="xsub" style="margin:18px 0 0"><button data-xs="odds" aria-pressed="true">Exercices de calcul</button><button data-xs="cases" aria-pressed="false">Études de cas</button></div></div></div>
+<div id="x-odds">
 <main class="band"><div class="inner">
 <section id="o-ex">
 <div class="seg" id="otypes" style="margin-bottom:14px"></div>
@@ -830,7 +847,7 @@ function stats(){
   $('qmiss').innerHTML=q.miss.length?q.miss.map(m=>`<span>${m}</span>`).join(''):'<span>Aucune pour l\'instant</span>';
 }
 function qctrls(){
-  $('qlim').innerHTML=[[0,'Sans chrono'],[6,'Chrono 6 s'],[4,'Chrono 4 s'],[2,'Chrono 2 s']].map(([k,l])=>`<button data-ql="${k}" aria-pressed="${(q.limit||0)===k}">${l}</button>`).join('');
+  $('qlim').innerHTML=[[0,'Sans chrono'],[10,'Chrono 10 s'],[6,'Chrono 6 s'],[4,'Chrono 4 s'],[2,'Chrono 2 s']].map(([k,l])=>`<button data-ql="${k}" aria-pressed="${(q.limit||0)===k}">${l}</button>`).join('');
   $('qtsel').innerHTML=[['9','Table à 9'],['6','Table à 6'],['mix','Les deux, au hasard']].map(([k,l])=>`<button data-qt="${k}" aria-pressed="${(q.tmode||'9')===k}">${l}</button>`).join('');
   $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${k==='all'?'Tous les tapis':D[k].name}</button>`).join('');
   $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'||q.tmode==='mix'}">Toutes les places</button>`+(q.stack==='all'||q.tmode==='mix'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
@@ -903,10 +920,8 @@ function renderSrc(){
   $('srcforum').innerHTML=SFOR.map(f=>`<div class="sf"><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
   $('srcsum').innerHTML=SRCSUM}
 let rsub='tab';
-function quizTo(where){const q=$('v-quiz');if(where==='ex'){$('x-ranges').appendChild(q);q.hidden=false;view='quiz';if(!cur){qctrls();deal();stats()}}else{$('v-range').appendChild(q)}}
-window.quizTo=quizTo;
-function rshow(s){rsub=s;view=s;if(s==='quiz')quizTo('range');$('v-tab').hidden=s!=='tab';$('v-quiz').hidden=s!=='quiz';document.querySelectorAll('[data-rs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rs===s));if(s==='quiz'&&!cur){qctrls();deal();stats()}}
-function show(v){view=v==='range'?rsub:v;['th','range','odds','ex','src'].forEach(x=>$('v-'+x).hidden=x!==v);if(v==='range')rshow(rsub);if(v==='src')renderSrc();if(v==='th'||v==='odds'||v==='ex')window.oddsInit&&window.oddsInit(v);if(v==='ex'&&window.exSub==='ranges')view='quiz';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+function rshow(s){rsub=s;view=s;$('v-tab').hidden=s!=='tab';$('v-quiz').hidden=s!=='quiz';document.querySelectorAll('[data-rs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rs===s));if(s==='quiz'&&!cur){qctrls();deal();stats()}}
+function show(v){view=v==='range'?rsub:v;['th','range','odds','ex','src'].forEach(x=>$('v-'+x).hidden=x!==v);if(v==='range')rshow(rsub);if(v==='src')renderSrc();if(v==='th'||v==='odds'||v==='ex')window.oddsInit&&window.oddsInit(v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
@@ -938,7 +953,7 @@ if(q.delay===undefined)q.delay=10;
 $('qdelay').value=String(q.delay);
 $('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
 const LABS=[];for(let i=0;i<13;i++)for(let j=0;j<13;j++)LABS.push(lab(i,j));
-window.RMDATA={get D(){return D},get TS(){return TS},useTable,state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
+window.RMDATA={get D(){return D},get TS(){return TS},useTable,state,EQ,NASH,EQR,handName,gridHTML,labs:LABS,EQN};
 render();
 }
 
@@ -1169,7 +1184,7 @@ const CH=[
 <p>L'equity, c'est le <b>pourcentage de fois où ta main gagnerait</b> si on distribuait toutes les cartes restantes, un très grand nombre de fois. Avec 30 % d'equity dans un pot de 100, ta part « théorique » du pot vaut 30.</p>
 <p>Deux idées à retenir :</p>
 <ul class="li"><li>L'equity dépend de <b>ce que ton adversaire peut avoir</b>. Contre une main précise, contre une main au hasard ou contre toute une range, ce n'est pas le même chiffre.</li><li>Elle change à chaque carte : elle monte quand tu touches, elle chute quand tu rates.</li></ul>
-<p>Dans l'onglet Entraînement, « contre une main au hasard » et « contre une bonne main » sont des equity : A♠K♠ a ${P0(RM().EQ.AKs[0])} contre une main au hasard, mais seulement ${P0(RM().EQ.AKs[1])} contre une bonne main.</p>
+<p>Dans l'onglet Range (Entraînement), « contre une main au hasard » et « contre une bonne main » sont des equity : A♠K♠ a ${P0(RM().EQ.AKs[0])} contre une main au hasard, mais seulement ${P0(RM().EQ.AKs[1])} contre une bonne main.</p>
 ${T('À retenir','Une main n\'est jamais « bonne » ou « mauvaise » dans l\'absolu. Elle est bonne <b>contre telle range</b>.')}
 </div>
 <div>
@@ -1724,6 +1739,108 @@ CASES.push(
     lesson:`<b>${hand} en ${pos} : coucher à 20 bb, tapis à 10 bb.</b> Le tableau s'élargit de ${n1(a)} % à ${n1(b)} % des mains quand le tapis raccourcit.`}}}
 );
 
+/* ===== études de cas supplémentaires (v2.6) ===== */
+const dec=x=>String(+x.toFixed(2)).replace('.',',');
+CASES.push(
+{id:'cs24',title:'Les mains que seule la table à 6 ouvre',tag:'Préflop · 50 bb',sum:'La même main, la même place : à 9 joueurs on se couche, à 6 on ouvre.',build(){
+  const sk='50',cands=[['HJ',['K6s','K5s','76s','Q6s','86s','54s','K4s']],['CO',['K5s','K4s','54s','75s','Q5s','65s','K3s']]],steps=[],got=[];
+  for(const [pos,hs] of cands){const h=hs.find(x=>withT('6',()=>inRange(sk,pos,x))&&!withT('9',()=>inRange(sk,pos,x)));if(!h)continue;got.push([pos,h]);
+    steps.push(withT('9',()=>rangeStep(sk,pos,h,got.length===1?'Tournoi à 50 bb. Une main que les tableaux traitent autrement selon la taille de la table : d\'abord à 9 joueurs.':'Une autre place, la même idée : à 9 joueurs d\'abord.')));
+    steps.push(withT('6',()=>rangeStep(sk,pos,h,'Même main, même place, même tapis, mais la table n\'a plus que 6 joueurs.')))}
+  const why='Il reste moins de joueurs à parler derrière toi : moins de risque de tomber sur une main plus forte, donc on peut ouvrir plus large';
+  steps.push({q:'Pourquoi une main peut-elle s\'ouvrir à 6 joueurs mais pas à 9, depuis la même place ?',opts:[why,'À 6 joueurs, les adversaires se couchent toujours','Les cartes ne sont pas les mêmes à 6 joueurs','Le pot de départ est plus petit à 6 joueurs'],ans:why,why:'C\'est le nombre de joueurs <b>derrière</b> toi qui compte. À 6 joueurs, le début de table a 5 joueurs derrière lui, comme le Lojack à 9.'});
+  return {hand:[],board:[],steps,lesson:'<b>Une place à 6 joueurs ouvre plus large que la même place à 9.</b> '+got.map(g=>g[1]+' en '+g[0]).join(' et ')+' passent de « coucher » à « ouvrir ».'}}},
+{id:'cs25',title:'Le cutoff à 100 bb : cinq mains à la frontière',tag:'Préflop · 100 bb',sum:'Des mains que l\'intuition hésite à ouvrir : le tableau tranche.',build(){
+  const hs=['A9o','K9s','J8s','65s','KTo'];
+  const steps=withT('9',()=>hs.map((h,i)=>rangeStep('100','CO',h,i===0?'Table à 9 joueurs, tournoi à 100 bb. Tout le monde se couche jusqu\'à toi, au cutoff. Cinq mains, une par une.':null)));
+  const n=withT('9',()=>hs.filter(h=>inRange('100','CO',h)).length);
+  return {hand:[],board:[],steps,lesson:`<b>${n} de ces ${hs.length} mains s'ouvrent au cutoff.</b> Les mains à la frontière se jouent par leur type (assortie, connectée, as faible) plus que par leur « force » : c'est ce que le tableau retient pour toi.`}}},
+{id:'cs26',title:'Le tapis de la petite blinde à 10 bb',tag:'Tapis courts · 10 bb',sum:'La petite blinde pousse beaucoup plus large que les autres places.',build(){
+  const hs=['A5o','Q8s','T8o','95o','72o'],R=RM();
+  const ids=['UTG','CO','BTN','SB'],pc=withT('9',()=>ids.map(id=>[id,R.state('10',R.D['10'].pos.findIndex(p=>p.id===id)).pct])),best=pc.slice().sort((a,b)=>b[1]-a[1])[0];
+  const nm={UTG:'Début de table (UTG)',CO:'Cutoff (CO)',BTN:'Bouton (BTN)',SB:'Petite blinde (SB)'};
+  const steps=withT('9',()=>hs.map((h,i)=>rangeStep('10','SB',h,i===0?'Table à 9 joueurs, 10 bb, ante de grosse blinde. Tout le monde se couche jusqu\'à ta petite blinde : tapis ou coucher.':null)));
+  steps.push({q:'À 10 bb, quelle place pousse la plus grande part de ses mains ?',opts:ids.map(i=>nm[i]),ans:nm[best[0]],why:`Début de table ${n1(pc[0][1])} %, cutoff ${n1(pc[1][1])} %, bouton ${n1(pc[2][1])} %, petite blinde <b>${n1(pc[3][1])} %</b>. En petite blinde, il ne reste qu'une personne à battre.`});
+  return {hand:[],board:[],steps,lesson:`<b>En petite blinde, à 10 bb, on pousse environ ${n0(best[1])} % des mains.</b> Un seul adversaire derrière, des blindes à voler : presque toute main qui a un peu de valeur pousse.`}}},
+{id:'cs27',title:'Voler les blindes : combien de folds te faut-il ?',tag:'Tapis courts · 20 à 40 bb',sum:'Le calcul simple qui dit si ton vol est rentable avant même de regarder ta main.',build(){
+  const R=2.2,fa=R/(R+2.5)*100,fb=R/(R+1.5)*100,R3=3,f3=R3/(R3+2.5)*100;
+  return {hand:[],board:[],steps:[
+    {intro:'Bouton. Tout le monde se couche jusqu\'à toi. Le pot de départ est de 2,5 bb (petite blinde 0,5 + grosse blinde 1 + ante 1). Tu ouvres à 2,2 bb.',q:'Quel pourcentage de folds te faut-il pour que ton vol soit rentable, sans compter ton equity quand on te paie ?',opts:pctOpts(fa,[]),ans:Math.round(fa)+' %',why:`Tu risques 2,2 pour gagner 2,5. Il faut gagner plus souvent que 2,2 ÷ (2,2 + 2,5) = <b>${P1(fa)}</b>.`},
+    {q:'Même situation, mais sans ante (pot de départ 1,5 bb). Combien de folds te faut-il ?',opts:pctOpts(fb,[]),ans:Math.round(fb)+' %',why:`2,2 ÷ (2,2 + 1,5) = <b>${P1(fb)}</b>. Sans ante, il y a moins à gagner : voler est bien plus dur.`},
+    {q:'Tu passes à une relance de 3 bb (avec ante). Que se passe-t-il pour les folds nécessaires ?',opts:['Ils montent à environ '+Math.round(f3)+' %','Ils baissent','Ils ne changent pas','Ils disparaissent'],ans:'Ils montent à environ '+Math.round(f3)+' %',why:`3 ÷ (3 + 2,5) = <b>${P1(f3)}</b>. Une plus grosse mise demande plus de folds pour le même gain.`},
+    {q:'Les blindes se couchent environ 55 % du temps contre toi. Ton vol à 2,2 bb est rentable ?',opts:['Oui, sans même compter ton equity','Non, il faut 60 %','Seulement avec une bonne main','On ne peut pas le savoir'],ans:'Oui, sans même compter ton equity',why:`55 % > ${P0(fa)} : tu gagnes en moyenne même si tu n'as jamais de bonne main quand on te paie. C'est ce qui élargit les ranges de vol au bouton.`}
+  ],lesson:`<b>Voler coûte 2,2 pour gagner 2,5 : il faut ${P0(fa)} de folds avec ante, ${P0(fb)} sans.</b> L'ante rend les vols plus rentables ; une mise plus grosse les rend plus chers.`}}},
+{id:'cs28',title:'Tapis à 10 bb : la fold equity fait le bénéfice',tag:'Tapis courts · 10 bb',sum:'Une main qui perd quand on la paie peut quand même gagner à pousser.',build(){
+  const S=10,e=.38,f1=.45,f2=.35,tot=2*S+1.5,Ec=e*tot-S,ev1=f1*2.5+(1-f1)*Ec,ev2=f2*2.5+(1-f2)*Ec;
+  return {hand:[],board:[],steps:[
+    {intro:`Bouton, ${S} bb, ante de grosse blinde (pot de départ 2,5 bb). Tu fais tapis. Quand on te paie, ta main a ${Math.round(e*100)} % d'equity. Les blindes se couchent ${Math.round(f1*100)} % du temps.`,q:'Quel est le pot final quand on te paie ?',opts:['20 bb','21,5 bb','22,5 bb','25 bb'],ans:'21,5 bb',fixed:true,why:`Ton tapis (${S}) + le sien (${S}) + les blindes et l'ante (1,5 bb en jetons morts) = <b>${n1(tot)} bb</b>.`},
+    {q:'Quel est ton EV quand on te paie ?',opts:distinctOpts(sgn(Ec),[sgn(Ec+2),sgn(Ec-2),sgn(Ec+4),'+0,0'],4,.4,x=>parseFloat(x.replace('−','-').replace(',','.'))),ans:sgn(Ec),why:`${Math.round(e*100)} % × ${n1(tot)} − ${S} = <b>${sgn(Ec)} bb</b> : tu perds quand on te paie.`},
+    {q:`Et ton EV total, avec ${Math.round(f1*100)} % de folds (tu gagnes 2,5 bb à chaque fold) ?`,opts:distinctOpts(sgn(ev1),[sgn(ev1+1.2),sgn(ev1-1.2),sgn(ev1+2.5),sgn(-1)],4,.3,x=>parseFloat(x.replace('−','-').replace(',','.'))),ans:sgn(ev1),why:`${dec(f1)} × 2,5 + ${dec(1-f1)} × (${sgn(Ec)}) = <b>${sgn(ev1)} bb</b>. Une main qui perd quand on la paie devient rentable grâce aux folds.`},
+    {q:`Si les blindes ne se couchent plus que ${Math.round(f2*100)} % du temps, que devient le tapis ?`,opts:['Toujours rentable','Il perd de l\'argent','Il est neutre exactement','On ne peut pas le savoir'],ans:ev2>0?'Toujours rentable':'Il perd de l\'argent',fixed:true,why:`${dec(f2)} × 2,5 + ${dec(1-f2)} × (${sgn(Ec)}) = <b>${sgn(ev2)} bb</b>. Les folds ont fait toute la différence.`}
+  ],lesson:`<b>EV d'un tapis = fold × 2,5 + (1 − fold) × (equity × ${n1(tot)} − ${S}).</b> Avec la même main, ${Math.round(f1*100)} % de folds donnent ${sgn(ev1)} bb, ${Math.round(f2*100)} % donnent ${sgn(ev2)} bb.`}}},
+{id:'cs29',title:'Compter ses outs : quatre tirages',tag:'Après le flop',sum:'Avec de vraies cartes : combien de cartes améliorent ta main, et pour quelle equity ?',build(){
+  const sets=[[['Jh','Th'],['9s','8c','2d'],'tirage quinte par les deux bouts'],[['Ah','5h'],['Kh','9h','3c'],'tirage couleur au nut'],[['Kd','Qc'],['Jh','9d','2s'],'tirage quinte ventral'],[['8h','7h'],['9h','6c','2h'],'couleur + quinte']];
+  const steps=sets.map(([h,b,nm],i)=>{const hand=sc(h),board=sc(b),o=outsOf(hand,board);
+    return {intro:i===0?'Compte uniquement les cartes qui te donnent une couleur ou une quinte (les paires ne comptent pas ici).':null,cards:tbl(hand,board),q:`Combien d'outs as-tu pour la couleur ou la quinte (${nm}) ?`,opts:distinctOpts(String(o.tot),['4','6','8','9','12','15','17'],4,0),ans:String(o.tot),
+      why:`${o.fl?`Couleur : ${o.fl} cartes. `:''}${o.st?`Quinte : ${o.st} cartes de plus${o.both?` (certaines font aussi la couleur : on ne les compte qu'une fois)`:''}. `:''}Total : <b>${o.tot} outs</b>. Avec deux cartes à venir, cela fait ${P0(eq2(o.tot))} ; avec une seule, ${P0(eq1(o.tot,47))}.`}});
+  steps.push({q:'Avec 8 outs et deux cartes à venir, que donne la règle du 4 ?',opts:['16 %','24 %','32 %','40 %'],ans:'32 %',fixed:true,why:`8 × 4 = <b>32 %</b> (exact : ${P1(eq2(8))}). Avec une seule carte à venir, la règle du 2 donne 16 % (exact : ${P1(eq1(8,47))}).`});
+  return {hand:[],board:[],steps,lesson:'<b>Compte, puis multiplie : ×2 avec une carte à venir, ×4 avec deux.</b> Quatre outs (ventrale), huit (deux bouts), neuf (couleur) et quinze (couleur + quinte) sont les chiffres à reconnaître au premier coup d\'œil.'}}},
+{id:'cs30',title:'La règle du 4 ment au-dessus de 8 outs',tag:'Après le flop',sum:'Pourquoi 12 ou 15 outs ne valent pas 48 % ou 60 %.',build(){
+  const rows=[8,12,15].map(o=>({o,exact:eq2(o),r4:o*4,adj:o*4-Math.max(0,o-8)}));
+  return {hand:[],board:[],steps:[
+    {intro:'La règle du 4 (outs × 4) est une approximation pratique. Regardons où elle devient fausse.',q:'Avec 8 outs et deux cartes à venir, la règle du 4 donne 32 %. Quelle est la valeur exacte ?',opts:pctOpts(rows[0].exact,[]),ans:Math.round(rows[0].exact)+' %',why:`1 − (39 ÷ 47) × (38 ÷ 46) = <b>${P1(rows[0].exact)}</b>. La règle est presque exacte.`},
+    {q:'Avec 12 outs, la règle du 4 donne 48 %. La valeur exacte est :',opts:pctOpts(rows[1].exact,[48]),ans:Math.round(rows[1].exact)+' %',why:`<b>${P1(rows[1].exact)}</b>. La règle surestime de ${n1(rows[1].r4-rows[1].exact)} points : quand tu rates la turn, il reste moins de bonnes cartes pour la river.`},
+    {q:'Avec 15 outs, la règle du 4 donne 60 %. La valeur exacte est :',opts:pctOpts(rows[2].exact,[60]),ans:Math.round(rows[2].exact)+' %',why:`<b>${P1(rows[2].exact)}</b>. La règle surestime de ${n1(rows[2].r4-rows[2].exact)} points.`},
+    {q:'Quelle correction rapide rapproche la règle du 4 du vrai chiffre ?',opts:['Retirer 1 point par out au-dessus de 8','Ajouter 5 %','Diviser par deux','Aucune, elle est exacte'],ans:'Retirer 1 point par out au-dessus de 8',fixed:true,why:`12 outs : 48 − 4 = <b>44 %</b> (exact ${P0(rows[1].exact)}). 15 outs : 60 − 7 = <b>53 %</b> (exact ${P0(rows[2].exact)}).`}
+  ],lesson:'<b>×4 jusqu\'à 8 outs, puis retire (outs − 8).</b> Les gros tirages valent un peu moins que ce que ×4 annonce.'}}},
+{id:'cs31',title:'Défendre la grosse blinde contre une ouverture : le prix',tag:'Préflop · tapis profonds',sum:'La grosse blinde paie à bon marché : le calcul de l\'equity requise.',build(){
+  const p0=2.5,o=2.2,c1=o-1,f1=c1/(p0+o+c1)*100,o2=3,c2=o2-1,f2=c2/(p0+o2+c2)*100,f3=c1/(p0+2*o+c1)*100;
+  return {hand:[],board:[],steps:[
+    {intro:'Tu es en grosse blinde (1 bb déjà posée, pot de départ 2,5 bb avec l\'ante). Le bouton ouvre à 2,2 bb, tout le monde se couche.',q:'Combien dois-tu ajouter pour payer ?',opts:['1 bb','1,2 bb','2,2 bb','3,2 bb'],ans:'1,2 bb',fixed:true,why:'Ouverture 2,2 − ta blinde de 1 = <b>1,2 bb</b>.'},
+    {q:'Quelle equity te faut-il pour que payer soit rentable ?',opts:pctOpts(f1,[]),ans:Math.round(f1)+' %',why:`Pot final : 2,5 + 2,2 + 1,2 = 5,9. 1,2 ÷ 5,9 = <b>${P1(f1)}</b>. C'est un prix très bas : la grosse blinde défend large.`},
+    {q:'Le bouton ouvre à 3 bb à la place. Quelle equity te faut-il ?',opts:pctOpts(f2,[]),ans:Math.round(f2)+' %',why:`Tu ajoutes 2 bb pour un pot final de 2,5 + 3 + 2 = 7,5 : 2 ÷ 7,5 = <b>${P1(f2)}</b>. Plus l'ouverture est grosse, plus il faut d'equity.`},
+    {q:'Le cutoff paie l\'ouverture à 2,2 bb avant toi. Que devient l\'equity requise pour payer 1,2 bb ?',opts:['Elle baisse (environ '+Math.round(f3)+' %)','Elle monte','Elle ne change pas','On ne peut pas la calculer'],ans:'Elle baisse (environ '+Math.round(f3)+' %)',why:`Le pot final est maintenant 2,5 + 2,2 + 2,2 + 1,2 = 8,1 : 1,2 ÷ 8,1 = <b>${P1(f3)}</b>. Plus il y a de jetons morts, moins tu as besoin d'equity.`},
+    {q:'Pourquoi, malgré ce bon prix, ne faut-il pas payer avec toutes les mains ?',opts:['Parce que tu seras hors de position et que ton equity se réalise moins bien après le flop','Parce que les mains faibles ne gagnent jamais','Parce que la grosse blinde n\'a pas le droit de relancer','Parce que le prix est en réalité plus élevé'],ans:'Parce que tu seras hors de position et que ton equity se réalise moins bien après le flop',fixed:true,why:'Le prix dit seulement ce dont tu as besoin <b>sur le papier</b>. Hors de position, avec peu d\'information, tu ne réalises qu\'une partie de ton equity : on se couche avec les mains les plus faibles.'}
+  ],lesson:`<b>Contre une ouverture à 2,2 bb, la grosse blinde ne doit gagner que ${P0(f1)} du temps pour payer</b> (${P0(f2)} contre 3 bb, ${P0(f3)} avec un joueur de plus dans le pot). C'est pour cela qu'elle défend bien plus large que les autres places.`}}},
+{id:'cs32',title:'Défendre contre une mise : la fréquence minimale',tag:'Théorie · défense',sum:'Combien de mains dois-tu défendre pour ne pas te faire bluffer à tous les coups ?',build(){
+  const pot=10,sizes=[[5,'la moitié du pot'],[10,'le pot'],[20,'2 fois le pot']],m=sizes.map(([b])=>pot/(pot+b)*100);
+  return {hand:[],board:[],steps:[
+    {intro:'Pot : 10 bb. Ton adversaire mise. La « fréquence minimale de défense » (MDF) est la part de ta range que tu dois garder pour que ses bluffs ne soient pas gagnants à tous les coups.',q:`Il mise ${sizes[0][1]} (5 bb). Quelle part de ta range dois-tu défendre ?`,opts:pctOpts(m[0],[]),ans:Math.round(m[0])+' %',why:`MDF = pot ÷ (pot + mise) = 10 ÷ 15 = <b>${P1(m[0])}</b>.`},
+    {q:`Il mise ${sizes[1][1]} (10 bb) :`,opts:pctOpts(m[1],[]),ans:Math.round(m[1])+' %',why:`10 ÷ 20 = <b>${P1(m[1])}</b>.`},
+    {q:`Il mise ${sizes[2][1]} (20 bb) :`,opts:pctOpts(m[2],[]),ans:Math.round(m[2])+' %',why:`10 ÷ 30 = <b>${P1(m[2])}</b>. Plus la mise est grosse, moins tu as besoin de défendre.`},
+    {q:'Face à une mise de 3/4 du pot, tu te couches environ 65 % du temps. Qui en profite ?',opts:['Lui : ses bluffs passent trop souvent','Toi : tu économises des jetons','Personne','Cela dépend de ses cartes seulement'],ans:'Lui : ses bluffs passent trop souvent',fixed:true,why:`Une mise de 3/4 du pot oblige à défendre ${P0(100/(1+.75))} de ta range ; en te couchant 65 % du temps, tu n'en défends que 35 %. Il gagne avec n'importe quel bluff.`}
+  ],lesson:'<b>MDF = pot ÷ (pot + mise).</b> Moitié du pot : 67 %. Le pot : 50 %. Deux fois le pot : 33 %. Se coucher bien plus souvent, c\'est inviter les bluffs.'}}},
+{id:'cs33',title:'Le semi-bluff à tapis : deux façons de gagner',tag:'Tournoi · tapis moyen',sum:'Un tirage qui perd quand on le paie devient rentable quand l\'adversaire se couche parfois.',build(){
+  const pot=20,S=40,tot=pot+2*S,e=eq2(9)/100,Ec=e*tot-S,f=.5,ev=f*pot+(1-f)*Ec,be=-Ec/(pot-Ec)*100,pure=S/(pot+S)*100;
+  return {hand:sc(['Ah','5h']),board:sc(['Kh','9h','3c']),steps:[
+    {intro:`Tu as A♥ 5♥ sur K♥ 9♥ 3♣ : un tirage couleur au nut (9 outs). Pot : ${pot} bb, vous avez chacun ${S} bb. Tu fais tapis.`,cards:true,q:'Quel est le pot final si on te paie ?',opts:['60 bb','80 bb','100 bb','120 bb'],ans:'100 bb',fixed:true,why:`${pot} + ${S} + ${S} = <b>${tot} bb</b>.`},
+    {q:'Quelle equity as-tu quand on te paie (deux cartes à venir) ?',opts:pctOpts(e*100,[]),ans:Math.round(e*100)+' %',why:`9 outs : <b>${P1(e*100)}</b>.`},
+    {q:'Quel est ton EV quand on te paie ?',opts:distinctOpts(sgn(Ec),[sgn(Ec+6),sgn(Ec-6),sgn(Ec+12),'+0,0'],4,1,x=>parseFloat(x.replace('−','-').replace(',','.'))),ans:sgn(Ec),why:`${n1(e*100)} % × ${tot} − ${S} = <b>${sgn(Ec)} bb</b> : payé, tu perds un peu.`},
+    {q:`Ton adversaire se couche ${Math.round(f*100)} % du temps. Quel est ton EV total (tu gagnes ${pot} bb à chaque fold) ?`,opts:distinctOpts(sgn(ev),[sgn(ev+5),sgn(ev-5),sgn(ev+10),sgn(-3)],4,1.5,x=>parseFloat(x.replace('−','-').replace(',','.'))),ans:sgn(ev),why:`${dec(f)} × ${pot} + ${dec(1-f)} × (${sgn(Ec)}) = <b>${sgn(ev)} bb</b>.`},
+    {q:'À partir de quelle fréquence de fold ce tapis devient-il rentable ?',opts:pctOpts(be,[]),ans:Math.round(be)+' %',why:`fold × ${pot} + (1 − fold) × (${sgn(Ec)}) = 0 donne fold = <b>${P1(be)}</b>. Pour un bluff pur (sans equity) il en faudrait ${P0(pure)} : ton tirage divise l'exigence par ${n1(pure/be)}.`}
+  ],lesson:`<b>Le semi-bluff gagne de deux façons : ils se couchent, ou tu touches.</b> Il suffit ici de ${P0(be)} de folds, contre ${P0(pure)} pour un bluff pur.`}}},
+{id:'cs34',title:'Payer un bluff-catcher à la river',tag:'Théorie · river',sum:'Tu paies si l\'adversaire bluffe plus souvent que l\'equity dont tu as besoin.',build(){
+  const pot=40,bet=30,need=needPct(pot,bet),b1=100/(1+3),b2=35;
+  return {hand:[],board:[],steps:[
+    {intro:`River. Pot : ${pot} bb. Ton adversaire mise ${bet} bb. Tu as une paire moyenne : elle bat un bluff et perd contre toute main de value.`,q:'Quelle equity te faut-il pour payer ?',opts:pctOpts(need,[]),ans:Math.round(need)+' %',why:`Tu paies ${bet} pour un pot final de ${pot} + ${bet} + ${bet} = ${pot+2*bet}. ${bet} ÷ ${pot+2*bet} = <b>${P1(need)}</b>.`},
+    {q:'Ta main bat seulement un bluff. Il faut donc qu\'il bluffe au moins :',opts:['10 % du temps','30 % du temps','50 % du temps','70 % du temps'],ans:'30 % du temps',fixed:true,why:`Quand il bluffe, tu gagnes ; sinon tu perds. Ton « equity » est la fréquence de ses bluffs : il en faut <b>${P0(need)}</b>.`},
+    {q:'Tu estimes qu\'il a 3 mains de value pour 1 bluff. Il bluffe ' + Math.round(b1) + ' % du temps. Tu paies ?',opts:['Payer','Se coucher'],ans:b1>=need?'Payer':'Se coucher',fixed:true,why:`${P0(b1)} ${b1>=need?'≥':'&lt;'} ${P0(need)} : ${b1>=need?'payer':'se coucher'}.`},
+    {q:`Contre un joueur qui bluffe beaucoup (environ ${b2} % de ses mises), tu fais quoi ?`,opts:['Payer','Se coucher'],ans:b2>=need?'Payer':'Se coucher',fixed:true,why:`${b2} % ${b2>=need?'≥':'&lt;'} ${P0(need)} : ${b2>=need?'payer devient rentable. C\'est l\'exploitation : tu t\'écartes de l\'équilibre parce que tu lis un joueur trop agressif.':'se coucher.'}`}
+  ],lesson:`<b>Un bluff-catcher paie quand l'adversaire bluffe plus que ${P0(need)} du temps</b> (la mise ÷ le pot final). Face à un joueur équilibré, tu es indifférent ; face à un joueur qui bluffe trop, tu paies.`}}},
+{id:'cs35',title:'Finale à trois : qui peut payer le tapis ?',tag:'ICM · 3 joueurs, 50 / 30 / 20',sum:'Le même prix à payer, trois tapis différents : l\'equity requise change beaucoup.',build(){
+  const pay=[50,30,20],st=[6000,3000,1000];
+  const cl=x=>x.map(v=>Math.max(v,1e-6)),need=(iH,iV)=>{const a=Math.min(st[iH],st[iV]),f=icm(st,pay)[iH],w=st.map(x=>x),l=st.map(x=>x);w[iH]+=a;w[iV]-=a;l[iH]-=a;l[iV]+=a;const W=icm(cl(w),pay)[iH],L=icm(cl(l),pay)[iH];return (f-L)/(W-L)*100};
+  const nBig=need(0,1),nMid=need(1,0),nSmall=need(2,0);
+  const rows=[['le chip leader (6000)',nBig],['le stack moyen (3000)',nMid],['le petit tapis (1000)',nSmall]],hi=rows.slice().sort((a,b)=>b[1]-a[1])[0][0];
+  return {hand:[],board:[],steps:[
+    {intro:'Finale à 3 joueurs. Les prix : 50 / 30 / 20. Tapis : 6000, 3000, 1000. Dans chaque situation, un adversaire qui te couvre fait tapis et tu peux payer.',q:'En jetons seuls, quelle equity faut-il au stack moyen (3000) pour payer le tapis du chip leader (6000) ?',opts:['33 %','50 %','60 %','70 %'],ans:'50 %',fixed:true,why:'Tu risques 3000 pour en gagner 3000 : 3000 ÷ 6000 = 50 %.'},
+    {q:'Avec l\'ICM, l\'equity qu\'il te faut est :',opts:pctOpts(nMid,[50]),ans:Math.round(nMid)+' %',why:`Fold : ${n1(icm(st,pay)[1])} % de la cagnotte. Gagner te met à 6000 ; perdre te fait sortir 3e (20 de valeur). Equity requise = <b>${P1(nMid)}</b>.`},
+    {q:`Et pour le chip leader (6000) qui paie le tapis du stack moyen ?`,opts:pctOpts(nBig,[50]),ans:Math.round(nBig)+' %',why:`Il garde plus de la moitié des jetons même en perdant : equity requise <b>${P1(nBig)}</b>.`},
+    {q:'Et pour le petit tapis (1000) qui paie le tapis du chip leader ?',opts:pctOpts(nSmall,[50]),ans:Math.round(nSmall)+' %',why:`Il ne risque que 1000, et sortir 3e rapporte déjà 20 : equity requise <b>${P1(nSmall)}</b>.`},
+    {q:'Qui doit être le plus prudent, c\'est-à-dire demande le plus d\'equity ?',opts:rows.map(r=>r[0]),ans:hi,why:`${rows.map(r=>r[0]+' : '+P0(r[1])).join(', ')}. La prime de risque est la plus forte pour celui qui a le plus à perdre en places.`}
+  ],lesson:`<b>La prime de risque dépend de ta place dans la finale :</b> ${rows.map(r=>r[0]+' '+P0(r[1])).join(' ; ')}. En jetons seuls, les trois paieraient à 50 %.`}}}
+);
+
 /* ===== études aléatoires : un nouveau scénario à chaque fois ===== */
 const SKS=['100','50','40','20','10'];
 function pickHand(min,max){const R=RM();for(let t=0;t<500;t++){const h=pick(R.labs),e=R.EQ[h]&&R.EQ[h][0];if(e>=min&&e<=max)return h}return 'A9o'}
@@ -1786,7 +1903,10 @@ const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){
 /* sous-onglets */
 function subShow(k){return;if(k==='cs'){os.type='cases';k='ex'}['th','calc','ex'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex')render();if(k==='calc')calc()}
 /* théorie */
-function showChap(i){i=Math.max(0,Math.min(CH.length-1,i));os.ch=i;save();$('chnav').innerHTML=CH.map((c,k)=>`<button data-ch="${k}" aria-pressed="${k===i}">${c.t}</button>`).join('');
+const CHORD=['c1','c2','c3','c4','c5','c6','c12','c7','c13','c8','c14','c9','c10','c11','c15'];
+const CHG=[['Les bases',0,2],['Payer un tirage',3,6],['Bluffs et river',7,8],['Le préflop',9,10],['Le tournoi',11,11],['En pratique',12,14]];
+{const m=CHORD.map(id=>CH.find(c=>c.id===id));CH.splice(0,CH.length,...m);CH.forEach((c,i)=>{c.t=c.t.replace(/^\d+\.\s*/,(i+1)+'. ')})}
+function showChap(i){i=Math.max(0,Math.min(CH.length-1,i));os.ch=i;save();$('chnav').innerHTML=CHG.map(([g,a,b])=>`<div class="chgrp"><span class="chg">${g}</span><div class="seg">${CH.slice(a,b+1).map((c,z)=>`<button data-ch="${a+z}" aria-pressed="${a+z===i}">${c.t}</button>`).join('')}</div></div>`).join('');
   $('chbody').innerHTML=CH[i].h();$('chprev').disabled=i===0;$('chnext').disabled=i===CH.length-1;$('chpos').textContent=`${i+1} / ${CH.length}`}
 /* calculateur */
 function calc(){
@@ -1807,7 +1927,7 @@ function render(){
   const isCs=os.type==='cases';$('oq-mode').hidden=isCs;$('cs-mode').hidden=!isCs;
   if(isCs){if(!cs||$('csrun').hidden)csList();stats();return}
   clearTimeout(otimer);clearTimeout(oauto);
-  $('olim').innerHTML=[[0,'Sans chrono'],[15,'15 s'],[8,'8 s'],[4,'4 s']].map(([k,l])=>`<button data-ol="${k}" aria-pressed="${(os.limit||0)===k}">${k?'Chrono '+l:l}</button>`).join('')+`<button data-oauto="1" aria-pressed="${!!os.auto}">Enchaîner si juste : ${os.auto?'oui':'non'}</button>`;
+  $('olim').innerHTML=[[0,'Sans chrono'],[15,'15 s'],[10,'10 s'],[8,'8 s'],[4,'4 s']].map(([k,l])=>`<button data-ol="${k}" aria-pressed="${(os.limit||0)===k}">${k?'Chrono '+l:l}</button>`).join('')+`<button data-oauto="1" aria-pressed="${!!os.auto}">Enchaîner si juste : ${os.auto?'oui':'non'}</button>`;
   const t=os.type==='all'?pick(Object.keys(MAKERS)):os.type;
   cur=MAKERS[t]();cur.t=KEYOF[cur.kind]||t;cur.t0=performance.now();
   $('okind').textContent=cur.kind;$('ocards').innerHTML=cur.cards||'';$('ocards').hidden=!cur.cards;$('oq').textContent=cur.q;
@@ -1825,11 +1945,18 @@ function answer(a){if(!cur||cur.done)return;cur.done=true;clearTimeout(otimer);c
   $('ofb').hidden=false;$('onext').hidden=false;$('onext').focus();stats();
   if(os.auto&&good)oauto=setTimeout(render,1300)}
 /* études de cas */
-const GRPS=[['pre','Préflop et ranges'],['push','Tapis courts'],['post','Après le flop'],['icm','ICM et bulle'],['rnd','Au hasard : un nouveau scénario à chaque fois']];
+const GRPS=[['pre','Préflop : ouvrir ou se coucher','Les tableaux de ranges appliqués à des mains concrètes, à 9 et à 6 joueurs.'],['push','Tapis courts : 10 à 20 bb','Tapis ou coucher, voler les blindes, calculer l\'EV d\'un tapis.'],['draw','Tirages et cotes','Compter ses outs, comparer l\'equity au prix à payer, estimer les cotes implicites.'],['bluff','Mises, bluffs et défense','Quelle taille de mise, combien de bluffs, combien de mains défendre.'],['icm','ICM et bulle','Quand les jetons ne valent plus leur prix : la prime de risque.'],['rnd','Au hasard : un nouveau scénario à chaque fois','Les mêmes idées, avec de nouveaux chiffres et de nouvelles cartes à chaque essai.']];
+const GRP2={cs1:'draw',cs2:'draw',cs3:'pre',cs4:'draw',cs5:'draw',cs6:'bluff',cs7:'bluff',cs8:'push',cs9:'push',cs10:'icm',cs11:'bluff',cs12:'bluff',cs13:'pre',cs14:'pre',cs15:'pre',cs16:'draw',cs17:'draw',cs18:'bluff',cs19:'icm',cs20:'push',cs21:'bluff',cs22:'pre',cs23:'push',cs24:'pre',cs25:'pre',cs26:'push',cs27:'push',cs28:'push',cs29:'draw',cs30:'draw',cs31:'pre',cs32:'bluff',cs33:'bluff',cs34:'bluff',cs35:'icm'};
+const LVL={cs1:1,cs3:1,cs9:1,cs15:1,cs22:1,cs23:1,cs25:1,cs26:1,cs27:1,cs29:1,cs2:2,cs4:2,cs5:2,cs8:2,cs10:2,cs11:2,cs13:2,cs14:2,cs16:2,cs20:2,cs21:2,cs24:2,cs28:2,cs30:2,cs31:2,cs32:2,cs6:3,cs7:3,cs12:3,cs17:3,cs18:3,cs19:3,cs33:3,cs34:3,cs35:3};
+const LVLN={1:'Bases',2:'Intermédiaire',3:'Avancé'};
+CASES.forEach(c=>{if(GRP2[c.id])c.grp=GRP2[c.id];if(LVL[c.id])c.lvl=LVL[c.id]});
 function csList(){
   $('cslist').hidden=false;$('csrun').hidden=true;cs=null;
-  const done=CASES.filter(c=>os.cases[c.id]).length;
-  $('cslist').innerHTML=`<p class="read" style="margin:0 0 4px"><b>${CASES.length} études de cas</b>, ${done} déjà faites. Chacune suit une main du début à la fin, avec tes tableaux de ranges.</p>`+GRPS.map(([g,l])=>{const cc=CASES.filter(c=>c.grp===g);if(!cc.length)return '';return `<h3 class="cgrp">${l} <small>${cc.length}</small></h3><div class="cases">`+cc.map(c=>{const r=os.cases[c.id];return `<button class="case" data-case="${c.id}"><span class="ctag">${c.tag}</span><b>${c.title}</b><span>${c.sum}</span><em>${r?`Dernier score : ${r.ok} / ${r.tot}`:'Pas encore fait'}</em></button>`}).join('')+'</div>'}).join('')}
+  const done=CASES.filter(c=>os.cases[c.id]).length,g=os.cg||'all';
+  const chips=`<div class="seg csf"><button data-cg="all" aria-pressed="${g==='all'}">Toutes <small>${CASES.length}</small></button>`+GRPS.map(([k,l])=>`<button data-cg="${k}" aria-pressed="${g===k}">${l.split(' : ')[0]} <small>${CASES.filter(c=>c.grp===k).length}</small></button>`).join('')+'</div>';
+  const card=c=>{const r=os.cases[c.id];return `<button class="case" data-case="${c.id}"><span class="ctag">${c.lvl?`<i class="lv l${c.lvl}">${LVLN[c.lvl]}</i> `:''}${c.tag}</span><b>${c.title}</b><span>${c.sum}</span><em>${r?`Dernier score : ${r.ok} / ${r.tot}`:'Pas encore fait'}</em></button>`};
+  $('cslist').innerHTML=`<p class="read" style="margin:0 0 12px"><b>${CASES.length} études de cas</b>, ${done} déjà faites. Chacune suit une main du début à la fin, avec tes tableaux de ranges. Dans chaque thème, les cas vont du plus simple au plus avancé.</p>`+chips+GRPS.filter(([k])=>g==='all'||g===k).map(([k,l,d])=>{const cc=CASES.filter(c=>c.grp===k).map((c,i)=>[c,i]).sort((a,b)=>((a[0].lvl||0)-(b[0].lvl||0))||(a[1]-b[1])).map(x=>x[0]);if(!cc.length)return '';const dn=cc.filter(c=>os.cases[c.id]).length;
+    return `<section class="cg"><h3 class="cgrp">${l} <small>${dn} / ${cc.length} faites</small></h3><p class="read cgd">${d}</p><div class="cases">${cc.map(card).join('')}</div></section>`}).join('')}
 function csOpen(id){
   const def=CASES.find(c=>c.id===id);const b=def.build();
   cs={def,b,i:0,ok:0,done:false};$('cslist').hidden=true;$('csrun').hidden=false;csStep()}
@@ -1855,7 +1982,7 @@ function csAnswer(a){if(!cs||cs.done)return;cs.done=true;const s=cs.b.steps[cs.i
     $('csend').innerHTML=`<h3>Bilan : ${cs.ok} / ${n}</h3><p>${cs.b.lesson}</p><p><button class="btn" id="csback">Retour aux études de cas</button> <button class="btn" id="csagain">Refaire cette étude</button></p>`;$('csend').hidden=false}}
 /* événements */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.xs)exShow(b.dataset.xs);else if(b.dataset.os)subShow(b.dataset.os);
+  if(b.dataset.cg){os.cg=b.dataset.cg;save();csList()}else if(b.dataset.xs)exShow(b.dataset.xs);else if(b.dataset.cq)cqShow(b.dataset.cq);else if(b.dataset.ef){window.eqhF=b.dataset.ef;eqhRender()}else if(b.dataset.es){window.eqhS=b.dataset.es;eqhRender()}else if(b.dataset.os)subShow(b.dataset.os);
   else if(b.dataset.ch!==undefined)showChap(+b.dataset.ch);
   else if(b.id==='chprev')showChap(os.ch-1);
   else if(b.id==='chnext')showChap(os.ch+1);
@@ -1872,13 +1999,41 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='csback')csList();
   else if(b.id==='csagain')csOpen(cs.def.id)});
 ['cPot','cBet','cOuts','cBehind'].forEach(id=>$(id).addEventListener('input',calc));$('cStreet').addEventListener('change',calc);
-document.addEventListener('keydown',e=>{if($('v-ex').hidden||window.exSub==='ranges')return;if(/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){const sel=$('oq-mode').hidden===false?'#oans .oopt':!$('cs-mode').hidden&&!$('csrun').hidden?'#csans .oopt':null;if(sel){const bs=document.querySelectorAll(sel),b=bs[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}if(e.key==='Enter'){if(cur&&cur.done){e.preventDefault();render()}else if(!$('cs-mode').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
-window.exSub='ranges';
+document.addEventListener('keydown',e=>{if($('v-ex').hidden)return;if(/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){const sel=$('oq-mode').hidden===false?'#oans .oopt':!$('cs-mode').hidden&&!$('csrun').hidden?'#csans .oopt':null;if(sel){const bs=document.querySelectorAll(sel),b=bs[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}if(e.key==='Enter'){if(cur&&cur.done){e.preventDefault();render()}else if(!$('cs-mode').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
+window.exSub='odds';let exLast=null;
 function exShow(x){window.exSub=x;document.querySelectorAll('[data-xs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xs===x));
-  $('x-ranges').hidden=x!=='ranges';$('x-odds').hidden=x==='ranges';
-  if(x==='ranges'){window.quizTo('ex')}
-  else{window.quizTo('range');$('v-quiz').hidden=true;if(x==='cases')os.type='cases';else if(os.type==='cases')os.type='all';save();render()}}
-window.oddsInit=v=>{if(!started){started=true;showChap(os.ch||0)}if(v==='odds')calc();if(v==='ex')exShow(window.exSub)};
+  if(exLast===x)return;exLast=x;if(x==='cases')os.type='cases';else if(os.type==='cases')os.type='all';save();render()}
+/* cotes et equity : fiches de référence + equity des mains */
+const cqPct=(x,d)=>(d?x.toFixed(1):Math.round(x)).toString().replace('.',',')+' %';
+function refHTML(){
+  const T=(h,rows)=>`<div class="scroll"><table class="rt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<${i?'td':'th'}>${x}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const outs=[1,2,3,4,5,6,7,8,9,10,12,15].map(o=>[o,cqPct(eq1(o,47),1),cqPct(eq2(o),1),Math.min(100,o*2)+' %',Math.min(100,o*4-Math.max(0,o-8))+' %']);
+  const bets=[[1/4,'1/4 du pot'],[1/3,'1/3 du pot'],[1/2,'1/2 pot'],[2/3,'2/3 du pot'],[3/4,'3/4 du pot'],[1,'le pot'],[1.5,'1,5 pot'],[2,'2 pots']].map(([x,l])=>[l,cqPct(x/(1+2*x)*100,1),cqPct(100/(1+x),1),cqPct(x/(1+x)*100,1),(1+x)/x>=10?n1((1+x)/x)+' : 1':n1((1+x)/x)+' : 1']);
+  const sets=[['Ouverture à 2,2 bb',2.2,4.7],['Ouverture à 2,5 bb',2.5,5],['Ouverture à 3 bb',3,5.5]].map(([l,c,p])=>[l,bb(c),bb(p),bb(7.5*c-p)]);
+  const bbc=[8,10,12,15,20,25].map(S=>[S+' bb',P1((S-1)/(2*S+1.5)*100)]);
+  const steal=[2,2.2,2.5,3].map(R=>[bb(R),P0(R/(R+2.5)*100),P0(R/(R+1.5)*100)]);
+  return `<div class="refgrid">
+<div class="panel"><h3>1. Outs et equity d'un tirage</h3><p class="read" style="margin-top:0">« 1 carte » : il ne reste qu'une carte à venir (turn ou river). « 2 cartes » : tu vois turn et river sans payer de plus (face à un tapis). La règle donne le chiffre de tête.</p>${T(['Outs','1 carte (exact)','2 cartes (exact)','Règle ×2','Règle ×4 (−1 par out au-dessus de 8)'],outs)}</div>
+<div class="panel"><h3>2. Prix d'une mise : payer, défendre, bluffer</h3><p class="read" style="margin-top:0">Pour une mise adverse exprimée en part du pot. L'equity requise est aussi la part de bluffs d'une range de mise équilibrée.</p>${T(['Mise','Equity pour payer','Défendre au moins','Folds pour que ton bluff soit neutre','Value : bluffs'],bets)}</div>
+<div class="panel"><h3>3. Miner un brelan</h3><p class="read" style="margin-top:0">Une paire touche un brelan au flop 11,8 % du temps (1 fois sur 8,5). Pour que payer rapporte, il faut gagner en moyenne, <b>quand tu touches</b>, <b>7,5 × la somme payée − le pot déjà au milieu</b>.</p>${T(['Situation','Tu paies','Pot avant ton appel','À gagner en plus quand tu touches'],sets)}<p class="read">Ce gain doit tenir derrière : il faut des tapis assez profonds et un adversaire qui paie facilement.</p></div>
+<div class="panel"><h3>4. Défendre la grosse blinde face à un tapis</h3><p class="read" style="margin-top:0">Equity minimale pour payer un tapis de S bb quand tu as déjà 1 bb dans le pot (pot de départ 2,5 bb avec ante de grosse blinde).</p>${T(['Tapis','Equity requise'],bbc)}</div>
+<div class="panel"><h3>5. Voler les blindes : combien de folds te faut-il ?</h3><p class="read" style="margin-top:0">Taille de la relance contre les 2,5 bb du milieu (avec ante de grosse blinde) ou 1,5 bb (sans ante). Un vol qui n'est pas payé gagne le pot ; il se paie dès que les folds dépassent ce seuil, sans compter l'equity quand on te paie.</p>${T(['Relance','Folds nécessaires (avec ante)','Folds nécessaires (sans ante)'],steal)}<div class="formula">EV d'un tapis de S bb = fold × 2,5 + (1 − fold) × [equity × (2S + 1,5) − S]</div></div>
+</div>`}
+function eqhRender(){
+  const R=RM(),L=R.labs.slice(),cb=l=>l.length===2?6:l[2]==='s'?4:12;
+  const f=window.eqhF||'all',s=window.eqhS||'6';
+  const col={'2':h=>R.EQ[h][0],'6':h=>R.EQN[h][0],'9':h=>R.EQN[h][1]}[s];
+  const rk={};[...L].sort((a,b)=>col(b)-col(a)).forEach((h,i)=>rk[h]=i+1);
+  const rk2={};[...L].sort((a,b)=>R.EQ[b][0]-R.EQ[a][0]).forEach((h,i)=>rk2[h]=i+1);
+  const rows=L.filter(h=>f==='all'||(f==='p'&&h.length===2)||(f==='s'&&h[2]==='s')||(f==='o'&&h[2]==='o')).sort((a,b)=>rk[a]-rk[b]);
+  const opt=(k,v,l)=>`<button data-${k}="${v}" aria-pressed="${(k==='ef'?f:s)===v}">${l}</button>`;
+  $('eqhctl').innerHTML=`<div class="seg">${opt('ef','all','Toutes')}${opt('ef','p','Paires')}${opt('ef','s','Assorties')}${opt('ef','o','Dépareillées')}</div><div class="seg" style="margin-top:8px"><span class="read" style="align-self:center;margin:0 6px 0 0">Classer selon :</span>${opt('es','2','Tête-à-tête')}${opt('es','6','Table de 6')}${opt('es','9','Table de 9')}</div>`;
+  $('eqhtbl').innerHTML=`<thead><tr><th>Rang</th><th>Main</th><th>Tête-à-tête</th><th>Table de 6<br><small>contre 5 mains</small></th><th>Table de 9<br><small>contre 8 mains</small></th><th>Rang par rapport au tête-à-tête</th></tr></thead><tbody>`+rows.map(h=>{const d=rk2[h]-rk[h];return `<tr><td>${rk[h]}</td><th>${h}</th><td>${P1(R.EQ[h][0])}</td><td>${P1(R.EQN[h][0])}</td><td>${P1(R.EQN[h][1])}</td><td class="${d>3?'up':d<-3?'dn':''}">${d>3?'▲ +'+d:d<-3?'▼ '+d:'≈'}</td></tr>`}).join('')+'</tbody>'}
+let cqLast=null;
+function cqShow(k){k=k||'calc';['calc','ref','eqh'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-cq]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cq===k));window.cqSub=k;
+  if(k==='calc')calc();if(k==='ref')$('refbody').innerHTML=refHTML();if(k==='eqh')eqhRender()}
+
+window.oddsInit=v=>{if(!started){started=true;showChap(os.ch||0)}if(v==='odds')cqShow(window.cqSub);if(v==='ex')exShow(window.exSub)};
 if(!$('v-th').hidden)window.oddsInit('th');
 window.__odds={MAKERS,CASES,CH,genOutsScenario,outsOf,icm,get os(){return os}};
 }
