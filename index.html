@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='2.0.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.1.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -159,6 +159,54 @@ details.more p{margin:8px 0}
 .oopt{background:#fff;color:#08502b;border:0;border-radius:12px;font-family:inherit;font-weight:800;font-size:18px;min-height:52px;min-width:110px;padding:0 16px;cursor:pointer}
 .oopt.ok{background:#bfe8c9}.oopt.ko{background:#f6c3c3;color:#7a1010}
 .oopt:disabled{cursor:default}
+.chnav button{font-size:14px;min-height:40px;padding:0 12px}
+.chfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.th h3{font-size:18px;margin:18px 0 6px;font-weight:800}
+.li{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.tip{border-left:4px solid var(--gold);background:var(--off);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:16px}
+.tip b{display:block;margin-bottom:2px}
+.go{margin:12px 0 0}
+.formula small{opacity:.85}
+.cform{display:grid;gap:12px}
+.cform label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.cform input,.cform select{font:inherit;font-size:18px;min-height:46px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ocards{display:grid;gap:8px;margin:10px 0 14px}
+.crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.clbl{font-size:14px;opacity:.85;min-width:92px}
+.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:62px;background:#fff;color:#111;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.3);line-height:1}
+.pc b{font-size:22px;font-weight:800}
+.pc i{font-style:normal;font-size:20px}
+.pc.red{color:#d0152f}
+.fb2 h3{margin:0 0 6px;font-size:21px}
+.fb2 .okh{color:var(--felt)}.fb2 .koh{color:var(--red)}
+.why2{font-size:16px;line-height:1.55}
+.why2 .hyp{display:block;margin-top:8px}
+.mgrid{max-width:360px;margin:10px 0 4px}
+.mgrid .c{font-size:8px}
+.by{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px;font-size:14px}
+.by li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.by i{height:8px;background:var(--off);border-radius:4px;overflow:hidden}
+.by em{display:block;height:100%}
+.by b{text-align:right;font-variant-numeric:tabular-nums}
+.cases{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.case{font:inherit;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;gap:6px;align-content:start}
+.case:hover{border-color:var(--felt)}
+.case b{font-size:18px;line-height:1.25}
+.case span{font-size:14px;color:var(--soft)}
+.case .ctag{color:var(--felt);font-weight:700}
+.case em{font-style:normal;font-size:14px;font-weight:700}
+.prog{display:flex;gap:6px;margin:6px 0 12px}
+.prog i{height:6px;flex:1;border-radius:3px;background:rgba(255,255,255,.25)}
+.prog i.d{background:#fff}.prog i.c{background:var(--gold)}
+.csintro{margin:0 0 12px;font-size:17px;line-height:1.5}
+.ans .oopt:disabled{opacity:1}
+.ans .oopt:disabled:not(.ok):not(.ko){opacity:.5}
+.oopt.ok{background:#bfe8c9;outline:3px solid #2e8b47}
+.by li{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 54px}
+.by b{white-space:nowrap}
+.mgrid{max-width:420px}
+@media(max-width:600px){.tabs button{padding:0 10px;font-size:14px}.clbl{min-width:72px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -271,50 +319,42 @@ details.more p{margin:8px 0}
 
 <div id="v-odds" hidden>
 <main class="band"><div class="inner">
-<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="ex" aria-pressed="false">Exercices</button></div>
-<section id="o-th" class="cols th">
-<div>
-<h2>L'equity : ta part du pot</h2>
-<p>L'equity, c'est le pourcentage de fois où ta main gagnerait si toutes les cartes étaient distribuées jusqu'au bout. Avec 30 % d'equity dans un pot de 100, ta part « théorique » vaut 30.</p>
-<p>Dans l'onglet Entraînement, les chiffres « contre une main au hasard » et « contre une bonne main » sont des equity.</p>
-<h2>La value : ce que rapporte une décision</h2>
-<p>La value (espérance de gain), c'est ce qu'une décision te rapporte en moyenne si tu la répétais mille fois. Une décision rentable a une espérance positive, même si elle perd souvent.</p>
-<div class="calc"><b>Exemple :</b> le pot fait 30, tu paies 10 avec 30 % d'equity.<br>Gain moyen = 30 % × 40 (le pot final) − 10 (ta mise) = 12 − 10 = <b>+2</b>. Tu perds 7 fois sur 10, mais tu gagnes en moyenne.</div>
-<p>« Miser pour de la value », c'est miser parce que des mains moins bonnes que la tienne vont payer.</p>
+<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="calc" aria-pressed="false">Calculateur</button><button data-os="ex" aria-pressed="false">Exercices</button><button data-os="cs" aria-pressed="false">Études de cas</button></div>
+
+<section id="o-th">
+<div class="seg chnav" id="chnav"></div>
+<article class="th" id="chbody"></article>
+<div class="chfoot"><button class="btn" id="chprev">Chapitre précédent</button><span id="chpos" class="read" style="margin:0"></span><button class="btn" id="chnext">Chapitre suivant</button></div>
+</section>
+
+<section id="o-calc" hidden>
+<div class="main">
+<div class="panel">
+<h2>Calculateur de cotes</h2>
+<p class="read" style="margin-top:0">Entre la situation, tu obtiens l'equity requise, ton equity et ce qu'il faut gagner en plus (cotes implicites).</p>
+<div class="cform">
+<label>Pot avant la mise<input id="cPot" type="number" min="1" step="any" value="20" inputmode="decimal"></label>
+<label>Mise adverse<input id="cBet" type="number" min="1" step="any" value="10" inputmode="decimal"></label>
+<label>Ton nombre d'outs<input id="cOuts" type="number" min="0" max="20" step="1" value="9" inputmode="numeric"></label>
+<label>Situation<select id="cStreet"><option value="flop">Flop, pas de tapis (1 carte)</option><option value="flopAll">Flop, tapis (2 cartes)</option><option value="turn">Turn (1 carte)</option></select></label>
+<label>Tapis derrière (après ton appel)<input id="cBehind" type="number" min="0" step="any" value="80" inputmode="decimal"></label>
 </div>
-<div>
-<h2>La cote du pot : l'equity qu'il te faut</h2>
-<div class="formula">Equity minimale = <b>ce que tu paies</b> ÷ <b>pot final</b> (pot + mise adverse + ton paiement)</div>
-<p>Exemple : pot de 20, l'adversaire mise 10. Tu paies 10 pour un pot final de 40 : 10 ÷ 40 = <b>25 %</b>. Si ta main gagne plus de 25 % du temps, payer est rentable.</p>
-<div class="scroll"><table>
-<thead><tr><th>Mise adverse</th><th>Equity minimale</th></tr></thead>
-<tbody><tr><td>1/3 du pot</td><td>20 %</td></tr><tr><td>1/2 pot</td><td>25 %</td></tr><tr><td>2/3 du pot</td><td>29 %</td></tr><tr><td>3/4 du pot</td><td>30 %</td></tr><tr><td>Le pot</td><td>33 %</td></tr><tr><td>2 fois le pot</td><td>40 %</td></tr></tbody></table></div>
 </div>
-<div>
-<h2>Les outs et la règle du 2 et 4</h2>
-<p>Les outs sont les cartes qui améliorent ta main en une main qui gagne. Pour estimer ton equity :</p>
-<div class="formula">Sur le flop, jusqu'à la river (2 cartes) : <b>outs × 4</b><br>Sur la turn, 1 carte à venir : <b>outs × 2</b></div>
-<p class="read" style="margin-top:6px">Au-delà de 8 outs, la règle ×4 surestime un peu : retire (outs − 8). Avec 15 outs : 60 − 7 = 53 % (réel 54 %).</p>
-<p>Attention : la règle ×4 suppose que tu verras les deux cartes. Face à une mise sur le flop qui n'est pas un tapis, compte plutôt une carte (×2), car il y aura une autre mise à la turn.</p>
-</div>
-<div>
-<h2>Les tirages à connaître</h2>
-<div class="scroll"><table>
-<thead><tr><th>Tirage</th><th>Outs</th><th>Turn seule</th><th>Flop → river</th></tr></thead>
-<tbody id="outsTable"></tbody></table></div>
-<p class="read">Pourcentages exacts, calculés sur les cartes restantes (47 après le flop, 46 après la turn).</p>
+<div class="panel" id="cOut"></div>
 </div>
 </section>
+
 <section id="o-ex" hidden>
 <div class="main">
 <div>
 <div class="seg" id="otypes" style="margin-bottom:14px"></div>
 <div class="felt" style="text-align:left">
 <div class="pos" id="okind"></div>
+<div id="ocards" class="ocards" hidden></div>
 <div class="posn" id="oq" style="font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:6px 0 18px"></div>
 <div class="ans" id="oans" style="justify-content:flex-start"></div>
 </div>
-<div id="ofb" class="panel" style="margin-top:14px" hidden></div>
+<div id="ofb" class="panel fb2" style="margin-top:14px" hidden></div>
 <p><button class="btn" id="onext" hidden>Question suivante</button></p>
 </div>
 <aside class="panel">
@@ -323,14 +363,39 @@ details.more p{margin:8px 0}
 <div class="stat"><b id="oTot">0</b><span>questions</span></div>
 <div class="stat"><b id="oPct">0 %</b><span>réussite</span></div>
 </div>
-<h2 style="font-size:18px">Trois types d'exercices</h2>
-<ul style="padding-left:20px;margin:0;display:grid;gap:6px;font-size:15px">
-<li><b>Cote du pot :</b> quelle equity faut-il pour payer cette mise ?</li>
-<li><b>Outs :</b> combien de cartes t'améliorent avec ce tirage ?</li>
-<li><b>Payer ou se coucher :</b> ton tirage a-t-il assez d'equity face à cette mise ?</li>
-</ul>
-<p><button class="btn" id="oreset">Remettre le score à zéro</button></p>
+<h2 style="font-size:18px">Ta réussite par type</h2>
+<ul class="by" id="oby"></ul>
+<p class="read">Vise 80 % et plus sur chaque type avant de passer aux études de cas.</p>
+<p><button class="btn" id="oreset">Remettre les scores à zéro</button></p>
 </aside>
+</div>
+</section>
+
+<section id="o-cs" hidden>
+<div id="cslist" class="cases"></div>
+<div id="csrun" hidden>
+<p><button class="btn" id="csback">← Toutes les études de cas</button></p>
+<div class="main">
+<div>
+<div class="felt" style="text-align:left">
+<div class="pos"><span id="cstag"></span> · <span id="csstep"></span></div>
+<div class="posn" id="cstitle" style="font-size:clamp(22px,2.6vw,30px);margin-bottom:6px"></div>
+<div class="prog" id="csprog"></div>
+<div id="csintro"></div>
+<div id="cscards" class="ocards" hidden></div>
+<div class="posn" id="csq" style="font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:6px 0 18px"></div>
+<div class="ans" id="csans" style="justify-content:flex-start"></div>
+</div>
+<div id="csfb" class="panel fb2" style="margin-top:14px" hidden></div>
+<p><button class="btn" id="csnext" hidden>Question suivante</button></p>
+<div id="csend" class="panel fb2" hidden></div>
+</div>
+<aside class="panel">
+<h2 style="font-size:18px">Comment ça marche</h2>
+<p style="font-size:15px">Chaque étude suit <b>une main du début à la fin</b> : ouvrir ou non selon tes tableaux de ranges, puis la cote, les outs, les cotes implicites, la décision.</p>
+<p style="font-size:15px">Tes chiffres de ranges viennent des mêmes tableaux que l'entraînement.</p>
+</aside>
+</div>
 </div>
 </section>
 </div></main>
@@ -500,6 +565,7 @@ function deal(){
   $('qgridwrap').hidden=true;$('qwhy').hidden=true;$('qintro').hidden=false;
 }
 const EQ={"22":[50.4,39.2],"33":[53.4,39.3],"44":[57.1,39.8],"55":[60.1,40.5],"66":[62.8,40.7],"77":[66.1,41.8],"88":[69.2,45.5],"99":[72,48.6],"AA":[85.2,84.2],"AKs":[67.2,59.1],"AQs":[66.6,52.6],"AJs":[65.3,45.5],"ATs":[64.5,42.6],"A9s":[62.6,39.5],"A8s":[61.3,38.7],"A7s":[61.3,37.4],"A6s":[59.7,37.3],"A5s":[59.8,38.7],"A4s":[59.1,37.8],"A3s":[58.3,38.1],"A2s":[57.4,37.5],"AKo":[65,56.9],"KK":[82.6,73.4],"KQs":[63.2,42.1],"KJs":[62.3,37.9],"KTs":[61.8,37],"K9s":[60.1,35],"K8s":[58.3,33.7],"K7s":[57.6,32.6],"K6s":[56.6,32.6],"K5s":[56,33.2],"K4s":[55.5,33.1],"K3s":[53.7,32.5],"K2s":[53,31.8],"AQo":[64.7,50.1],"KQo":[61.6,38.5],"QQ":[79.6,64.6],"QJs":[60.3,36.1],"QTs":[59.8,35.2],"Q9s":[57.6,34],"Q8s":[56.1,32.5],"Q7s":[54.4,31],"Q6s":[53.9,31.5],"Q5s":[52.7,31.4],"Q4s":[51.8,30.9],"Q3s":[50.8,30.4],"Q2s":[50.2,30.3],"AJo":[63.6,43.2],"KJo":[60.2,34.3],"QJo":[58.1,32.2],"JJ":[77.6,57.8],"JTs":[57.5,36.3],"J9s":[55,34.5],"J8s":[53.9,33.1],"J7s":[52.1,31.5],"J6s":[51,31],"J5s":[50.3,31.2],"J4s":[49.3,30.4],"J3s":[48.5,29.8],"J2s":[47.7,29.4],"ATo":[63,39.4],"KTo":[59.6,33.6],"QTo":[57.1,31.8],"JTo":[55.7,32.3],"TT":[75.1,53.1],"T9s":[53.9,35.3],"T8s":[52.5,34.4],"T7s":[50.6,32.5],"T6s":[48.8,31.3],"T5s":[47.4,30.5],"T4s":[46.1,30.7],"T3s":[45.8,30.3],"T2s":[44.4,30],"A9o":[60.8,35.8],"K9o":[57.4,31.4],"Q9o":[55.5,29.8],"J9o":[53.2,30.9],"T9o":[51.5,31.6],"98s":[50.7,34.7],"97s":[48.4,33],"96s":[47.7,32.5],"95s":[45.8,30.9],"94s":[43.4,29.8],"93s":[43.5,30],"92s":[42.1,29],"A8o":[60,34.7],"K8o":[56.2,29.7],"Q8o":[53.1,28.5],"J8o":[51.4,29.4],"T8o":[49.3,30.2],"98o":[48.3,31],"87s":[47.9,33.3],"86s":[46.4,33],"85s":[44.6,32.1],"84s":[42.7,30.9],"83s":[40.9,29.4],"82s":[40.2,29.2],"A7o":[59,34.6],"K7o":[55.6,29.1],"Q7o":[51.3,27.2],"J7o":[49.8,27.8],"T7o":[48,28.9],"97o":[46.3,29.6],"87o":[44.3,29.9],"76s":[45.3,33.3],"75s":[43.8,32],"74s":[41.9,30.8],"73s":[40.5,29.8],"72s":[38.4,28.1],"A6o":[57,33.8],"K6o":[54.5,28.9],"Q6o":[51.5,27.7],"J6o":[47.9,27.3],"T6o":[46,28.1],"96o":[44.8,28.4],"86o":[43.4,28.9],"76o":[42.4,29.7],"65s":[43.1,33.2],"64s":[41.5,31.4],"63s":[39.7,30.5],"62s":[37.2,29.3],"A5o":[57.5,34.9],"K5o":[53.8,29.5],"Q5o":[50.2,27.1],"J5o":[46.7,27.2],"T5o":[44.7,26.7],"95o":[42.8,27.7],"85o":[42.2,28.3],"75o":[40.4,28.8],"65o":[40.1,29.8],"54s":[40.9,33.1],"53s":[39.5,31.6],"52s":[37.8,30.3],"A4o":[56.5,34.1],"K4o":[52.1,28.8],"Q4o":[49,27.4],"J4o":[46.6,26.1],"T4o":[43.4,26.7],"94o":[40.8,26],"84o":[38.8,27.1],"74o":[38.3,27.6],"64o":[38.1,28.4],"54o":[38.2,29.6],"43s":[38.7,31.6],"42s":[36.9,30.7],"A3o":[56,34.2],"K3o":[51.1,28.2],"Q3o":[48.2,26.4],"J3o":[45.1,26.3],"T3o":[43,25.9],"93o":[39.6,26.5],"83o":[37.3,25.6],"73o":[36.1,25.8],"63o":[35.7,27.1],"53o":[36.4,28.6],"43o":[35.3,27.7],"32s":[36,30.2],"A2o":[54.9,33.9],"K2o":[50.3,28],"Q2o":[47.2,26.4],"J2o":[44.6,25.4],"T2o":[41.5,26.1],"92o":[39,25.8],"82o":[36.5,25.4],"72o":[34.6,24.5],"62o":[34.1,25.4],"52o":[34.2,26.8],"42o":[33.6,26.2],"32o":[32.1,26.5]};
+const EQR={"10":{"UTG":{"pct":17.2,"eq":[85.3,61.6,57.8,53.7,50.3,45.9,43.3,41.6,40.3,40.6,39.8,39.1,38.3,59.8,73.7,44.6,42.1,40.7,38.3,36.8,36.9,36.7,35.9,35.3,34.6,34.2,55.7,41.5,68.8,40.9,39.9,38.1,36.8,35.6,35.5,35,34.3,33.6,33.2,51.3,39.1,37.5,64.8,40.5,38.7,37.4,36.1,34.9,34.6,33.9,33.3,32.8,47.6,37.5,36.7,37.2,61.3,39.2,38,36.6,35.4,33.8,33.4,32.6,32.3,42.9,34.8,34.6,35.2,35.9,57.3,38.3,37.1,35.8,34.4,32.6,32.2,31.7,40.1,33.3,33.3,33.9,34.6,34.9,54.5,37.7,36.5,35,33.3,31.5,31.5,38.3,33.3,31.9,32.5,33.2,33.6,34.5,51.9,37.2,35.6,33.9,32.3,30.8,36.9,32.9,32,31.3,31.8,32.3,33.1,33.7,49.6,36.4,34.8,33.1,31.5,37.2,32.3,31.3,30.8,30.1,30.7,31.6,32.2,33,47.4,35.4,33.5,32.4,36.2,31.5,30.7,30.2,29.8,28.9,29.6,30.4,31.1,32.1,44.8,33,31.6,35.4,30.8,29.8,29.4,28.9,28.6,27.9,28.5,29.6,30.2,29.3,42.3,31,34.8,30.3,29.4,29,28.4,28,27.7,26.9,27.7,28.5,27.7,27.1,40.7]},"UTG+1":{"pct":18.6,"eq":[85.4,62.2,58.7,54.8,51.6,47.2,44.5,42.5,41.1,41.3,40.4,39.7,38.9,60.4,73.7,45.1,42.7,41.3,39,37.3,37.4,37.2,36.4,35.9,35.2,34.8,56.5,42.1,69.1,41.5,40.6,38.6,37.1,36,35.9,35.4,34.7,34,33.6,52.5,39.7,38.2,65.3,40.8,39,37.6,36.4,35.2,34.9,34.2,33.6,33.1,49,38.2,37.4,37.6,61.9,39.6,38.2,36.8,35.6,34.1,33.6,32.9,32.6,44.3,35.5,35.1,35.5,36.2,57.9,38.6,37.5,36.2,34.7,33,32.6,32,41.3,33.7,33.7,34,34.8,35.1,55.2,38,36.7,35.2,33.5,31.8,31.7,39.2,33.8,32.3,32.8,33.4,34,34.7,52.6,37.5,35.9,34.2,32.6,31.1,37.7,33.4,32.4,31.5,32,32.7,33.3,34,50.3,36.6,35,33.4,31.8,37.9,32.9,31.8,31.1,30.4,31.1,31.8,32.5,33.3,48.1,35.7,33.8,32.7,36.9,32.1,31.2,30.5,30.1,29.2,29.8,30.7,31.5,32.4,45.6,33.4,32,36.2,31.4,30.3,29.8,29.3,29,28.1,28.9,29.9,30.6,29.7,43.1,31.3,35.5,30.9,29.8,29.2,28.7,28.4,27.9,27.2,28,28.8,28.1,27.4,41.4]},"LJ":{"pct":23.3,"eq":[85.7,64,60.7,57.7,54.8,50.8,48.2,45.9,44,43.7,42.8,42.2,41.3,62.2,74,46.9,44.4,42.8,40.2,38.5,38.3,37.9,37.1,36.7,36.1,35.6,58.7,44,69.8,42.8,41.9,39.9,38.5,37.2,36.9,36.3,35.8,35.2,34.7,55.5,41.5,39.5,66.6,41.8,40,38.7,37.2,35.9,35.6,35,34.5,33.9,52.4,39.8,38.7,38.7,63.3,40.5,39.2,37.7,36.3,34.7,34.5,33.8,33.3,48.1,36.8,36.4,36.6,37.2,59.5,39.6,38.4,37,35.4,33.9,33.6,32.9,45.2,35,35.1,35.2,35.8,36.3,57.1,39,37.6,36.1,34.7,32.9,32.8,42.9,34.7,33.5,33.6,34.3,34.9,35.9,54.7,38.2,36.6,35.1,33.6,31.9,40.8,34.2,33.4,32.3,32.7,33.4,34.2,34.8,52.5,37.3,35.9,34.3,32.5,40.5,33.5,32.7,31.8,31.1,31.7,32.7,33.3,34,50.2,36.5,34.8,33.4,39.4,33,32.3,31.4,31,30.1,31,31.7,32.4,33.2,47.8,34.4,32.8,38.8,32.3,31.5,30.7,30.2,30,29.3,29.9,30.7,31.5,30.7,45.5,32.2,38,31.7,30.9,30.1,29.6,29.2,28.9,28.1,28.7,29.5,29,28.4,43.4]},"HJ":{"pct":27.5,"eq":[85.8,65,62.2,59.5,56.9,52.9,50.5,48.3,46.4,46.1,45,44.4,43.5,63.3,74.7,48.7,46.5,44.7,42,40.1,40,39.5,38.8,38.2,37.5,36.9,60.2,45.9,70.6,44.1,42.7,40.7,39.2,38,37.7,37.1,36.4,35.8,35.2,57.5,43.8,40.8,67.4,42.4,40.6,39.2,37.8,36.7,36.3,35.5,34.9,34.2,54.6,41.7,39.5,39.3,64,40.9,39.6,38.3,36.9,35.4,34.9,34.1,33.6,50.5,38.7,37.3,37.2,37.6,60.2,40.1,38.9,37.6,36,34.2,33.9,33.2,47.7,36.7,35.8,35.7,36.2,36.7,57.8,39.6,38.3,36.8,35.1,33.4,33.1,45.4,36.4,34.3,34.3,34.9,35.4,36.4,55.6,38.9,37.4,35.7,34.1,32.4,43.3,35.9,34.2,33,33.4,34,34.9,35.6,53.6,38.2,36.6,34.8,33.1,43,35.3,33.6,32.5,31.8,32.3,33.4,34.1,34.8,51.7,37.2,35.4,34,41.8,34.5,32.9,31.8,31.4,30.4,31.5,32.3,33.1,33.9,49.3,34.9,33.2,41.2,33.7,32.1,31.1,30.5,30.3,29.7,30.4,31.3,32.1,31.2,46.8,32.5,40.3,33.1,31.3,30.5,29.8,29.5,29.3,28.5,29.3,30.2,29.4,28.7,44.6]},"CO":{"pct":32.7,"eq":[85.3,65.5,62.8,60.5,58.6,54.7,52.5,50.4,48.7,48.4,47.4,46.9,46,63.8,76,51.7,49.7,48.1,44.8,42.6,42.1,41.4,40.6,40.1,39.4,38.8,60.9,49,71.6,46.3,44.6,41.9,40.5,39.1,38.8,38.3,37.7,37.1,36.5,58.5,47.1,43.2,68.4,43.3,41.1,39.8,38.3,37.2,36.8,36.2,35.7,35,56.3,45.4,41.5,40.4,65,41.2,39.8,38.5,37.2,35.7,35.4,34.6,34.1,52.3,41.7,38.6,37.8,37.9,60.9,40.2,39,37.7,36.2,34.5,34.2,33.6,49.9,39.4,37.2,36.3,36.4,36.8,58.1,39.6,38.3,36.8,35.3,33.6,33.4,47.6,38.6,35.5,34.8,35.1,35.5,36.3,55.7,39,37.4,35.9,34.4,32.7,45.7,38,35.4,33.5,33.6,34.2,34.8,35.7,53.7,38.3,36.8,35.1,33.4,45.4,37.2,34.8,33.1,32.1,32.5,33.4,34.1,34.9,51.8,37.6,35.8,34.3,44.3,36.5,34.2,32.6,31.8,30.7,31.6,32.4,33.3,34.2,49.6,35.4,33.7,43.7,35.8,33.5,31.9,31,30.7,30,30.6,31.6,32.5,31.7,47.5,33.1,43,35.2,32.7,31.3,30.4,29.8,29.5,28.9,29.6,30.6,29.9,29.4,45.4]},"BTN":{"pct":42.9,"eq":[84.9,66.3,63.7,61.8,60.4,57.5,55.4,53.8,52.2,51.9,50.8,50.3,49.5,64.7,78,55.8,54.1,52.8,50,47.2,46.1,44.9,43.8,43.1,42.5,42,61.8,53.5,73.1,49.3,47.8,45.1,43,41.5,40.9,40.3,39.7,39.2,38.7,59.8,51.8,46.3,70,46.1,43.5,41.7,40.1,38.8,38.4,38,37.5,37,58.2,50.3,44.9,43.3,67,42.9,41.3,39.9,38.4,36.9,36.7,36.1,35.7,55.2,47.2,41.9,40.3,39.7,63.1,41.2,39.9,38.4,36.9,35.5,35.2,34.7,52.9,44.2,39.8,38.4,38.1,37.9,60,40.3,39,37.5,36.1,34.6,34.3,51.2,43,38,36.8,36.5,36.4,37.1,57.5,39.4,37.9,36.5,35,33.4,49.6,41.7,37.6,35.2,35,35,35.5,36,55,38.6,37.3,35.6,34.1,49.1,40.6,36.8,34.8,33.3,33.4,34.1,34.6,35.2,52.7,38,36.4,34.9,48,39.7,36.3,34.4,33.2,31.7,32.5,33.1,33.7,34.6,50.5,36.1,34.5,47.3,39,35.7,33.9,32.5,31.7,30.9,31.3,32.1,33.1,32.4,48.6,33.9,46.7,38.4,35,33.3,31.9,31,30.5,29.6,30.3,31.2,30.7,30.2,46.6]},"SB":{"pct":72.3,"eq":[84.8,66.8,65.6,64.2,63.1,60.8,59.7,58.6,57.4,56.9,55.9,55.2,54.3,65.1,81,61.5,60.1,59,56.8,54.8,53.9,52.8,51.6,50.6,49.9,49.2,63.9,59.5,77.5,56.8,55.5,53.3,51.4,49.5,48.5,47.4,46.4,45.7,45,62.3,58.1,54.2,74.1,52.6,50.3,48.4,46.5,44.7,43.9,43,42.3,41.6,61,56.9,53.1,50,71.2,48.6,46.6,44.7,42.9,41.2,40.6,40,39.4,58.7,54.4,50.7,47.6,45.7,67.8,45.4,43.7,41.9,40.3,38.6,38.2,37.6,57.5,52.2,48.6,45.6,43.6,42.5,64.8,43,41.3,39.9,38.2,36.7,36.4,56.3,51.3,46.4,43.5,41.6,40.4,39.9,61.9,41.1,39.8,38.2,36.7,35.1,55,50.2,45.6,41.5,39.6,38.6,38,37.8,58.7,40,38.4,36.9,35.3,54.4,48.8,44.3,40.6,37.8,36.9,36.5,36.5,36.7,55.9,39.2,37.6,36.1,53.5,47.8,43.4,39.7,37.2,34.9,34.7,34.6,34.9,35.8,53.2,37.1,35.6,52.6,46.9,42.5,39,36.5,34.7,33,33,33.3,34.2,33.4,50.9,35,51.8,46.1,41.7,38.3,35.9,34.1,32.6,31.3,31.5,32.5,31.8,31.3,48.7]}},"15":{"UTG":{"pct":10.3,"eq":[84.5,57.2,51.5,45.6,41.1,37.4,36.1,35,34.1,34.9,34.4,33.9,33.5,55.2,72.2,40.4,38.5,37.9,36.4,34.7,34.6,34.2,33.5,33.1,32.7,32.6,49,37.1,66.5,38.2,37.8,36.2,34.7,33.3,32.8,32.6,32.1,31.6,31.3,42.6,35.3,34.8,61.2,38,36.4,35,33.4,31.9,31.7,31.3,30.9,30.6,37.8,34.4,34.5,34.6,56.6,36.9,35.5,33.8,32.5,30.9,30.7,30.2,30,33.8,32.8,32.6,32.9,33.6,51.9,35.9,34.5,33,31.7,30.2,30.1,29.6,32.5,31.1,31.1,31.4,32,32.3,48.8,35,33.5,32.1,30.6,29.1,29.2,31.3,31,29.4,29.7,30.3,31,31.7,45.4,33.9,32.4,31,29.7,28.4,30.3,30.3,29.2,28.1,28.6,29.4,30,30.4,42.3,33,31.7,30.3,28.9,31.2,29.9,28.8,27.8,27.1,27.9,28.5,29,29.7,40.1,32.3,30.7,29.7,30.5,29.2,28.3,27.6,27,26.2,26.7,27.3,27.8,28.9,38.4,30.5,29.2,30.2,28.9,27.8,27,26.4,26.3,25.4,25.9,26.7,27.5,26.6,37.4,28.9,29.8,28.5,27.5,26.7,26.1,25.9,25.3,24.4,24.9,25.8,25.3,24.9,36.9]},"UTG+1":{"pct":11.6,"eq":[84.6,58.4,53.1,47.9,43.1,38.9,37.3,36.3,35.4,35.9,35.4,34.8,34.4,56.5,72.5,41.6,39.4,38.1,36.6,35.2,35.1,34.7,33.8,33.5,33.1,32.9,50.7,38.3,67.1,38.9,38.1,36.7,35.4,34,33.6,33.2,32.7,32.2,31.9,45.1,36.2,35.4,62.4,38.3,36.9,35.6,34.1,32.6,32.2,31.8,31.5,31.1,40,34.7,34.9,34.9,57.7,37.2,36,34.4,33,31.3,31.1,30.6,30.4,35.4,33,33.1,33.3,33.9,53,36.5,35.1,33.7,32.1,30.7,30.6,30,33.8,31.5,31.8,32,32.5,32.9,50.2,35.8,34.3,32.7,31.2,29.8,29.9,32.6,31.5,30.3,30.5,30.9,31.6,32.5,47,34.8,33.1,31.7,30.3,29,31.7,30.9,30.1,28.9,29.2,30.1,30.9,31.3,44.2,33.7,32.3,31,29.6,32.3,30.2,29.4,28.3,27.4,28.4,29.1,29.7,30.4,41.6,32.9,31.3,30.3,31.5,29.5,28.9,28.1,27.4,26.7,27.3,28,28.6,29.5,39.4,31,29.7,31.2,29.2,28.4,27.6,26.8,26.8,26.1,26.6,27.5,28,27.1,38.4,29.4,30.7,28.8,28.2,27.2,26.5,26.4,26,25.1,25.6,26.4,25.8,25.4,37.9]},"LJ":{"pct":16.3,"eq":[84.8,60.9,57,52.8,49.2,44.6,42.4,41,40,40.4,39.6,38.9,38.3,59,73.9,44.8,42,40.6,38.2,36.9,36.9,36.8,35.9,35.3,34.7,34.4,54.8,41.8,68.8,40.8,39.8,37.7,36.6,35.4,35.3,34.7,34.1,33.3,33,50.3,39.1,37.5,64.4,39.8,37.9,37,35.6,34.4,34,33.4,32.7,32.3,46.5,37.4,36.6,36.5,60.5,38.4,37.5,35.9,34.8,33.1,32.7,32,31.8,41.5,34.6,34.1,34.4,35.1,56.1,37.8,36.5,35.3,33.8,32.1,31.7,31.2,39.1,33.4,33.2,33.4,34,34.3,53.4,37.4,36.1,34.5,32.9,31.2,31.3,37.7,33.4,31.6,32,32.5,33.1,34.1,50.8,36.8,35.1,33.5,31.9,30.5,36.6,33,31.8,30.7,31.2,31.8,32.8,33.3,48.5,35.9,34.4,32.7,31.2,37,32.3,31,30.2,29.4,30.1,31.1,31.8,32.6,46.3,34.9,33,32,36,31.5,30.5,29.7,29.1,28.3,29.2,30,30.7,31.6,43.7,32.6,31.3,35.3,30.9,29.6,28.9,28.3,28,27.5,28.2,29.2,29.8,28.9,41.2,30.7,34.8,30.5,29.3,28.5,27.9,27.6,27.4,26.6,27.5,28.1,27.4,26.8,40]},"HJ":{"pct":20.6,"eq":[85,62.6,59.1,55.9,52.7,48.5,45.9,44.1,43,43.2,42.4,41.8,40.9,60.7,74.7,47.4,44.5,42.5,40,38.1,38.3,38.2,37.4,36.9,36.2,35.7,57,44.5,69.9,42.3,41.1,39.1,37.5,36.6,36.4,36,35.4,34.6,34.2,53.6,41.7,39,65.9,40.8,38.9,37.5,36.4,35.3,35,34.3,33.7,33.1,50.2,39.4,38,37.6,62,39.4,38,36.8,35.6,34.2,33.7,33,32.6,45.7,36.5,35.6,35.4,36,57.8,38.5,37.5,36.3,34.9,33.1,32.7,32.1,42.8,34.6,34.1,34,34.6,35.1,55.1,38.2,36.9,35.5,33.8,32.1,32,41,34.8,32.9,32.8,33.4,34,35,52.7,37.8,36.2,34.6,33,31.4,39.6,34.4,33,31.6,32.1,32.7,33.5,34.3,50.6,37,35.5,33.8,32.1,39.9,34,32.4,31.2,30.5,31.2,32.1,32.9,33.8,48.7,36.2,34.4,33.1,39,33.2,31.9,30.6,30.2,29.4,30.1,31.2,31.9,32.9,46.4,33.9,32.4,38.4,32.4,31,29.9,29.3,29.1,28.4,29.3,30.3,31.1,30.2,44,31.8,37.6,31.9,30.4,29.3,28.8,28.4,28.2,27.6,28.5,29.3,28.6,27.9,42.1]},"CO":{"pct":27.8,"eq":[85.3,64.6,61.9,59.3,56.9,52.7,50.5,48.3,46.5,46.3,45.3,44.8,44.1,62.8,75.3,49.9,47.7,45.8,43,41.2,40.8,40.3,39.6,39,38.6,38.1,60,47.2,71.2,45.3,43.5,41.2,39.6,38.3,38,37.5,36.8,36.4,36,57.2,45,42.1,67.6,42.4,40.6,39,37.6,36.4,36.1,35.4,35,34.5,54.6,43,40.3,39.4,63.9,40.6,39.1,37.7,36.4,34.9,34.5,33.9,33.6,50.2,39.7,37.8,37.1,37.2,59.8,39.7,38.5,37.2,35.7,34,33.8,33.3,47.7,37.8,36.2,35.6,35.7,36.3,57.1,39.1,37.7,36.3,34.6,33.2,33,45.4,37.3,34.6,34,34.3,35,35.8,54.7,38.4,36.9,35.3,33.9,32.3,43.4,36.8,34.5,32.8,32.8,33.7,34.3,35.1,52.7,37.7,36.2,34.7,33.1,43.2,36.2,33.9,32.4,31.3,32.1,32.9,33.6,34.4,50.7,36.9,35.4,34,42.1,35.4,33.3,31.7,30.9,30.2,30.9,31.8,32.7,33.5,48.3,34.8,33.3,41.6,34.9,32.8,31.2,30.3,30.3,29.5,30.2,31.2,32.1,31.2,46.2,32.8,40.9,34.4,32.1,30.7,29.8,29.6,29.2,28.6,29.3,30.2,29.5,29.1,44.4]},"BTN":{"pct":35.3,"eq":[84.8,65.4,63,60.9,59.1,55.5,53.3,51.4,49.6,49.2,48.3,47.7,46.9,63.6,76.5,52.8,51,49.5,46.4,44.1,43.6,42.9,42.1,41.5,40.9,40.3,61,50.2,72.5,47.9,46.2,43.6,42.1,40.6,40.1,39.6,39,38.4,37.9,58.8,48.5,44.8,69.3,44.9,42.6,41.1,39.5,38.3,37.9,37.3,36.8,36.2,56.8,46.8,43.2,42,65.8,42.1,40.6,39.1,37.7,36.3,35.9,35.2,34.8,53.2,43.3,40.4,39.4,38.8,61.6,40.7,39.3,38,36.5,34.8,34.6,34,50.6,40.9,38.9,37.7,37.2,37.3,58.6,39.8,38.5,37.1,35.5,33.9,33.7,48.6,40.3,37.1,36.1,35.7,35.8,36.6,56.1,38.9,37.6,36,34.5,32.8,46.7,39.6,36.8,34.7,34.2,34.5,35,35.6,53.8,38.3,36.8,35.2,33.5,46.3,38.7,36.1,34.2,32.7,32.9,33.7,34.2,35,51.8,37.6,36,34.5,45.3,37.9,35.5,33.7,32.4,31.1,31.9,32.5,33.3,34.2,49.7,35.5,33.9,44.6,37.3,34.9,33.1,31.6,31,30.3,30.8,31.6,32.7,31.9,47.6,33.3,43.9,36.7,34.2,32.5,31,30.2,29.8,29,29.8,30.8,30.1,29.6,45.6]},"SB":{"pct":61.7,"eq":[84.7,66.6,64.9,63.3,62.3,59.9,58.7,57.4,55.7,55.5,54.4,53.9,53,65,80.1,60,58.5,57.4,55,52.9,51.8,50.4,49.3,48.3,47.6,47,63.2,57.9,76,54.3,53.1,50.8,48.8,46.8,45.6,44.8,44,43.4,42.8,61.4,56.3,51.6,72.8,50.6,48.3,46.2,44.4,42.6,42.1,41.6,40.9,40.3,60.1,55.2,50.5,47.9,70,47.1,45,43.1,41.5,40,39.6,38.9,38.4,57.8,52.5,48,45.4,44.1,66.6,44.1,42.3,40.9,39.3,37.8,37.4,36.8,56.4,50.2,45.9,43.3,42,41,63.4,41.9,40.6,39.1,37.6,36,35.7,55,49.1,43.6,41.2,39.9,39,38.7,60.1,40.5,39,37.6,36.1,34.4,53.2,47.5,42.6,39.3,38.1,37.6,37.2,37.2,57.2,39.6,38.2,36.6,35,52.9,46.3,41.6,38.7,36.5,35.9,35.7,35.6,36.3,54.8,38.9,37.2,35.8,51.9,45.2,40.9,38.2,36.2,34.1,34.1,34,34.6,35.5,52.3,36.8,35.3,51.1,44.5,40.1,37.5,35.4,33.9,32.4,32.3,33,33.9,33.1,50,34.7,50.3,43.8,39.4,36.8,34.8,33.3,32,30.6,31.3,32.2,31.6,31.1,48]}},"20":{"UTG":{"pct":8.1,"eq":[84.3,55.3,47.9,41.3,37.3,34.3,33.1,32.3,31.9,33,32.6,32.1,31.7,53.1,71.2,38.3,37.1,36.9,35.1,33.2,33.2,33.1,32.6,32.3,31.9,31.8,45.2,34.9,64.4,36.7,36.4,34.6,32.9,31.5,31.3,31.4,31,30.6,30.2,38.1,33.8,33.2,58.3,36.5,34.8,33.2,31.6,30.4,30.4,30.1,29.7,29.5,33.7,33.3,33.1,33.2,53.3,35.3,33.8,32.1,31.1,29.8,29.7,29.2,29,30.5,31.5,30.9,31.2,32,48,34,32.5,31.5,30.5,29,28.9,28.3,29.4,29.5,29.3,29.5,30.1,30.3,44.4,32.9,31.8,30.6,29.1,27.7,27.8,28.4,29.5,27.5,27.8,28.6,28.9,29.4,40.7,32.1,31,29.7,28.3,27,27.9,29.1,27.7,26.6,27.1,27.7,28.2,28.6,38.8,31.7,30.5,29.2,27.7,29.3,29,27.5,26.5,25.9,26.5,26.9,27.5,28.4,38,31.5,29.9,28.9,28.6,28.4,27,26.4,25.9,24.8,25.3,25.8,26.6,28.1,36.8,30,28.6,28.3,28.2,26.6,25.9,25.4,25.1,23.9,24.4,25.6,26.8,26,36.2,28.3,28,27.6,26.4,25.5,25,24.5,23.8,22.9,23.8,25,24.7,24.3,35.8]},"UTG+1":{"pct":9,"eq":[84.4,56.4,49.8,42.9,38.6,35.5,34.3,33.4,32.9,34,33.6,33.1,32.7,54.2,71.7,39.1,37.2,37.1,35.5,33.7,33.6,33.4,32.8,32.6,32.2,32.1,47.2,35.7,65.2,36.9,36.8,35.1,33.5,32.1,31.7,31.8,31.4,31,30.6,39.8,33.9,33.4,59.2,36.9,35.2,33.7,32,30.7,30.7,30.4,30,29.8,35.1,33.6,33.5,33.5,54.3,35.9,34.4,32.7,31.5,30.2,30.1,29.6,29.5,31.8,31.9,31.4,31.6,32.5,49.4,34.8,33.2,32,31,29.5,29.5,28.9,30.7,30,29.9,30,30.8,31.1,46,33.7,32.4,31.2,29.8,28.3,28.4,29.6,29.9,28.1,28.3,29.2,29.7,30.3,42.3,32.8,31.5,30.3,28.9,27.6,29,29.4,28,26.9,27.6,28.3,28.9,29.2,39.9,32.2,31,29.7,28.2,30.2,29.3,27.9,26.8,26.3,27.1,27.6,28.1,28.8,38.8,31.9,30.4,29.3,29.6,28.6,27.5,26.7,26.4,25.4,25.9,26.4,27.1,28.5,37.6,30.4,29,29.3,28.4,27,26.2,25.8,25.6,24.6,25.1,26.1,27.2,26.4,37,28.7,29,27.9,26.8,25.8,25.4,25.1,24.5,23.6,24.3,25.5,25.1,24.8,36.5]},"LJ":{"pct":12,"eq":[84.4,58.7,53.6,48.4,43.8,39.7,38.3,37.3,36.6,37.1,36.6,36.2,35.8,56.8,73.1,42.6,40.1,38.6,36.9,35.5,35.4,35.2,34.3,33.9,33.6,33.4,51.3,39.4,67.3,39,37.8,36.4,35.1,33.8,33.4,33.1,32.6,32.1,31.8,45.6,37,35.6,62.1,37.9,36.6,35.4,33.9,32.4,32.1,31.7,31.4,31,40.7,35.2,34.6,34.4,57.3,36.8,35.6,34,32.7,31.1,30.9,30.4,30.2,36.2,33.4,32.8,33,33.5,52.6,36.4,35,33.6,32.1,30.7,30.6,30.1,34.7,31.9,31.6,31.8,32.1,32.8,49.8,35.7,34.3,32.7,31.2,29.8,29.9,33.7,31.9,30,30.2,30.5,31.5,32.4,46.8,34.8,33.2,31.8,30.4,29.2,32.9,31.3,29.9,28.7,28.9,30,30.8,31.3,44.1,33.8,32.4,31.2,29.7,33.6,30.7,29.2,28.2,27.2,28.4,29.1,29.8,30.5,41.6,33.1,31.5,30.5,32.8,30,28.8,28,27.2,26.8,27.4,28.1,28.7,29.7,39.6,31.2,30,32.6,29.8,28.3,27.4,26.6,26.9,26.1,26.7,27.7,28.3,27.4,38.7,29.6,32.1,29.3,28.1,27.1,26.3,26.4,26.1,25.3,25.8,26.6,26,25.7,38.3]},"HJ":{"pct":15.3,"eq":[84.5,60.5,56.3,51.9,48.2,44,42.2,40.9,40,40.5,39.8,39.2,38.6,58.6,74.2,45.1,42,40.4,38.3,36.8,36.7,36.5,35.8,35.2,34.6,34.4,54.1,42.1,68.6,40.5,39.5,37.6,36.3,35,34.9,34.4,33.8,33.1,32.8,49.3,39,37.1,63.7,39.3,37.6,36.4,35,33.8,33.5,32.8,32.3,31.9,45.3,37.1,36.3,35.9,59.5,37.9,36.8,35.3,34.2,32.6,32.1,31.5,31.3,40.9,34.8,34,34,34.6,55,37.4,36.1,34.8,33.4,31.7,31.4,30.9,38.9,33.2,32.8,32.9,33.4,33.9,52.3,36.8,35.6,34.1,32.4,30.8,31,37.6,33.1,31.3,31.4,31.8,32.6,33.6,49.7,36.2,34.6,33,31.5,30.2,36.6,32.8,31.3,30.1,30.5,31.3,32.2,32.8,47.3,35.4,33.9,32.3,30.9,37.1,32.2,30.7,29.7,28.8,29.7,30.7,31.3,32.1,45.1,34.5,32.7,31.7,36.2,31.3,30.1,29.1,28.5,27.9,28.7,29.5,30.2,31.2,42.5,32.3,31.1,35.6,30.8,29.3,28.4,27.8,27.8,27.2,27.8,28.8,29.5,28.5,40.5,30.4,35.2,30.4,29.1,28.1,27.4,27.3,27.1,26.3,27.1,27.9,27.2,26.6,39.6]},"CO":{"pct":22.9,"eq":[84.7,63,59.9,57,54.2,49.8,47.6,45.8,44.7,45,44.2,43.7,42.9,61.2,75.6,49.5,46.8,44.7,41.8,39.9,39.8,39.6,38.9,38.5,37.9,37.2,57.9,46.8,70.8,44,42.2,39.9,38.3,37.3,37.2,36.8,36.2,35.6,35,54.8,44.2,40.9,66.6,41.1,39.3,37.8,36.6,35.6,35.4,34.7,34.1,33.4,51.8,41.8,39.1,38,62.4,39.3,37.8,36.7,35.6,34.2,33.8,33.1,32.5,47.2,38.5,36.5,35.9,35.9,58,38.4,37.5,36.3,35,33.3,32.9,32.2,44.6,36.5,35,34.3,34.4,35,55.1,38.1,36.9,35.6,33.9,32.3,32,42.7,36.4,33.6,33,33.3,34,34.9,52.7,37.9,36.4,34.8,33.3,31.6,41.5,36,33.8,32,32,32.8,33.5,34.5,50.8,37.3,35.8,34.2,32.4,41.8,35.6,33.2,31.6,30.5,31.3,32.2,33.1,34,49,36.6,34.8,33.4,40.9,34.8,32.7,31.1,30.2,29.5,30.2,31.4,32.3,33.2,46.8,34.3,32.8,40.4,34.2,32,30.4,29.4,29.3,28.6,29.6,30.7,31.6,30.7,44.8,32.2,39.6,33.5,31.2,29.7,28.7,28.5,28.2,27.8,28.7,29.6,28.9,28.4,42.8]},"BTN":{"pct":32,"eq":[85,65.1,62.7,60.4,58.4,54.3,52.3,50.2,48.3,48,46.9,46.4,45.6,63.3,75.7,51.2,49.2,47.7,44.9,43,42.5,41.9,41.1,40.5,39.9,39.3,60.8,48.5,71.9,46.8,45,42.7,41,39.6,39.2,38.7,38.1,37.5,36.9,58.3,46.6,43.7,68.6,43.9,42,40.4,38.9,37.7,37.4,36.7,36.1,35.5,56.1,44.9,42,40.9,65,41.8,40,38.7,37.2,35.8,35.4,34.7,34.2,51.9,41.7,39.4,38.7,38.5,60.9,40.5,39.2,37.8,36.4,34.7,34.4,33.7,49.6,39.8,37.7,36.9,36.7,37.1,58.2,39.6,38.3,36.8,35.3,33.6,33.3,47.3,39.1,36.1,35.4,35.3,35.7,36.4,55.7,38.8,37.3,35.8,34.2,32.5,45.3,38.4,35.9,34.1,33.7,34.4,34.9,35.5,53.5,38.2,36.7,35,33.3,44.9,37.7,35.2,33.6,32.2,32.8,33.4,34,34.8,51.6,37.5,35.7,34.2,43.9,36.9,34.6,33.1,31.9,30.9,31.6,32.4,33.2,34.1,49.5,35.3,33.6,43.2,36.2,33.9,32.4,31,30.9,29.9,30.5,31.5,32.4,31.7,47.3,32.9,42.5,35.6,33.2,31.8,30.4,30,29.5,28.7,29.5,30.5,29.8,29.3,45.2]},"SB":{"pct":53.9,"eq":[84.6,66.5,64.3,62.8,61.6,59,57.7,55.9,54.4,54.3,53.2,52.6,51.7,64.8,79.3,58.5,57,55.8,53.3,51,49.5,48.3,47.3,46.3,45.7,45.1,62.5,56.3,74.8,52.3,51.1,48.6,46.6,44.7,44,43.4,42.5,41.9,41.4,60.9,54.7,49.5,71.9,49.2,46.8,44.6,42.9,41.4,41,40.3,39.6,39.2,59.4,53.5,48.3,46.4,69.1,45.7,43.5,42.1,40.6,39.1,38.6,37.9,37.6,56.9,50.7,45.7,43.8,42.7,65.5,42.9,41.7,40.1,38.6,37,36.6,36.2,55.3,48.2,43.6,41.5,40.4,39.7,62,41.3,39.9,38.4,36.7,35.2,35,53.4,46.6,41.3,39.7,38.9,38.3,38.1,58.9,40.3,38.8,37.2,35.7,34.2,51.9,45.4,40.8,38,37.2,36.8,36.4,37,56.4,39.3,37.8,36.2,34.7,51.6,44.2,40.1,37.6,35.6,35.2,34.9,35.4,36,54.1,38.5,36.9,35.5,50.6,43.1,39.3,36.8,35.2,33.3,33.2,33.7,34.3,35.1,51.7,36.3,35,49.8,42.3,38.5,36.1,34.4,33.1,31.5,32,32.7,33.6,32.7,49.4,34.3,49,41.8,37.9,35.6,33.9,32.5,31.2,30.4,31,31.9,31.3,30.7,47.5]}}};
 const PL={A:'as',K:'rois',Q:'dames',J:'valets',T:'10'};
 const SG={A:'As',K:'Roi',Q:'Dame',J:'Valet',T:'10'};
 const nm1=c=>SG[c]||c;
@@ -611,57 +677,643 @@ if(q.auto===false){q.delay=0;delete q.auto}
 if(q.delay===undefined)q.delay=10;
 $('qdelay').value=String(q.delay);
 $('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
+const LABS=[];for(let i=0;i<13;i++)for(let j=0;j<13;j++)LABS.push(lab(i,j));
+window.RMDATA={D,state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
 render();
 }
 
 {
 const $=id=>document.getElementById(id);
-const DRAWS=[['Tirage couleur',9],['Suite par les deux bouts (ex. 8-9 sur 7-10-x)',8],['Suite ventrale (ex. 8-9 sur 6-10-x, il manque le 7)',4],['Deux overcards (ex. A-K sur 9-6-2), pour faire une paire',6],['Couleur + suite par les deux bouts',15],['Couleur + suite ventrale',12],['Paire servie, pour faire un brelan',2],['Brelan sur la turn, pour améliorer en full ou carré',10],['Double paire, pour faire un full',4],['Une overcard (ex. A-x sur 9-6-2), pour faire une paire d\'as',3]];
-const pct=x=>Math.round(x)+' %';
-const one=o=>o/46*100,oneF=o=>o/47*100,two=o=>(1-(47-o)*(46-o)/(47*46))*100;
-$('outsTable').innerHTML=DRAWS.slice(0,9).map(([n,o])=>`<tr><td style="white-space:normal;font-weight:600">${n.replace(/ \(.*\)/,'')}</td><td>${o}</td><td>${pct(one(o))}</td><td>${/sur la turn/.test(n)?'—':pct(two(o))}</td></tr>`).join('');
-let os={ok:0,tot:0,type:'all'},cur=null;
-try{const v=JSON.parse(localStorage.getItem('rm_odds')||'null');if(v)Object.assign(os,v)}catch(e){}
-const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){}};
-const TYPES=[['all','Tous'],['pot','Cote du pot'],['outs','Outs'],['call','Payer ou se coucher']];
+const RM=()=>window.RMDATA;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const FR=[[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[3/4,'3/4 du pot'],[1,'le pot'],[2,'2 fois le pot']];
-function make(){
-  const t=os.type==='all'?['pot','outs','call'][ri(0,2)]:os.type;
-  if(t==='pot'){const pot=ri(2,20)*10,[f,fn]=FR[ri(0,FR.length-1)],bet=Math.round(pot*f);const need=bet/(pot+2*bet)*100;
-    const right=Math.round(need);const pool=[Math.round(bet/(pot+bet)*100),right+5,right-5,right+10,right-8].filter(x=>x>=8&&x<=70&&x!==right);const opts=[right,...shuffle([...new Set(pool)]).slice(0,3)];
-    return {t,kind:'Cote du pot',q:`Le pot fait ${pot}. Ton adversaire mise ${bet} (${fn}). Quelle equity minimale te faut-il pour payer ?`,opts:shuffle(opts).map(o=>o+' %'),ans:right+' %',
-      why:`Tu paies <b>${bet}</b> pour un pot final de ${pot} + ${bet} + ${bet} = <b>${pot+2*bet}</b>. ${bet} ÷ ${pot+2*bet} = <b>${need.toFixed(1).replace('.',',')} %</b>. Repère : face à ${fn}, il faut environ ${right} %.`}}
-  if(t==='outs'){const [n,o]=DRAWS[ri(0,DRAWS.length-1)];const set=new Set([o]);while(set.size<4){const x=o+ri(-5,6);if(x>0&&x<=16)set.add(x)}
-    return {t,kind:'Outs',q:`Ton tirage : ${n}. Combien d'outs as-tu ?`,opts:shuffle([...set]).map(String),ans:String(o),
-      why:`<b>${o} outs.</b> ${o===9?'13 cartes de la couleur, moins les 4 visibles (2 en main, 2 au flop) = 9.':o===8?'Deux hauteurs complètent la suite, 4 cartes chacune = 8.':o===4&&/ventrale/.test(n)?'Une seule hauteur complète la suite : 4 cartes.':o===6?'3 cartes pour chaque overcard = 6.':o===15?'9 pour la couleur + 8 pour la suite, moins 2 cartes comptées deux fois = 15.':o===12?'9 pour la couleur + 4 pour la suite, moins 1 carte comptée deux fois = 12.':o===2?'Il reste 2 cartes de ta hauteur.':o===10?'1 carte pour le carré, plus 3 cartes pour chacune des 3 autres cartes du tableau (qui te donnent un full) = 10.':o===4?'2 cartes pour chacune de tes paires = 4.':'Il reste 3 as.'} Avec la règle : ×4 sur le flop ≈ ${Math.min(o*4,100)} %, ×2 sur la turn ≈ ${o*2} %.`}}
-  const [n,o]=DRAWS[ri(0,6)];const street=ri(0,1)?'turn':'flop';const pot=ri(3,20)*10,[f,fn]=FR[ri(0,FR.length-1)],bet=Math.round(pot*f);
-  const allin=street==='flop'&&ri(0,1)===1;const eq=street==='turn'?one(o):allin?two(o):oneF(o);const need=bet/(pot+2*bet)*100;const call=eq>=need;
-  return {t:'call',kind:'Payer ou se coucher',q:`${street==='turn'?'Sur la turn':'Sur le flop'}, tu as : ${n.replace(/ \(.*\)/,'')}. Pot de ${pot}, ton adversaire ${allin?'fait tapis':'mise'} ${bet} (${fn}). Tu paies ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
-    why:`Il te faut <b>${pct(need)}</b> (${bet} ÷ ${pot+2*bet}). ${street==='turn'?'Il reste 1 carte':allin?'C\'est un tapis : tu verras turn et river':'Ce n\'est pas un tapis : compte une seule carte, il y aura une autre mise'}, donc avec ${o} outs, ton equity est d'environ <b>${pct(eq)}</b> (règle : ${o} × ${street==='flop'&&allin?4:2} ≈ ${o*(street==='flop'&&allin?4:2)} %). ${call?`${pct(eq)} ≥ ${pct(need)} : payer est rentable.`:`${pct(eq)} < ${pct(need)} : se coucher, sauf si tu comptes gagner beaucoup plus quand tu touches.`}`}}
+const r1=x=>Math.round(x*10)/10;
+const n1=x=>String(r1(x)).replace('.',',');
+const n2=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const n0=x=>String(Math.round(x));
+const P0=x=>Math.round(x)+' %';
+const P1=x=>n1(x)+' %';
+const bb=x=>n1(x)+' bb';
+const f3=x=>x.toFixed(3).replace('.',',');
+const sgn=x=>(x>=0?'+':'−')+n1(Math.abs(x));
+/* maths de base */
+const needPct=(pot,bet)=>bet/(pot+2*bet)*100;          // equity minimale pour payer
+const eq1=(o,left)=>o/left*100;                          // une carte à venir
+const eq2=o=>(1-(47-o)*(46-o)/(47*46))*100;             // deux cartes, depuis le flop
+const impX=(C,Pf,e)=>C/e-Pf;                              // gain supplémentaire requis (cotes implicites)
+const FR=[[1/4,'1/4 du pot'],[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[3/4,'3/4 du pot'],[1,'le pot'],[2,'2 fois le pot']];
+function icm(st,pay){const n=st.length,res=new Array(n).fill(0);(function rec(rem,prob,place){if(place>=pay.length||!rem.length)return;const tot=rem.reduce((s,i)=>s+st[i],0);for(const i of rem){const p=prob*st[i]/tot;res[i]+=p*pay[place];rec(rem.filter(x=>x!==i),p,place+1)}})([...Array(n).keys()],1,0);return res}
+/* cartes */
+const RK='AKQJT98765432',SUI=['♠','♥','♦','♣'],SL='shdc';
+const val=c=>12-RK.indexOf(c.r);
+const mk=s=>({r:s[0],s:SL.indexOf(s[1])});
+const key=c=>c.r+c.s;
+const hasFlush=cs=>{const n=[0,0,0,0];cs.forEach(c=>n[c.s]++);return n.some(x=>x>=5)};
+const hasStraight=cs=>{const m=new Set(cs.map(val));if(m.has(12))m.add(-1);for(let h=3;h<=12;h++){let ok=true;for(let k=0;k<5;k++)if(!m.has(h-k)){ok=false;break}if(ok)return true}return false};
+function deck(){const d=[];for(const r of RK)for(let s=0;s<4;s++)d.push({r,s});return d}
+function outsOf(hand,board){const used=new Set([...hand,...board].map(key));const had=hasFlush([...hand,...board])||hasStraight([...hand,...board]);
+  let fl=0,st=0,tot=0,sAll=0,both=0;if(had)return {fl,st,tot,had,sAll,both};
+  for(const c of deck()){if(used.has(key(c)))continue;const all=[...hand,...board,c];
+    if(hasFlush([...board,c])||hasStraight([...board,c]))continue;
+    const f=hasFlush(all),s=hasStraight(all);if(f)fl++;else if(s)st++;if(s)sAll++;if(f&&s)both++;if(f||s)tot++}
+  return {fl,st,tot,had,sAll,both}}
+const pcHTML=c=>`<span class="pc ${c.s===1||c.s===2?'red':''}"><b>${c.r==='T'?'10':c.r}</b><i>${SUI[c.s]}</i></span>`;
+const cardsRow=(cs,lbl)=>cs&&cs.length?`<div class="crow"><span class="clbl">${lbl}</span>${cs.map(pcHTML).join('')}</div>`:'';
+const tableHTML=(hand,board,turn)=>cardsRow(hand,'Ta main')+cardsRow(board,turn?'Flop + turn':'Flop');
+const sc=o=>o.map(x=>typeof x==='string'?mk(x):x);
+/* generateurs de scénarios avec de vraies cartes */
+function rand3(n){const d=shuffle(deck());return d.slice(0,n)}
+const ranksOf=cs=>cs.map(c=>c.r);
+const distinct=a=>new Set(a).size===a.length;
+const maxSuit=cs=>{const n=[0,0,0,0];cs.forEach(c=>n[c.s]++);return Math.max(...n)};
+function drawName(o){
+  if(o.fl&&o.sAll)return 'tirage couleur + tirage quinte';
+  if(o.fl)return 'tirage couleur';
+  if(o.sAll>=8)return 'tirage quinte par les deux bouts (ou double ventrale)';
+  return 'tirage quinte ventrale';}
+function genDraw(street){
+  for(let t=0;t<3000;t++){
+    const d=rand3(street==='turn'?6:5),hand=d.slice(0,2),board=d.slice(2);
+    if(!distinct(ranksOf([...hand,...board]))||maxSuit(board)>2)continue;
+    const o=outsOf(hand,board);if(o.had||o.tot<4||o.tot>15)continue;
+    if((o.fl&&o.fl!==9)||(o.sAll&&o.sAll%4!==0))continue;
+    if(street==='turn'){ // le tirage doit exister déjà au flop pour que ce soit naturel
+      const o0=outsOf(hand,board.slice(0,3));if(o0.tot<4)continue}
+    return {hand,board,outs:o.tot,fl:o.fl,st:o.st,sAll:o.sAll,both:o.both,name:drawName(o),kind:'draw',street}}
+  return null}
+function genOver(){
+  for(let t=0;t<3000;t++){const d=rand3(5),hand=d.slice(0,2),board=d.slice(2);
+    if(!distinct(ranksOf([...hand,...board]))||maxSuit(board)>2||maxSuit([...hand,...board])>3)continue;
+    const mn=Math.min(...hand.map(val)),mx=Math.max(...board.map(val));if(mn<=mx)continue;
+    const o=outsOf(hand,board);if(o.tot||o.had)continue;
+    // pas de tirage quinte/couleur du tout, même à 2 cartes manquantes évidentes : on garde simple
+    if(maxSuit([...hand,...board])>=3&&hand[0].s===hand[1].s)continue;
+    return {hand,board,outs:6,name:'deux overcards (deux cartes plus hautes que le tableau)',kind:'over',street:'flop'}}
+  return null}
+function genSet(){
+  for(let t=0;t<3000;t++){const d=rand3(5),board=d.slice(2);const a=d[0];const b=deck().find(c=>c.r===a.r&&c.s!==a.s&&!board.some(x=>key(x)===key(c)));
+    const hand=[a,b];if(!distinct(ranksOf(board))||ranksOf(board).includes(a.r)||maxSuit(board)>2)continue;
+    if(hasFlush([...hand,...board])||hasStraight([...hand,...board]))continue;
+    const o=outsOf(hand,board);if(o.tot)continue;
+    return {hand,board,outs:2,name:'paire en main, pour faire un brelan',kind:'set',street:'flop'}}
+  return null}
+function genTwoPair(){
+  for(let t=0;t<3000;t++){const d=rand3(5),board=d.slice(2);if(!distinct(ranksOf(board))||maxSuit(board)>2)continue;
+    const [x,y]=shuffle([0,1,2]).slice(0,2).map(i=>board[i].r);
+    const mkc=r=>deck().find(c=>c.r===r&&!board.some(b=>key(b)===key(c)));
+    const h1=mkc(x),h2=mkc(y);if(!h1||!h2)continue;const hand=[h1,h2];
+    const used=new Set([...hand,...board].map(key));
+    // deuxième carte de chaque rang : choisir une couleur différente
+    const c2=deck().find(c=>c.r===y&&!used.has(key(c))&&c.s!==h2.s);if(!c2)continue;
+    hand[1]=c2;const o=outsOf(hand,board);if(o.tot||o.had)continue;
+    if(hasFlush([...hand,...board])||hasStraight([...hand,...board]))continue;
+    return {hand,board,outs:4,name:'double paire, pour faire un full',kind:'two',street:'flop'}}
+  return null}
+function genOutsScenario(){const x=Math.random();return x<.6?genDraw(pick(['flop','turn'])):x<.75?genOver():x<.87?genSet():genTwoPair()}
+function whyOuts(s){
+  if(s.kind==='over')return `<b>6 outs.</b> Chacune de tes deux cartes a 3 sœurs dans le paquet : 3 + 3 = 6. Elles te donnent une paire, mais pas forcément la meilleure : ce sont des outs « douteux ».`;
+  if(s.kind==='set')return `<b>2 outs.</b> Il reste 2 cartes de ton rang dans le paquet : le brelan arrive avec l'une d'elles.`;
+  if(s.kind==='two')return `<b>4 outs.</b> 2 cartes restantes pour chaque paire : 2 + 2 = 4, ce qui te donne un full.`;
+  if(s.fl&&s.sAll)return `<b>${s.outs} outs</b> : ${s.fl} pour la couleur + ${s.sAll} pour la quinte${s.both?` − ${s.both} carte${s.both>1?'s':''} comptée${s.both>1?'s':''} deux fois`:''} = <b>${s.outs}</b>.`;
+  if(s.fl)return `<b>${s.fl} outs</b> : il reste 9 cartes de la couleur (13 − 2 dans ta main − 2 sur le tableau).`;
+  return `<b>${s.outs} outs</b> : ${s.outs/4} hauteur${s.outs/4>1?'s':''} complète${s.outs/4>1?'nt':''} ta quinte, 4 cartes de chaque (${s.outs/4} × 4 = ${s.outs}).`}
+
+/* ===== EXERCICES ===== */
+const TYPES=[['all','Tous'],['pot','Cote du pot'],['ratio','Cote et mise max'],['outs','Compter les outs'],['eq','Règle du 2 et 4'],['call','Payer ou se coucher'],['imp','Cotes implicites'],['set','Miner un brelan'],['fe','Bluff et défense'],['push','Valeur d\'un tapis'],['bbcall','Défendre face à un tapis'],['icm','ICM']];
+const distinctOpts=(ans,pool,n=4,minGap=0,num=null)=>{const out=[ans];for(const p of shuffle([...pool])){if(out.length>=n)break;if(p===ans||out.includes(p))continue;if(num&&out.some(o=>Math.abs(num(o)-num(p))<minGap))continue;out.push(p)}return shuffle(out)};
+function mkPot(){
+  const v=ri(0,2);
+  if(v===0){const pot=ri(2,20)*10,[f,fn]=pick(FR),bet=Math.round(pot*f),need=needPct(pot,bet),right=Math.round(need);
+    const pool=[Math.round(bet/(pot+bet)*100),right+5,right-5,right+10,right-8,Math.round(bet/pot*100)].filter(x=>x>=5&&x<=75);
+    const set=distinctOpts(right,pool,4,3,x=>x);
+    return {kind:'Cote du pot',q:`Le pot fait ${pot}. Ton adversaire mise ${bet} (${fn}). Quelle equity minimale te faut-il pour payer ?`,opts:set.map(x=>x+' %'),ans:right+' %',
+      why:`Tu paies <b>${bet}</b> pour un pot final de ${pot} + ${bet} + ${bet} = <b>${pot+2*bet}</b>. ${bet} ÷ ${pot+2*bet} = <b>${n1(need)} %</b>. Repère : face à ${fn}, il faut environ ${right} %.<br><span class="hyp">Piège classique : ${Math.round(bet/(pot+bet)*100)} %, c'est ce qu'on trouve en oubliant que ton propre paiement entre dans le pot final.</span>`}}
+  if(v===1){const pot=ri(3,16)*10,[f,fn]=pick(FR.filter(x=>x[0]>=1/3)),bet=Math.round(pot*f),tot=pot+bet,need=bet/(tot+bet)*100,right=Math.round(need);
+    const pool=[Math.round(bet/tot*100),right+6,right-6,Math.round(bet/pot*100),right+11].filter(x=>x>=5&&x<=75);
+    return {kind:'Cote du pot',q:`Après la mise de ton adversaire, le pot contient ${tot} (sa mise de ${bet} comprise). Tu dois payer ${bet}. Quelle equity minimale te faut-il ?`,opts:distinctOpts(right,pool,4,3,x=>x).map(x=>x+' %'),ans:right+' %',
+      why:`Le pot final après ton paiement sera ${tot} + ${bet} = <b>${tot+bet}</b>. ${bet} ÷ ${tot+bet} = <b>${n1(need)} %</b>. Quand on te donne le pot « après la mise », n'oublie pas d'ajouter ton paiement.`}}
+  const ratio=pick([[2,33],[3,25],[4,20],[5,17],[1.5,40],[2.5,29]]);
+  const ans=ratio[1],pool=[Math.round(100/ratio[0]),Math.round(100/(ratio[0]+2)),ans+8,ans-6,100-ans].filter(x=>x>=5&&x<=75);
+  return {kind:'Cote du pot',q:`On t'offre une cote de ${String(ratio[0]).replace('.',',')} contre 1 : tu paies 1 pour en gagner ${String(ratio[0]).replace('.',',')}. Quelle equity minimale te faut-il ?`,opts:distinctOpts(ans,pool,4,3,x=>x).map(x=>x+' %'),ans:ans+' %',
+    why:`Cote ${String(ratio[0]).replace('.',',')} contre 1 : sur ${String(ratio[0]).replace('.',',')} + 1 = ${n1(ratio[0]+1)} parts, tu en mets 1. 1 ÷ ${n1(ratio[0]+1)} = <b>${n1(100/(ratio[0]+1))} %</b>. Raccourci : equity = 100 ÷ (cote + 1).`}}
+function mkRatio(){
+  if(Math.random()<.5){
+    const row=pick([[20,'1/3 du pot'],[25,'la moitié du pot'],[29,'2/3 du pot'],[33,'le pot'],[40,'2 fois le pot'],[17,'1/4 du pot']]);
+    const e=row[0],ans=row[1];
+    return {kind:'Cote et mise max',q:`Ton tirage a environ ${e} % d'equity (une seule carte à venir). Quelle est la plus grosse mise adverse que tu peux payer sans perdre d'argent, sur la seule cote du pot ?`,opts:distinctOpts(ans,FR.map(x=>x[1]),4),ans,
+      why:`Plus la mise est grosse, plus l'equity demandée monte : 1/4 pot → 17 %, 1/3 → 20 %, 1/2 → 25 %, 2/3 → 29 %, 3/4 → 30 %, pot → 33 %, 2 pots → 40 %. Avec ${e} %, la limite est <b>${ans}</b>.`}}
+  const pot=ri(2,12)*10,f=pick([1/3,1/2,2/3,1]),bet=Math.round(pot*f),need=needPct(pot,bet);
+  const eq=Math.round(need)+pick([-8,-5,5,8]);const call=eq>=need;
+  return {kind:'Cote et mise max',q:`Pot de ${pot}, mise adverse de ${bet}. Tu estimes ton equity à ${eq} %. La cote directe te permet-elle de payer ?`,opts:['Oui, payer','Non, se coucher'],ans:call?'Oui, payer':'Non, se coucher',
+    why:`Il te faut ${bet} ÷ ${pot+2*bet} = <b>${n1(need)} %</b>. Tu as ${eq} % : ${call?`${eq} ≥ ${Math.round(need)}, la cote directe suffit.`:`${eq} &lt; ${Math.round(need)}, la cote directe ne suffit pas (seules les cotes implicites pourraient encore sauver l'appel).`}`}}
+function mkOuts(){
+  const s=genOutsScenario();const o=s.outs;
+  const pool=[o+1,o+2,o-1,o-2,o+3,o-3,s.fl&&s.sAll?s.fl+s.sAll:o+5,o*2].filter(x=>x>0&&x<=20&&x!==o);
+  return {kind:'Compter les outs',cards:tableHTML(s.hand,s.board,s.street==='turn'),q:`Ton jeu : ${s.name}. Combien d'outs as-tu ?`,opts:distinctOpts(String(o),pool.map(String),4).map(String),ans:String(o),
+    why:whyOuts(s)+` ${s.kind==='draw'?`Sur ${s.street==='turn'?'la turn : ×2':'le flop (tapis) : ×4'} ≈ ${s.street==='turn'?o*2:Math.min(o*4,100)} %.`:''}`}}
+function mkEq(){
+  const s=genDraw('flop')||genDraw('flop');const o=s.outs;const allin=Math.random()<.5;
+  const turn=!allin&&Math.random()<.5;
+  const st=turn?genDraw('turn'):s;const oo=st.outs;
+  const ex=turn?eq1(oo,46):allin?eq2(oo):eq1(oo,47);const ans=Math.round(ex);
+  const pool=[oo*2,oo*4,Math.round(oo*4-(oo-8)),Math.round(oo*3),Math.round(ex)+7,Math.round(ex)-6].filter(x=>x>0&&x<=70);
+  const opts=distinctOpts(ans,pool,4,3,x=>x);
+  const ctx=turn?'Tu es sur la turn, il reste une carte.':allin?'Sur le flop, vous êtes tous les deux à tapis : deux cartes à venir.':'Sur le flop, il y aura une mise de plus à la turn : on ne compte qu\'une carte.';
+  const rule=turn||!allin?`outs × 2 = ${oo*2} %`:`outs × 4${oo>8?` − (outs − 8)`:''} = ${oo>8?Math.round(oo*4-(oo-8)):oo*4} %`;
+  return {kind:'Règle du 2 et 4',cards:tableHTML(st.hand,st.board,turn),q:`${ctx} Avec ${oo} outs, quelle equity as-tu à peu près ?`,opts:opts.map(x=>x+' %'),ans:ans+' %',
+    why:`${turn?'1 carte à venir':allin?'2 cartes à venir':'1 carte (seule la prochaine compte pour décider)'} : règle = <b>${rule}</b>. Valeur exacte : ${n1(ex)} %.`}}
+function mkCall(){
+  for(let t=0;t<50;t++){
+    const street=pick(['flop','flop','turn']);const s=genDraw(street);if(!s)continue;
+    const [f,fn]=pick(FR.filter(x=>x[0]>=1/3));const pot=ri(3,20)*10,bet=Math.round(pot*f);
+    const allin=street==='flop'&&Math.random()<.4;
+    const e=street==='turn'?eq1(s.outs,46):allin?eq2(s.outs):eq1(s.outs,47);const need=needPct(pot,bet);
+    if(Math.abs(e-need)<3)continue;const call=e>=need;
+    return {kind:'Payer ou se coucher',cards:tableHTML(s.hand,s.board,street==='turn'),q:`${street==='turn'?'Sur la turn':'Sur le flop'}, tu as un ${s.name} (${s.outs} outs). Pot de ${pot}, ton adversaire ${allin?'fait tapis':'mise'} ${bet} (${fn}). Tu paies ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+      why:`Il te faut <b>${P0(need)}</b> (${bet} ÷ ${pot+2*bet}). ${street==='turn'?'Il reste 1 carte':allin?'C\'est un tapis : tu verras turn et river (2 cartes)':'Pas de tapis : on compte une seule carte, car il y aura une autre mise à la turn'}, donc ${s.outs} outs ≈ <b>${P0(e)}</b>. ${call?`${P0(e)} ≥ ${P0(need)} : payer est rentable.`:`${P0(e)} &lt; ${P0(need)} : sur la seule cote, couche-toi. Les cotes implicites pourraient t'aider si l'adversaire a de quoi te payer quand tu touches.`}`}}
+  return mkPot()}
+function mkImp(){
+  for(let t=0;t<50;t++){
+    const s=genDraw('turn');if(!s)continue;
+    const [f,fn]=pick(FR.filter(x=>x[0]>=1/3&&x[0]<=1));const pot=pick([20,24,30,36,40,50,60]),bet=Math.round(pot*f);
+    const e=s.outs/46,Pf=pot+2*bet,X=impX(bet,Pf,e);
+    if(X<=2||X>150)continue;const ans=Math.round(X);
+    const pool=[Math.round(impX(bet,pot+bet,e)),Math.round(X*2),Math.round(X/2),Math.round(bet/e),ans+10,Math.max(1,ans-8)].filter(x=>x>0);
+    return {kind:'Cotes implicites',cards:tableHTML(s.hand,s.board,true),q:`Turn : tu as un ${s.name} (${s.outs} outs). Pot de ${pot}, il mise ${bet} (${fn}). Combien dois-tu gagner EN PLUS sur la river, quand tu touches, pour que payer devienne rentable ?`,opts:distinctOpts(ans,pool,4,Math.max(2,ans*0.12),x=>x).map(x=>'≈ '+x),ans:'≈ '+ans,
+      why:`Equity = ${s.outs} ÷ 46 = ${n1(s.outs/46*100)} %. Pot final = ${pot} + ${bet} + ${bet} = ${Pf}. Gain supplémentaire requis = ${bet} ÷ ${f3(e)} − ${Pf} = ${n1(bet/e)} − ${Pf} = <b>${n1(X)}</b>.<div class="calc" style="margin-top:8px">Formule : <b>X = ce que tu paies ÷ equity − pot final</b>. Si tu peux raisonnablement gagner plus que X quand tu touches, payer est rentable.</div>`}}
+  return mkPot()}
+function mkSet(){
+  const R=pick([2,2.2,2.5,3]),ratio=pick([6,7,8,9,18,22,30,45,60]);const S=Math.round(R*ratio+R);const eff=S;const call=eff/R>=15;
+  const C=R,Pf=2*R+2.5,X=C/0.1176-Pf;
+  return {kind:'Brelan',q:`Tu as une paire de ${pick(['quatre','cinq','six','sept'])} en position. Un joueur ouvre à ${String(R).replace('.',',')} bb. Tapis effectif : ${eff} bb. Tu paies pour tenter de toucher un brelan ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+    why:`Tu touches un brelan au flop <b>11,8 %</b> du temps (1 fois sur 8,5). Pour que ça paie, il faut gagner assez les fois où ça arrive. Règle pratique : tapis effectif ≥ <b>15 × le prix de l'appel</b>.<br>Ici : ${eff} ÷ ${String(R).replace('.',',')} = <b>${n1(eff/R)}</b> → ${call?'assez profond, payer':'trop court, couche-toi (ou fais tapis si ton tableau de ranges le dit)'}.<br><span class="hyp">Théorie : il faut gagner ${n1(X)} bb de plus quand tu touches (${String(R).replace('.',',')} ÷ 0,118 − ${n1(Pf)}). Mais l'adversaire ne paie pas à chaque fois : d'où la marge de la règle des 15.</span>`}}
+function mkFe(){
+  const pot=pick([10,12,16,20,24,30,40]),[f,fn]=pick(FR.filter(x=>x[0]>=1/3)),bet=Math.round(pot*f);
+  if(Math.random()<.5){const be=bet/(pot+bet)*100,ans=Math.round(be);
+    const pool=[Math.round(bet/pot*100),Math.round(pot/(pot+bet)*100),ans+8,ans-7,Math.round(bet/(pot+2*bet)*100)].filter(x=>x>=5&&x<=90);
+    return {kind:'Bluff et défense',q:`Pot de ${pot}. Tu bluffes ${bet} (${fn}) avec une main qui n'a aucune chance de gagner si on te paie. Quel pourcentage de folds te faut-il au minimum ?`,opts:distinctOpts(ans,pool,4,3,x=>x).map(x=>x+' %'),ans:ans+' %',
+      why:`Tu risques <b>${bet}</b> pour gagner <b>${pot}</b>. Il faut qu'il se couche au moins ${bet} ÷ (${pot} + ${bet}) = <b>${n1(be)} %</b> du temps. Plus ta mise est grosse, plus il te faut de folds.`}}
+  const mdf=pot/(pot+bet)*100,ans=Math.round(mdf);
+  const pool=[Math.round(bet/(pot+bet)*100),Math.round(pot/(pot+2*bet)*100),ans+9,ans-8].filter(x=>x>=5&&x<=95);
+  return {kind:'Bluff et défense',q:`Pot de ${pot}. Ton adversaire mise ${bet} (${fn}). Pour qu'il ne puisse pas te bluffer à profit avec n'importe quelle main, quel pourcentage de ta range dois-tu défendre au minimum ?`,opts:distinctOpts(ans,pool,4,3,x=>x).map(x=>x+' %'),ans:ans+' %',
+    why:`Défense minimale = pot ÷ (pot + mise) = ${pot} ÷ ${pot+bet} = <b>${n1(mdf)} %</b>. C'est l'inverse du bluff : s'il mise ${fn}, il lui faut ${n1(bet/(pot+bet)*100)} % de folds pour que ses bluffs rapportent ; tu dois donc continuer ${n1(mdf)} % du temps.`}}
+function mkPush(){
+  const S=pick([8,10,12]),f=pick([55,60,65,70,75,80]),e=pick([34,36,38,40,42,44]);
+  const D=2.5,tot=2*S+D-1;const ev=f/100*D+(1-f/100)*(e/100*tot-S);const ans=sgn(ev)+' bb';
+  const wrong=[sgn(f/100*D),sgn(e/100*tot-S),sgn(ev+1.2),sgn(ev-1.1),sgn((1-f/100)*(e/100*tot-S))];
+  const opts=distinctOpts(ans,wrong.map(x=>x+' bb'),4,0.3,x=>parseFloat(x.replace('−','-').replace(',','.')));
+  return {kind:'Valeur d\'un tapis',q:`Tu es au bouton avec ${S} bb. Le pot de départ (blindes + antes) vaut 2,5 bb. En poussant, les blindes se couchent ${f} % du temps ; quand on te paie, tu as ${e} % d'equity. Quelle est l'espérance (EV) du tapis ?`,opts,ans,
+    why:`Si tout le monde se couche (${f} %) : tu gagnes 2,5 → ${n1(f/100*D)}.<br>Si on te paie (${100-f} %) : pot final = 2 × ${S} + 2,5 − 1 = ${n1(tot)} ; tu gagnes ${e} % × ${n1(tot)} − ${S} = ${n1(e/100*tot-S)}, soit ${n1((1-f/100)*(e/100*tot-S))} pondéré.<br>Total : <b>${sgn(ev)} bb</b>. ${ev>0?'Le tapis est rentable, même si tu perds souvent quand on te paie.':'Le tapis perd de l\'argent.'}`}}
+function eqrOf(S,pos,hand){const E=RM().EQR;const i=RM().labs.indexOf(hand);return E[S][pos].eq[i]}
+function miniGridHTML(cls,hit){const R=RM();return `<div class="mgrid grid">${R.gridHTML(cls,hit,false)}</div>`}
+function nashCls(S,pos){const P=RM().NASH[S].find(p=>p.id===pos),cls={};for(const l in P.w){if(P.w[l]>=.8)cls[l]='in';else if(P.w[l]>=.2)cls[l]='lim'}return {cls,P}}
+function mkBBcall(){
+  const R=RM();
+  for(let t=0;t<200;t++){
+    const S=pick([10,15,20]),pos=pick(['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);
+    const hand=pick(R.labs);const need=(S-1)/(2*S+1.5)*100;const eq=eqrOf(S,pos,hand);
+    if(Math.abs(eq-need)<3)continue;
+    const call=eq>=need;const {cls,P}=nashCls(S,pos);
+    const a=ri(0,3);let b=a;if(hand.length===2||hand[2]==='o')while(b===a)b=ri(0,3);else b=a;
+    const h=[{r:hand[0],s:a},{r:hand[1],s:b}];
+    const pct=R.EQR[S][pos].pct;
+    return {kind:'Défendre face à un tapis',cards:cardsRow(h,'Ta main (grosse blinde)'),q:`Tapis effectif ${S} bb. Le joueur en ${pos} fait tapis (sa range de tapis : environ ${n0(pct)} % des mains). Tout le monde se couche avant toi. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+      why:`Tu paies ${S-1} de plus pour un pot final de ${S} + ${S} + 1,5 = ${n1(2*S+1.5)}. Equity minimale : ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>.<br>Contre sa range de tapis, ${hand} a <b>${n1(eq)} %</b> d'equity. ${call?`${n1(eq)} ≥ ${n1(need)} : payer.`:`${n1(eq)} &lt; ${n1(need)} : se coucher.`}<br><span class="hyp">Plus la range adverse est large, plus ta main a d'equity. Voici sa range de tapis (vert = toujours, jaune = parfois) :</span>${miniGridHTML(cls,hand)}<span class="hyp">Simplification : on suppose qu'aucun autre joueur ne peut payer après toi.</span>`}}
+  return mkPot()}
+function mkIcm(){
+  for(let t=0;t<100;t++){
+    const stacks=[ri(5,12)*500,ri(8,16)*500,ri(6,14)*500,ri(3,8)*500];const H=stacks[0],V=stacks[1];if(V<=H)continue;
+    const pay=[50,30,20];const fold=icm(stacks,pay)[0];const win=icm([2*H,V-H,stacks[2],stacks[3]],pay)[0];
+    const need=fold/win*100;const chip=50;if(need<56||need>78)continue;
+    const ans=Math.round(need)+' %';const pool=[chip+' %',Math.round(need)+6+' %',Math.round(need)-7+' %',Math.round(need)+12+' %'];
+    return {kind:'ICM',q:`Bulle d'un tournoi : 4 joueurs restent, les 3 premiers gagnent (50 / 30 / 20). Tes jetons : ${H}. L'adversaire qui fait tapis en a ${V}, les deux autres ${stacks[2]} et ${stacks[3]}. Tu paies pour tout ton tapis : en jetons seuls il te faudrait 50 % (aucun jeton mort). Quelle equity te faut-il vraiment en tenant compte des gains (ICM) ?`,opts:distinctOpts(ans,pool,4,3,x=>parseInt(x)),ans,
+      why:`Valeur de ta place si tu te couches : <b>${n1(fold)}</b> (sur 100 de prix). Si tu gagnes : ${n1(win)}. Si tu perds : 0 (4e, rien). Equity requise = ${n1(fold)} ÷ ${n1(win)} = <b>${n1(need)} %</b>. Les jetons que tu gagnes valent moins que ceux que tu perds : sur la bulle, on se couche avec des mains qui seraient des calls faciles en jetons.`}}
+  return mkPot()}
+const MAKERS={pot:mkPot,ratio:mkRatio,outs:mkOuts,eq:mkEq,call:mkCall,imp:mkImp,set:mkSet,fe:mkFe,push:mkPush,bbcall:mkBBcall,icm:mkIcm};
+const KEYOF={'Cote du pot':'pot','Cote et mise max':'ratio','Compter les outs':'outs','Règle du 2 et 4':'eq','Payer ou se coucher':'call','Cotes implicites':'imp','Brelan':'set','Bluff et défense':'fe','Valeur d\'un tapis':'push','Défendre face à un tapis':'bbcall','ICM':'icm'};
+
+/* ===== THEORIE ===== */
+const T=(t,x)=>`<div class="tip"><b>${t}</b>${x}</div>`;
+const EXs=(label,type)=>`<p class="go"><button class="btn" data-go="${type}">${label}</button></p>`;
+function drawRows(){
+  const rows=[['Tirage couleur',9],['Suite par les deux bouts',8],['Couleur + suite par les deux bouts',15],['Couleur + suite ventrale',12],['Suite ventrale',4],['Deux overcards',6],['Une overcard',3],['Paire en main, pour faire un brelan',2],['Double paire, pour faire un full',4]];
+  return rows.map(([n,o])=>`<tr><td style="white-space:normal">${n}</td><td>${o}</td><td>${P0(eq1(o,46))}</td><td>${P0(eq2(o))}</td></tr>`).join('')}
+function potTable(){return [[1/4,'1/4 du pot'],[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[3/4,'3/4 du pot'],[1,'le pot'],[2,'2 fois le pot']].map(([f,n])=>`<tr><td>${n}</td><td>${n1((1+f)/f)} contre 1</td><td><b>${P0(f/(1+2*f)*100)}</b></td><td>${P0(f/(1+f)*100)}</td><td>${P0(1/(1+f)*100)}</td></tr>`).join('')}
+function impTable(){const pot=100,e=9/46;return [[1/3],[1/2],[2/3],[1]].map(([f])=>{const b=pot*f,X=impX(b,pot+2*b,e);return `<tr><td>${f===1?'le pot':f===1/3?'1/3 du pot':f===1/2?'la moitié du pot':'2/3 du pot'}</td><td>${P0(needPct(pot,b))}</td><td>${P1(e*100)}</td><td><b>${X<=0?'rien':'≈ '+Math.round(X)}</b></td></tr>`}).join('')}
+const CH=[
+{id:'c1',t:'1. Equity et value',h:()=>`
+<div class="cols">
+<div>
+<h2>L'equity : ta part du pot</h2>
+<p>L'equity, c'est le <b>pourcentage de fois où ta main gagnerait</b> si on distribuait toutes les cartes restantes, un très grand nombre de fois. Avec 30 % d'equity dans un pot de 100, ta part « théorique » du pot vaut 30.</p>
+<p>Deux idées à retenir :</p>
+<ul class="li"><li>L'equity dépend de <b>ce que ton adversaire peut avoir</b>. Contre une main précise, contre une main au hasard ou contre toute une range, ce n'est pas le même chiffre.</li><li>Elle change à chaque carte : elle monte quand tu touches, elle chute quand tu rates.</li></ul>
+<p>Dans l'onglet Entraînement, « contre une main au hasard » et « contre une bonne main » sont des equity : A♠K♠ a ${P0(RM().EQ.AKs[0])} contre une main au hasard, mais seulement ${P0(RM().EQ.AKs[1])} contre une bonne main.</p>
+${T('À retenir','Une main n\'est jamais « bonne » ou « mauvaise » dans l\'absolu. Elle est bonne <b>contre telle range</b>.')}
+</div>
+<div>
+<h2>La value : ce que rapporte une décision</h2>
+<p>La value (espérance de gain, ou EV) est ce que ta décision te rapporte <b>en moyenne</b> si tu la répétais des milliers de fois.</p>
+<div class="formula">EV = equity × pot final − ce que tu paies</div>
+<div class="calc"><b>Exemple :</b> le pot fait 30, on mise 10, tu paies 10 avec 30 % d'equity.<br>Pot final = 30 + 10 + 10 = 50. EV = 0,30 × 50 − 10 = <b>+5</b>.<br>Tu perds 7 fois sur 10, mais tu gagnes en moyenne 5 à chaque fois.</div>
+<p style="margin-top:12px">Une décision <b>rentable</b> a une EV positive. Elle peut perdre le coup (c'est la variance), mais pas sur la durée.</p>
+<p>« Miser pour la value », c'est miser parce que des mains moins bonnes que la tienne vont payer.</p>
+${T('Le piège du résultat','Gagner un coup ne prouve pas que la décision était bonne, et le perdre ne prouve pas le contraire. On juge une décision sur son EV, pas sur la dernière carte.')}
+</div>
+</div>`},
+{id:'c2',t:'2. La cote du pot',h:()=>`
+<div class="cols">
+<div>
+<h2>Combien d'equity te faut-il pour payer ?</h2>
+<div class="formula">Equity minimale = <b>ce que tu paies</b> ÷ <b>pot final</b><br><small>(pot final = pot + mise adverse + ton paiement)</small></div>
+<p><b>Exemple :</b> pot de 20, l'adversaire mise 10. Tu paies 10 pour un pot final de 20 + 10 + 10 = 40. 10 ÷ 40 = <b>25 %</b>. Si ta main gagne plus de 25 % du temps, payer est rentable.</p>
+<p>On dit aussi que tu as une <b>cote de 3 contre 1</b> : tu paies 1 pour en gagner 3 (le pot de 20 + la mise de 10 = 30, contre ton paiement de 10). Conversion : equity = 100 ÷ (cote + 1) → 100 ÷ 4 = 25 %.</p>
+<h3>Exemple au préflop : la grosse blinde</h3>
+<p>Blinde 0,5 / 1, antes 1 au total. Un joueur ouvre à 2,2 bb. Tu es en grosse blinde : tu paies 1,2 de plus. Pot final = 0,5 + 1 + 1 + 2,2 + 1,2 = 5,9. 1,2 ÷ 5,9 = <b>${P0(1.2/5.9*100)}</b>. C'est pour ça qu'on défend la grosse blinde très large : la cote est excellente.</p>
+</div>
+<div>
+<h2>Le tableau à connaître par cœur</h2>
+<div class="scroll"><table>
+<thead><tr><th>Mise adverse</th><th>Cote</th><th>Equity requise</th><th>Piège 1</th><th>Piège 2</th></tr></thead>
+<tbody>${potTable()}</tbody></table></div>
+<p class="read">Les deux dernières colonnes sont les erreurs classiques : « Piège 1 » = oublier ton propre paiement (mise ÷ (pot + mise)), « Piège 2 » = diviser le pot par la mise. Ne confonds pas.</p>
+${T('Repères','1/3 pot → 20 %. 1/2 pot → 25 %. 2/3 → 29 %. Le pot → 33 %. 2 pots → 40 %. Plus la mise est grosse, plus il te faut d\'equity.')}
+</div>
+</div>
+${EXs('S\'entraîner : la cote du pot','pot')}`},
+{id:'c3',t:'3. Les outs et la règle du 2 et 4',h:()=>`
+<div class="cols">
+<div>
+<h2>Les outs</h2>
+<p>Un <b>out</b> est une carte qui améliore ta main en une main qui a de bonnes chances de gagner. On les compte parmi les cartes que tu ne vois pas : après le flop, il en reste <b>47</b> (52 − 2 dans ta main − 3 au tableau). Après la turn, <b>46</b>.</p>
+<h3>La règle du 2 et 4</h3>
+<div class="formula">Une carte à venir : <b>outs × 2</b> (ou outs ÷ 46 exact)<br>Deux cartes à venir : <b>outs × 4</b></div>
+<p>Au-delà de 8 outs, le ×4 surestime : retire (outs − 8). Avec 15 outs : 60 − 7 = 53 % (exact : ${P0(eq2(15))}).</p>
+<h3>Une ou deux cartes ?</h3>
+<p>Le ×4 suppose que tu verras <b>deux cartes sans payer de mise de plus</b>. C'est vrai si un tapis est en jeu. Sinon, il y aura une autre mise à la turn : <b>compte une seule carte</b> pour décider si tu paies maintenant.</p>
+${T('Exemple','Tirage couleur au flop (9 outs), mise de la moitié du pot. Il te faut 25 %. Avec une carte : 9 ÷ 47 = ' +P0(eq1(9,47))+'. Avec deux : '+P0(eq2(9))+'. Sans tapis, tu n\'as que '+P0(eq1(9,47))+' : la cote directe ne suffit pas.')}
+<h3>Les tirages « backdoor »</h3>
+<p>Un tirage <b>backdoor</b> demande deux cartes précises (turn et river). Un tirage couleur backdoor a environ <b>4 %</b> (10 ÷ 47 × 9 ÷ 46). Ça ne change pas ta décision seul, mais ça ajoute un peu de valeur à une main déjà jouable.</p>
+</div>
+<div>
+<h2>Les tirages à connaître</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tirage</th><th>Outs</th><th>1 carte</th><th>2 cartes</th></tr></thead>
+<tbody>${drawRows()}</tbody></table></div>
+<p class="read">Pourcentages exacts. « 1 carte » : turn seule, calculé sur 46 cartes. « 2 cartes » : du flop à la river.</p>
+<h3>Comment compter ?</h3>
+<ul class="li"><li><b>Couleur :</b> 13 − 4 cartes visibles = 9.</li><li><b>Suite ouverte :</b> 2 hauteurs × 4 cartes = 8. <b>Ventrale :</b> 1 hauteur × 4 = 4.</li><li><b>Combiné :</b> additionne, puis enlève les cartes comptées deux fois (15 = 9 + 8 − 2).</li><li><b>Paire en main :</b> 2 cartes pour un brelan.</li></ul>
+</div>
+</div>
+${EXs('S\'entraîner : compter les outs','outs')} ${EXs('S\'entraîner : la règle du 2 et 4','eq')}`},
+{id:'c4',t:'4. Les cotes implicites',h:()=>`
+<div class="cols">
+<div>
+<h2>Ce que tu gagnes en plus quand tu touches</h2>
+<p>La cote du pot ne regarde que ce qui est <b>déjà</b> dans le pot. Mais quand tu touches ton tirage, tu gagnes souvent <b>plus</b> : l'adversaire mise encore ou te paie. Ce gain futur, ce sont les <b>cotes implicites</b>.</p>
+<div class="formula">Gain supplémentaire requis = <b>ce que tu paies ÷ equity − pot final</b></div>
+<div class="calc"><b>Exemple :</b> turn, pot de 100, l'adversaire mise 50 (la moitié), tu as un tirage couleur (9 outs).<br>Equity (1 carte) = 9 ÷ 46 = ${P1(9/46*100)}. Pot final = 100 + 50 + 50 = 200.<br>X = 50 ÷ ${f3(9/46)} − 200 = ${n1(50/(9/46))} − 200 = <b>≈ ${Math.round(impX(50,200,9/46))}</b>.<br>Si tu peux gagner plus de ${Math.round(impX(50,200,9/46))} quand ta couleur arrive, payer est rentable, même si la cote directe (${P0(needPct(100,50))}) dépasse ton equity (${P0(9/46*100)}).</div>
+<h3>Ce qui fait monter les cotes implicites</h3>
+<ul class="li"><li><b>Des tapis profonds :</b> il reste beaucoup à gagner.</li><li><b>Un adversaire qui paie :</b> un fish ou un joueur qui ne te croit pas.</li><li><b>Un tirage caché :</b> la quinte sur un tableau où personne ne la voit venir.</li><li><b>Un tirage au nut :</b> tu gagnes quand tu touches, sans craindre mieux.</li><li><b>Être en position :</b> tu contrôles le prix des tours suivants.</li></ul>
+</div>
+<div>
+<h2>Combien faut-il gagner ? (tirage couleur à la turn)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Mise adverse</th><th>Equity requise</th><th>Ton equity</th><th>À gagner en plus (pot = 100)</th></tr></thead>
+<tbody>${impTable()}</tbody></table></div>
+<p class="read">Plus la mise est grosse, plus le gain supplémentaire requis explose. À 1/3 pot, presque rien. Au pot, il faudrait gagner plus de deux fois le pot.</p>
+<h3>Miner un brelan (« set mining »)</h3>
+<p>Avec une paire en main, tu fais un brelan au flop <b>11,8 %</b> du temps (1 fois sur 8,5). Tu paies donc une ouverture en espérant gagner gros les rares fois où ça arrive.</p>
+<div class="calc">Ouverture à 2,2 bb, tu paies 2,2, pot final ≈ 6,9 (blindes, antes, deux mises).<br>X = 2,2 ÷ 0,118 − 6,9 = <b>≈ 12 bb</b> à gagner quand tu touches.</div>
+<p style="margin-top:10px">Comme l'adversaire ne te paie pas à chaque fois, la règle pratique est plus prudente : <b>tapis effectif ≥ 15 × le prix de l'appel</b>. Avec 2,2 bb à payer, il faut environ 33 bb derrière.</p>
+${T('Conséquence','En début de tournoi (100 bb), payer avec les petites paires est rentable. À 20 bb, ça ne l\'est plus : on pousse ou on se couche.')}
+</div>
+</div>
+${EXs('S\'entraîner : cotes implicites','imp')} ${EXs('S\'entraîner : miner un brelan','set')}`},
+{id:'c5',t:'5. Cotes implicites inversées et outs douteux',h:()=>`
+<div class="cols">
+<div>
+<h2>Quand toucher te coûte de l'argent</h2>
+<p>Les <b>cotes implicites inversées</b> sont l'ombre des cotes implicites : tu touches, tu penses avoir la meilleure main… et tu perds beaucoup contre une main encore meilleure.</p>
+<ul class="li"><li><b>Mains dominées :</b> A♠9♠ sur un tableau A-x-x contre A-K. Ta paire d'as « touchée » est battue par un meilleur kicker.</li><li><b>Couleur non nut :</b> une couleur basse perd contre la couleur à l'as, et l'adversaire met souvent beaucoup d'argent.</li><li><b>Bas de suite :</b> tirage à la suite basse (4-5 avec 6-7-8 au tableau) : si la suite arrive, une suite plus haute existe peut-être.</li></ul>
+${T('Règle','Plus ta main est dominable, plus tu dois <b>réduire</b> ce que tu comptes au titre des cotes implicites, et parfois les compter négativement.')}
+</div>
+<div>
+<h2>Les outs douteux</h2>
+<p>Tous les outs ne se valent pas. Un out qui te donne la meilleure main… <b>sauf si l'adversaire a déjà mieux</b> n'est qu'à moitié un out.</p>
+<ul class="li"><li><b>Overcards (A-K sur 9-6-2) :</b> 6 outs pour faire une paire, mais cette paire n'est pas toujours la meilleure. Compte plutôt <b>3 à 4 outs</b>.</li><li><b>Carte qui fait aussi une couleur ou une quinte adverse :</b> retire-la de tes outs.</li><li><b>Le tableau se couple :</b> ton tirage couleur peut ne plus valoir grand-chose face à un full.</li></ul>
+<div class="calc"><b>Exemple :</b> A♣Q♦ sur K♠ J♥ 4♦ 2♣ (turn). Tu as un tirage quinte ventrale (il manque un 10) : <b>4 outs propres</b>.<br>Les 3 as et 3 dames te donnent une paire derrière les K et J de l'adversaire : douteux. Même en les comptant tous (10 outs), 10 ÷ 46 = ${P0(10/46*100)}, bien sous les 29 % requis contre 2/3 du pot.</div>
+</div>
+</div>`},
+{id:'c6',t:'6. Tapis effectif et SPR',h:()=>`
+<div class="cols">
+<div>
+<h2>Le tapis effectif</h2>
+<p>Le <b>tapis effectif</b> est le plus petit des deux tapis entre toi et l'adversaire : c'est le maximum que l'un de vous peut perdre ou gagner contre l'autre. Si tu as 100 bb et lui 30 bb, le tapis effectif est de 30 bb.</p>
+<h2>Le SPR</h2>
+<div class="formula">SPR = <b>tapis effectif restant</b> ÷ <b>pot au flop</b></div>
+<p>Le SPR (Stack-to-Pot Ratio) mesure combien de « pots » il reste à jouer. Il te dit si une main est assez forte pour engager tout le tapis.</p>
+<div class="calc"><b>Exemple 1 :</b> ouverture à 2,2 bb payée par la grosse blinde, pot ≈ 6 bb, tapis effectif 97 bb derrière : SPR ≈ <b>16</b>.<br><b>Exemple 2 :</b> pot « 3-bet » (relance, re-relance, paiement), pot ≈ 18 bb, 60 bb de tapis initial → 52 derrière : SPR ≈ <b>3</b>.</div>
+</div>
+<div>
+<h2>Que faire selon le SPR ?</h2>
+<div class="scroll"><table>
+<thead><tr><th>SPR</th><th>Ce qui vaut le tapis</th><th>Cotes implicites</th></tr></thead>
+<tbody>
+<tr><td>1 à 3</td><td>Top paire, tirages forts</td><td>Faibles : tu es presque engagé</td></tr>
+<tr><td>4 à 7</td><td>Deux paires, brelan, gros tirages</td><td>Moyennes</td></tr>
+<tr><td>8 à 13</td><td>Brelan, suite, couleur, full</td><td>Bonnes</td></tr>
+<tr><td>Plus de 13</td><td>Seulement les mains très fortes</td><td>Énormes : les mains spéculatives gagnent</td></tr>
+</tbody></table></div>
+<p class="read">Repères de théorie standard (concept de SPR popularisé par Janda). À adapter à l'adversaire.</p>
+${T('Résumé','Tapis profond : joue les mains qui peuvent gagner gros (paires, as assortis, suites assorties) et sois prudent avec une seule paire. Tapis court : joue les mains qui gagnent seules (grosses paires, as), pousse ou couche-toi.')}
+</div>
+</div>`},
+{id:'c7',t:'7. Fold equity, semi-bluff et défense',h:()=>{const pot=12,bet=8,e=9/47,Ecalled=e*(pot+2*bet)-bet,fe=-Ecalled/(pot-Ecalled);return `
+<div class="cols">
+<div>
+<h2>Fold equity : gagner sans abattre</h2>
+<p>La <b>fold equity</b> est la part de fois où ton adversaire se couche. C'est une equity en plus : tu gagnes le pot sans toucher ta main.</p>
+<h3>Bluff pur : le seuil</h3>
+<div class="formula">Folds nécessaires = <b>ta mise</b> ÷ (<b>pot</b> + <b>ta mise</b>)</div>
+<div class="scroll"><table><thead><tr><th>Ta mise</th><th>Folds requis (bluff pur)</th><th>Défense minimale de l'adversaire</th></tr></thead><tbody>
+${[[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[1,'le pot'],[2,'2 fois le pot']].map(([f,n])=>`<tr><td>${n}</td><td>${P0(f/(1+f)*100)}</td><td>${P0(1/(1+f)*100)}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="read">La « défense minimale » (MDF) est le pourcentage de sa range que l'adversaire doit défendre pour que tes bluffs ne soient pas automatiquement rentables : pot ÷ (pot + mise).</p>
+</div>
+<div>
+<h2>Le semi-bluff</h2>
+<p>Un <b>semi-bluff</b> est un bluff avec un tirage : tu gagnes si l'adversaire se couche, <b>et</b> tu as encore des cartes pour gagner s'il paie. C'est la façon la plus rentable de jouer un tirage.</p>
+<div class="calc"><b>Exemple :</b> flop, pot de ${pot}, tu as un tirage couleur (9 outs) et tu mises ${bet} (2/3 du pot).<br>Bluff pur : il faudrait ${P0(bet/(pot+bet)*100)} de folds.<br>S'il paie, tu as ${P1(e*100)} (une carte) : EV = ${P1(e*100)} × ${pot+2*bet} − ${bet} = <b>${sgn(Ecalled)}</b>.<br>Seuil de folds : ${pot} × f = ${n1(-Ecalled)} × (1 − f) → <b>f ≈ ${P0(fe*100)}</b>.<br>Ton tirage a fait passer le seuil de ${P0(bet/(pot+bet)*100)} à ${P0(fe*100)}.</div>
+${T('Pourquoi c\'est fort','Au lieu de « payer et espérer », tu relances : l\'adversaire doit trouver un fold, ou te laisse voir une carte avec le pot grossi. Les tirages sont les meilleures mains à relancer en bluff, car ils ne perdent presque jamais d\'argent.')}
+<h3>Défendre face à une mise</h3>
+<p>Quand l'adversaire mise, tu n'as pas à payer à tout prix. La MDF te dit seulement qu'il ne doit pas pouvoir bluffer n'importe quoi à profit. En pratique, <b>contre un joueur qui bluffe peu</b>, tu défends moins que la MDF ; contre un bluffeur, plus.</p>
+</div>
+</div>
+${EXs('S\'entraîner : bluff et défense','fe')}`}},
+{id:'c8',t:'8. Préflop : tapis et défense',h:()=>{const q=[10,15,20].map(S=>`<tr><td>${S} bb</td><td>${S-1} ÷ ${n1(2*S+1.5)}</td><td><b>${P1((S-1)/(2*S+1.5)*100)}</b></td></tr>`).join('');
+const r=RM().EQR;const g=h=>RM().labs.indexOf(h);
+return `
+<div class="cols">
+<div>
+<h2>Pousser : l'EV d'un tapis</h2>
+<p>Quand tu fais tapis, il y a deux issues : l'adversaire se couche et tu gagnes le pot de départ, ou il paie et tu joues ton equity.</p>
+<div class="formula">EV = <b>folds</b> × <b>pot de départ</b> + (1 − folds) × (<b>equity</b> × <b>pot final</b> − <b>ton tapis</b>)</div>
+<div class="calc"><b>Exemple :</b> bouton, 10 bb, pot de départ 2,5 bb. Les blindes se couchent 70 % du temps, et tu as 38 % quand on te paie.<br>Pot final = 2 × 10 + 2,5 − 1 = 21,5.<br>EV = 0,70 × 2,5 + 0,30 × (0,38 × 21,5 − 10) = 1,75 + 0,30 × (−1,83) = <b>${sgn(0.7*2.5+0.3*(0.38*21.5-10))} bb</b>.</div>
+<p style="margin-top:10px">Tu perds <b>souvent</b> quand on te paie, mais tu gagnes sur l'ensemble. C'est pourquoi les tableaux de tapis à 10-20 bb sont si larges : il suffit que l'adversaire se couche assez souvent.</p>
+</div>
+<div>
+<h2>Payer un tapis : la grosse blinde</h2>
+<div class="scroll"><table><thead><tr><th>Tapis</th><th>Calcul</th><th>Equity requise</th></tr></thead><tbody>${q}</tbody></table></div>
+<p class="read">Tu es en grosse blinde (1 bb déjà posée), pot de départ 2,5 bb, un seul tapis à payer.</p>
+<p>Ton equity dépend de <b>la range qui pousse</b>. Même main, deux adversaires, à 15 bb :</p>
+<div class="calc">A9o contre le bouton (${P0(r[15].BTN.pct)} des mains) : <b>${P1(r[15].BTN.eq[g('A9o')])}</b> → ${r[15].BTN.eq[g('A9o')]>=44.4?'payer':'se coucher'}.<br>A9o contre le début de table (${P0(r[15].UTG.pct)}) : <b>${P1(r[15].UTG.eq[g('A9o')])}</b> → ${r[15].UTG.eq[g('A9o')]>=44.4?'payer':'se coucher'}.</div>
+${T('Lien avec tes ranges','Les tableaux de tapis de l\'onglet Tableau sont les mains que les autres poussent. Plus la place est tardive, plus leur range est large, et plus tu peux payer avec des mains moyennes.')}
+</div>
+</div>
+${EXs('S\'entraîner : valeur d\'un tapis','push')} ${EXs('S\'entraîner : défendre face à un tapis','bbcall')}`}},
+{id:'c9',t:'9. Tournoi : jetons et ICM',h:()=>{const st=[3000,5000,4000,2000],pay=[50,30,20];const f=icm(st,pay)[0],w=icm([6000,2000,4000,2000],pay)[0];return `
+<div class="cols">
+<div>
+<h2>Les jetons ne valent pas de l'argent</h2>
+<p>Dans un tournoi, tu ne gagnes pas tes jetons : tu gagnes un <b>prix selon ta place</b>. Doubler ton tapis ne double pas ta valeur. C'est l'<b>ICM</b> (Independent Chip Model), qui convertit les jetons en part de la cagnotte.</p>
+<p>La conséquence : <b>les jetons que tu perds valent plus que ceux que tu gagnes</b>. Perdre ton tapis te sort du tournoi, en doubler un te rapproche seulement du podium.</p>
+</div>
+<div>
+<h2>Exemple de bulle</h2>
+<div class="calc">4 joueurs, 3 payés (50 / 30 / 20). Tes jetons : 3000. Le tapis adverse : 5000. Les autres : 4000 et 2000.<br>
+Ta valeur si tu te couches : <b>${n1(f)}</b>.<br>Si tu paies et gagnes : <b>${n1(w)}</b>. Si tu perds : <b>0</b>.<br>
+Equity requise (ICM) = ${n1(f)} ÷ ${n1(w)} = <b>${P1(f/w*100)}</b>. En jetons purs : 50 %.</div>
+<p style="margin-top:10px">Il te faut 18 points de plus que ce que dit la cote du pot. C'est l'effet de bulle : on se couche avec des mains que l'on paierait sans hésiter en début de tournoi.</p>
+${T('Où ça compte','Bulle, tables finales, sauts de prix. Au début d\'un tournoi à 1-2 € de buy-in, les jetons valent à peu près leur valeur : le calcul de cotes suffit presque toujours.')}
+</div>
+</div>
+${EXs('S\'entraîner : ICM','icm')}`}},
+{id:'c10',t:'10. La routine et les pièges',h:()=>`
+<div class="cols">
+<div>
+<h2>La routine en 6 questions</h2>
+<ol class="li">
+<li><b>Où en suis-je ?</b> Place, tapis effectif, SPR, format.</li>
+<li><b>Que peut avoir l'adversaire ?</b> Sa range, pas une seule main.</li>
+<li><b>Combien me faut-il ?</b> Cote du pot : ce que je paie ÷ pot final.</li>
+<li><b>Combien ai-je ?</b> Outs, une ou deux cartes, outs douteux retirés.</li>
+<li><b>Que gagne-t-il de plus ?</b> Cotes implicites, cotes implicites inversées.</li>
+<li><b>Y a-t-il mieux que payer ?</b> Relancer (semi-bluff), ICM, ce que ça coûte au tournoi.</li>
+</ol>
+</div>
+<div>
+<h2>Les huit pièges</h2>
+<ul class="li">
+<li>Oublier d'ajouter son propre paiement au pot final.</li>
+<li>Compter 2 cartes alors qu'il y a une autre mise à la turn.</li>
+<li>Compter des outs douteux comme des outs sûrs.</li>
+<li>Payer « parce que le pot est gros » sans calculer l'equity.</li>
+<li>Compter des cotes implicites contre quelqu'un qui ne paie jamais.</li>
+<li>Oublier les cotes implicites inversées avec une main dominée.</li>
+<li>Négliger l'ICM sur la bulle ou en table finale.</li>
+<li>Juger une décision au résultat plutôt qu'à son EV.</li>
+</ul>
+</div>
+</div>`}
+];
+
+/* ===== ETUDES DE CAS ===== */
+function rangeStep(sk,posId,hand,intro){
+  const R=RM(),S=R.D[sk],k=S.pos.findIndex(p=>p.id===posId),st=R.state(sk,k),c=st.cls[hand];
+  const inR=c==='in'||c==='prem'||c==='new',yes=S.push?'Faire tapis':'Ouvrir';
+  return {intro,q:`Tapis effectif environ ${sk} bb. Tu es en ${S.pos[k].name} (${posId}) avec ${R.handName(hand)}. Tout le monde s'est couché avant toi. Que fais-tu ?`,opts:[yes,'Se coucher'],ans:inR?yes:'Se coucher',fixed:true,
+    why:`D'après ton tableau « ${S.name} · ${S.pos[k].name} » (${n1(st.pct)} % des mains), ${hand} ${inR?'<b>fait partie</b>':'<b>ne fait pas partie</b>'} de la range. ${inR?(S.push?'Tu pousses.':'Tu ouvres.'):'Tu te couches.'}${miniGridHTML(st.cls,hand)}`,_chk:{sk,k,hand,cls:c}}}
+const OKS='bb';
+const CASES=[
+{id:'cs1',title:'La couleur au nut, tapis profonds',tag:'Deep Stack · 100 bb',sum:'Un tirage couleur que la cote directe refuse, mais que les cotes implicites acceptent.',build(){
+  const hand=sc(['Ah','Jh']),board=sc(['Kh','8h','3c']),pot=6,bet=3,need=needPct(pot,bet),e=eq1(9,47),X=impX(bet,pot+2*bet,e/100);
+  return {hand,board,steps:[
+    rangeStep('100','BTN','AJs','Tournoi Deep Stack, début de partie : tout le monde a environ 100 bb. Antes en jeu.'),
+    {intro:'Tu ouvres à 2,2 bb. La grosse blinde paie, le reste se couche. Flop : K♥ 8♥ 3♣. Pot : 6 bb. Elle mise 3 bb.',cards:true,q:'Quelle equity minimale te faut-il pour payer ?',opts:['20 %','25 %','29 %','33 %'],ans:'25 %',why:`Tu paies 3 pour un pot final de 6 + 3 + 3 = 12. 3 ÷ 12 = <b>25 %</b>.`},
+    {q:'Combien d\'outs propres as-tu (A♥ J♥ sur K♥ 8♥ 3♣) ?',opts:['9','12','15','6'],ans:'9',why:`Il reste 9 cœurs (13 − 2 dans ta main − 2 sur le tableau). Les as et les valets te feraient une paire sous le roi : ils sont douteux, on ne les compte pas.`},
+    {q:'Il n\'y a pas de tapis : quelle equity comptes-tu pour décider ?',opts:['≈ 9 %','≈ 19 %','≈ 35 %','≈ 45 %'],ans:'≈ 19 %',why:`Une seule carte compte (une autre mise suivra à la turn) : 9 ÷ 47 = <b>${P0(e)}</b>. Le ×4 (${P0(eq2(9))}) serait faux ici.`},
+    {q:'19 % < 25 % : la cote directe ne suffit pas. Combien dois-tu gagner EN PLUS quand tu touches pour que payer devienne rentable ?',opts:['Rien, la cote suffit','≈ 4 bb','≈ 10 bb','≈ 25 bb'],ans:'≈ 4 bb',why:`X = ${bet} ÷ ${f3(e/100)} − ${pot+2*bet} = ${n1(bet/(e/100))} − 12 = <b>${n1(X)} bb</b>. Il reste 94 bb derrière, avec le roi qui paie facilement : largement atteignable.`},
+    {q:'Que fais-tu ?',opts:['Se coucher','Payer','Relancer'],ans:['Payer','Relancer'],fixed:true,why:`<b>Payer</b> est rentable grâce aux cotes implicites (tu es au nut, il reste 94 bb, il a probablement le roi). <b>Relancer</b> (semi-bluff) est aussi bon : tu peux faire coucher des mains meilleures que la tienne et il te reste 9 outs.`}
+  ],lesson:`Un tirage à ${P0(e)} paie 25 % de cote : <b>la cote directe dit non, les cotes implicites disent oui</b> parce que le tapis est profond et que tu es au nut. Il faut gagner ${Math.round(X)} bb de plus : facile à 94 bb, impossible à 5 bb.`}}},
+{id:'cs2',title:'Le même tirage, mais pour tout ton tapis',tag:'Tournoi · 40 bb',sum:'Face à un tapis, ton tirage doit se comparer à une cote bien plus dure.',build(){
+  const hand=sc(['Th','9h']),board=sc(['Kh','6h','2c']),pot=6,shove=36,need=needPct(pot,shove),e2=eq2(9),e1=eq1(9,47),X=impX(3,12,e1/100);
+  return {hand,board,steps:[
+    rangeStep('40','CO','T9s','Tournoi à environ 40 bb de tapis effectif.'),
+    {intro:'Tu ouvres à 2,2 bb au cutoff, la grosse blinde paie. Flop : K♥ 6♥ 2♣. Pot : 6 bb. Elle fait tapis pour 36 bb.',cards:true,q:'Quelle equity te faut-il pour payer ce tapis ?',opts:['25 %','33 %','46 %','55 %'],ans:'46 %',why:`Tu paies 36 pour un pot final de 6 + 36 + 36 = 78. 36 ÷ 78 = <b>${P0(need)}</b>.`},
+    {q:'Tu as T♥ 9♥ (tirage couleur, 9 outs). Quelle equity as-tu face à ce tapis ?',opts:['≈ 19 %','≈ 35 %','≈ 54 %','≈ 9 %'],ans:'≈ 35 %',why:`Un tapis : tu verras turn et river sans payer de plus. 9 outs sur deux cartes ≈ <b>${P0(e2)}</b> (exact). Ce 35 % est généreux : il suppose que ta couleur gagne toujours.`},
+    {q:'Que fais-tu ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`${P0(e2)} &lt; ${P0(need)}. Il n'y a rien à gagner derrière (tu es à tapis) : <b>aucune cote implicite</b>. Seule la cote directe compte, et elle ne suffit pas. Couche-toi.`},
+    {intro:'Même flop, même main. Mais cette fois la grosse blinde mise seulement 3 bb (la moitié du pot).',q:'Payer ou se coucher ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Il te faut 25 % ; tu as ${P0(e1)} sur une carte. Mais il reste environ 34 bb derrière pour gagner ${n1(X)} bb de plus : cotes implicites suffisantes. <b>Ce n'est pas le tirage qui a changé, c'est le prix.</b>`}
+  ],lesson:`À tapis, il n'y a plus de cotes implicites. Le même tirage de 9 outs est un appel facile à 1/2 pot et un coucher clair face à un tapis qui demande ${P0(need)}.`}}},
+{id:'cs3',title:'Miner un brelan avec une petite paire',tag:'Deep Stack · 100 bb',sum:'Payer une ouverture avec 66 : quand c\'est rentable, et quand ça ne l\'est plus.',build(){
+  const R=2.2,C=2.2,Pf=2*R+2.5,X=C/.1176-Pf;
+  return {hand:sc(['6s','6d']),board:[],steps:[
+    {intro:'Début de tournoi, tapis de 100 bb. Un joueur ouvre à 2,2 bb en début de table. Tu es au bouton avec 6♠ 6♦. Tu penses à payer.',q:'À quelle fréquence fais-tu un brelan sur le flop ?',opts:['≈ 5 %','≈ 12 %','≈ 25 %','≈ 35 %'],ans:'≈ 12 %',why:`Il reste 2 sixes dans 50 cartes. Tu touches au flop avec probabilité 1 − (48×47×46)÷(50×49×48) = <b>11,8 %</b>, soit 1 fois sur 8,5.`},
+    {q:'Combien dois-tu gagner en plus quand tu touches pour que payer 2,2 bb soit rentable ?',opts:['≈ 3 bb','≈ 12 bb','≈ 30 bb','≈ 60 bb'],ans:'≈ 12 bb',why:`Pot final ≈ 2,2 + 2,2 + 1,5 + 1 (antes) = ${n1(Pf)}. X = 2,2 ÷ 0,118 − ${n1(Pf)} = <b>${n1(X)} bb</b>.`},
+    {q:'Tapis effectif : 100 bb. Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Il reste ${n1(100-R)} bb derrière, soit <b>${n1(100/R)} × le prix de l'appel</b> : largement au-dessus de la règle des 15 (33 bb). Payer est rentable.`},
+    {intro:'Même situation, mais tu n\'as plus que 18 bb de tapis effectif.',q:'Tu paies (tapis exclu) ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`18 ÷ 2,2 = <b>${n1(18/R)}</b> : bien sous 15. Il faudrait gagner ${n1(X)} bb de plus mais il t'en reste ${n1(18-R)} et l'adversaire ne paiera pas à tous les coups. À ce tapis, 66 se pousse ou se couche : consulte ton tableau à 20 bb.`}
+  ],lesson:`Les petites paires se paient quand le tapis effectif fait au moins <b>15 fois le prix de l'appel</b>. En dessous, elles passent dans le tableau de tapis.`}}},
+{id:'cs4',title:'Un tirage ventral à la turn',tag:'Tournoi · tapis moyen',sum:'Un petit tirage, une grosse mise, et des outs qui ne sont pas des outs.',build(){
+  const hand=sc(['Ac','Qd']),board=sc(['Ks','Jh','4d','2c']),pot=24,bet=16,need=needPct(pot,bet),e=eq1(4,46),X=impX(bet,pot+2*bet,e/100);
+  return {hand,board,steps:[
+    {intro:'Tu as A♣ Q♦. Flop K♠ J♥ 4♦, tu as payé. Turn : 2♣. Pot : 24 bb. Ton adversaire mise 16 bb. Il reste 60 bb derrière lui.',cards:true,q:'Combien d\'outs propres as-tu ?',opts:['4','6','10','8'],ans:'4',why:`Il te faut un 10 pour la quinte (A-K-Q-J-10) : 4 cartes. Les 3 as et 3 dames te donnent une paire sous le roi et le valet : douteux.`},
+    {q:'Quelle equity minimale te faut-il ?',opts:['20 %','25 %','29 %','35 %'],ans:'29 %',why:`16 ÷ (24 + 16 + 16) = 16 ÷ 56 = <b>${P0(need)}</b>.`},
+    {q:'Quelle equity as-tu sur cette dernière carte ?',opts:['≈ 9 %','≈ 17 %','≈ 22 %','≈ 29 %'],ans:'≈ 9 %',why:`4 ÷ 46 = <b>${P0(e)}</b>. Même avec les 6 outs douteux (10 outs), ${P0(10/46*100)} : toujours sous ${P0(need)}.`},
+    {q:'Combien devrais-tu gagner en plus sur la river quand tu touches ?',opts:['≈ 25 bb','≈ 60 bb','≈ 128 bb','≈ 12 bb'],ans:'≈ 128 bb',why:`X = 16 ÷ ${f3(e/100)} − 56 = <b>${Math.round(X)} bb</b>, bien plus que les 44 bb qu'il lui reste après ton appel : les cotes implicites ne sauvent pas ce call.`},
+    {q:'Que fais-tu ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`Ni la cote directe ni les cotes implicites ne justifient l'appel. Couche-toi.`}
+  ],lesson:`Un petit tirage + une grosse mise + un tapis court = fold. Les outs « douteux » ne changent rien ici.`}}},
+{id:'cs5',title:'Tirage quinte par les deux bouts : deux tapis',tag:'Tournoi',sum:'Le même tirage, une fois avec 90 bb derrière, une fois avec presque rien.',build(){
+  const hand=sc(['9d','8d']),board=sc(['7c','6h','2s']),pot=6,bet=3,need=needPct(pot,bet),e=eq1(8,47),X=impX(bet,pot+2*bet,e/100);
+  return {hand,board,steps:[
+    {intro:'Tu as 9♦ 8♦ sur le flop 7♣ 6♥ 2♠. Pot : 6 bb. Il mise 3 bb.',cards:true,q:'Combien d\'outs as-tu ?',opts:['8','4','6','12'],ans:'8',why:`Un 10 ou un 5 complète la suite : 2 hauteurs × 4 cartes = 8.`},
+    {q:'Quelle equity comptes-tu (pas de tapis) ?',opts:['≈ 9 %','≈ 17 %','≈ 32 %','≈ 25 %'],ans:'≈ 17 %',why:`Une carte : 8 ÷ 47 = <b>${P0(e)}</b> (le ×4 donnerait ${P0(eq2(8))}, faux ici).`},
+    {q:'Combien te faut-il gagner en plus quand tu touches ?',opts:['≈ 2 bb','≈ 6 bb','≈ 15 bb','≈ 30 bb'],ans:'≈ 6 bb',why:`X = 3 ÷ ${f3(e/100)} − 12 = ${n1(3/(e/100))} − 12 = <b>${n1(X)} bb</b>.`},
+    {intro:'Tapis effectif : 90 bb.',q:'Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Il reste 87 bb pour gagner 6 de plus : très facile.`},
+    {intro:'Même flop, même main, mais le tapis effectif n\'est que de 7 bb. Après ton appel de 3, il t\'en reste 4.',q:'Tu paies ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`Il faudrait gagner ${n1(X)} bb de plus, mais il ne te reste que <b>4 bb</b> derrière. Les cotes implicites n'existent pas : ${P0(e)} &lt; ${P0(need)}, couche-toi.`}
+  ],lesson:`Les cotes implicites dépendent du tapis. Le même tirage de 8 outs est un appel à 90 bb et un coucher à 7 bb.`}}},
+{id:'cs6',title:'Relancer son tirage : le semi-bluff',tag:'Deep Stack · 100 bb',sum:'Payer perd de l\'argent, relancer en gagne : l\'EV tranche.',build(){
+  const hand=sc(['Qs','Js']),board=sc(['9s','4s','2d']),pot=10,bet=5,e=eq1(9,47)/100;const Ec=e*(pot+2*bet)-bet,fe=.4,Er=fe*(pot+bet)+(1-fe)*(e*40-15);
+  return {hand,board,steps:[
+    {intro:'Tu as Q♠ J♠ sur 9♠ 4♠ 2♦. Pot : 10 bb. Ton adversaire mise 5 bb. Les tapis sont profonds.',cards:true,q:'Quelle equity minimale te faut-il pour payer ?',opts:['20 %','25 %','29 %','33 %'],ans:'25 %',why:`5 ÷ (10 + 5 + 5) = <b>25 %</b>.`},
+    {q:'Quelle est l\'EV de payer (une carte à venir, 9 outs) ?',opts:['−1,2 bb','+1,6 bb','0 bb','+4,4 bb'],ans:'−1,2 bb',why:`Equity ${P1(e*100)} × pot final 20 − 5 = ${n1(e*20)} − 5 = <b>${sgn(Ec)} bb</b>. Payer perd un peu sur la cote directe seule.`},
+    {q:`Tu relances à 15 bb. Il se couche 40 % du temps, sinon il paie et tu comptes toujours ${P0(e*100)} sur une carte. Quelle est l'EV de la relance ?`,opts:['+1,6 bb','−1,2 bb','+6 bb','−4,4 bb'],ans:'+1,6 bb',why:`S'il se couche (40 %) : tu gagnes 15 (pot + sa mise). S'il paie (60 %) : pot final 10 + 5 + 15 + 10 = 40, EV = ${P1(e*100)} × 40 − 15 = ${sgn(e*40-15)}. Total : 0,40 × 15 + 0,60 × (${sgn(e*40-15)}) = <b>${sgn(Er)} bb</b>.`},
+    {q:'Quelle action a la meilleure espérance ?',opts:['Se coucher','Payer','Relancer'],ans:'Relancer',fixed:true,why:`Se coucher : 0. Payer : ${sgn(Ec)}. Relancer : <b>${sgn(Er)}</b>. Le semi-bluff gagne parce que les folds paient le pot en plus de ton tirage.<br><span class="hyp">Modèle simplifié : une seule carte à venir et aucune mise supplémentaire après le call. Il fait ressortir l'idée plus qu'un chiffre exact.</span>`}
+  ],lesson:`Avec un tirage, <b>relancer est souvent mieux que payer</b> : tu as deux façons de gagner (folds + tirage). Payer ne gagne que quand tu touches.`}}},
+{id:'cs7',title:'Payer une grosse mise à la river',tag:'Tournoi · tapis profonds',sum:'Une paire d\'as face à une mise du pot : la cote, puis le profil de l\'adversaire.',build(){
+  const hand=sc(['Ad','Tc']),board=sc(['As','7h','2d','9c','Ks']),pot=40,bet=40,need=needPct(pot,bet);
+  return {hand,board,steps:[
+    {intro:'Tu as A♦ 10♣. Tableau final : A♠ 7♥ 2♦ 9♣ K♠. Pot : 40 bb. Ton adversaire mise 40 bb (le pot).',cards:true,q:'Quelle equity minimale te faut-il pour payer ?',opts:['25 %','33 %','40 %','50 %'],ans:'33 %',why:`40 ÷ (40 + 40 + 40) = <b>${P0(need)}</b>.`},
+    {q:'À la river, ta main ne bouge plus. Pour que payer soit rentable, quel pourcentage de ses mises doit être battu par ta main ?',opts:['25 %','33 %','50 %','66 %'],ans:'33 %',why:`Ton « equity » est simplement la fréquence où il bluffe ou a moins bien. Il te faut <b>33 %</b> : 1 bluff pour 2 mains de value.`},
+    {q:'Tu le connais : un joueur passif qui ne mise gros à la river que quand il a le roi ou mieux. Tu paies ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`Sa range de mises contient presque aucun bluff : tu gagnes bien moins que 33 %. Couche-toi, même avec une paire d'as.`},
+    {q:'Autre joueur : agressif, il bluffe souvent à la river quand le tableau est sec. Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Si au moins 1 mise sur 3 est un bluff ou une main moins bonne, ta main gagne assez. Contre un bluffeur, ta paire d'as est un call rentable.`}
+  ],lesson:`À la river, le chiffre (33 %) est le même ; ce qui change, c'est <b>la fréquence de bluff de l'adversaire</b>. C'est là que lire les joueurs rapporte.`}}},
+{id:'cs8',title:'Défendre ta grosse blinde face à un tapis',tag:'Tournoi · 10 à 20 bb',sum:'Quatre tapis, quatre décisions : l\'equity dépend de la range qui pousse.',build(){
+  const R=RM(),sets=[[15,'BTN','A9o'],[15,'UTG','A9o'],[10,'SB','K5o'],[20,'CO','KTo']];
+  const steps=sets.map(([S,pos,hand],i)=>{const need=(S-1)/(2*S+1.5)*100,eq=eqrOf(S,pos,hand),call=eq>=need,{cls}=nashCls(S,pos),pct=R.EQR[S][pos].pct;
+    return {intro:i===0?'Tu es en grosse blinde. Tout le monde se couche jusqu\'au joueur qui fait tapis. On suppose que personne d\'autre ne peut payer.':null,cards:`${cardsRow([{r:hand[0],s:0},{r:hand[1],s:hand.length===2||hand[2]==='o'?1:0}],'Ta main')}`,
+      q:`Tapis effectif ${S} bb. Le joueur en ${pos} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
+      why:`Il te faut ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>. Contre sa range, ${hand} a <b>${n1(eq)} %</b> → ${call?'payer':'se coucher'}.${miniGridHTML(cls,hand)}`}});
+  return {hand:[],board:[],steps,lesson:`<b>La même main change de valeur selon la range qui pousse</b> : A9o paie contre un bouton à 15 bb mais pas contre un début de table. Plus la range adverse est large, plus tu défends.`}}},
+{id:'cs9',title:'Pousser 10 bb au bouton',tag:'Tournoi · 10 bb',sum:'Le tableau dit « tapis ». L\'EV dit pourquoi.',build(){
+  const D=2.5,S=10,e=.38,tot=2*S+D-1,Ecalled=e*tot-S,f=.7,ev=f*D+(1-f)*Ecalled,fmin=-Ecalled/(D-Ecalled),ev2=.35*D+.65*Ecalled;
+  return {hand:sc(['As','5d']),board:[],steps:[
+    rangeStep('10','BTN','A5o','Tu as 10 bb de tapis. Les blindes sont 0,5 / 1, avec antes. Pot de départ : 2,5 bb.'),
+    {q:`Quand on te paie, tu as 38 % d'equity. Pot final : ${n1(tot)}. Quelle est ton EV quand on te paie ?`,opts:['−1,8 bb','+1,2 bb','−4,5 bb','+8,2 bb'],ans:'−1,8 bb',why:`38 % × ${n1(tot)} − 10 = ${n1(e*tot)} − 10 = <b>${sgn(Ecalled)} bb</b>. Quand on te paie, tu perds en moyenne.`},
+    {q:`Quel pourcentage de folds te faut-il pour que le tapis soit rentable ?`,opts:['≈ 15 %','≈ 42 %','≈ 60 %','≈ 75 %'],ans:'≈ 42 %',why:`2,5 × f = ${n1(-Ecalled)} × (1 − f) → <b>f = ${P0(fmin*100)}</b>.`},
+    {q:'Les blindes se couchent 70 % du temps. Quelle est l\'EV du tapis ?',opts:['+1,2 bb','−1,8 bb','+1,75 bb','+0,5 bb'],ans:'+1,2 bb',why:`0,70 × 2,5 + 0,30 × (${sgn(Ecalled)}) = ${n2(.7*D)} ${.3*Ecalled<0?'−':'+'} ${n2(Math.abs(.3*Ecalled))} = <b>${sgn(ev)} bb</b>.`},
+    {q:'Les blindes sont des clients sans fond : elles ne se couchent que 35 % du temps. Tu pousses toujours ?',opts:['Oui','Non'],ans:'Non',fixed:true,why:`0,35 × 2,5 + 0,65 × (${sgn(Ecalled)}) = <b>${sgn(ev2)} bb</b>. Le tableau suppose des adversaires qui se couchent assez souvent. Contre des joueurs qui paient trop, il faut resserrer.`}
+  ],lesson:`Le tapis est rentable <b>parce que les autres se couchent</b>, pas parce que ta main gagne. Il faut au moins ${P0(fmin*100)} de folds avec cette main.`}}},
+{id:'cs10',title:'La bulle : l\'ICM contre les jetons',tag:'Bulle · 4 joueurs, 3 payés',sum:'Un call évident en jetons devient un fold à cause de la cagnotte.',build(){
+  const st=[3000,5000,4000,2000],pay=[50,30,20],f=icm(st,pay)[0],w=icm([6000,2000,4000,2000],pay)[0],need=f/w*100;
+  return {hand:sc(['As','Jd']),board:[],steps:[
+    {intro:'Tournoi à 4 joueurs, 3 payés (50 / 30 / 20). Tu as 3000 jetons. Le joueur à ta gauche, qui en a 5000, fait tapis. Les autres ont 4000 et 2000. Tu as A♠ J♦, qui a 55 % contre sa range.',q:'En jetons seuls, quelle equity te faut-il ?',opts:['40 %','50 %','60 %','33 %'],ans:'50 %',why:`Tu paies 3000 pour gagner 3000 : cote 1 contre 1, donc <b>50 %</b> (aucun jeton mort pour simplifier).`},
+    {q:'En tenant compte des gains (ICM), l\'equity requise est de ?',opts:['≈ 50 %','≈ 58 %','≈ 68 %','≈ 80 %'],ans:'≈ 68 %',why:`Si tu te couches : ${n1(f)}. Si tu gagnes : ${n1(w)}. Si tu perds : 0. Requis = ${n1(f)} ÷ ${n1(w)} = <b>${P1(need)}</b>.`},
+    {q:'Avec 55 %, que fais-tu ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`55 % ≥ 50 % en jetons, mais 55 % < ${P0(need)} en ICM. Un call correct au début du tournoi devient un fold sur la bulle.`},
+    {q:'Même situation, mais au début du tournoi, aucun palier de prix proche. Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Loin de l'argent, les jetons valent à peu près leur valeur : 55 % > 50 %, tu paies.`}
+  ],lesson:`L'ICM ne s'applique pas toujours : <b>seulement près des paliers de prix</b>. Au début d'un tournoi à petits buy-ins, la cote du pot suffit.`}}},
+{id:'cs11',title:'Quelle mise pour ne pas offrir le bon prix ?',tag:'Tournoi · tapis profonds',sum:'Avec un brelan, quelle mise rend les tirages adverses non rentables ?',build(){
+  const e=eq1(9,47);
+  return {hand:sc(['Qd','Qc']),board:sc(['Qh','8h','3c']),steps:[
+    {intro:'Tu as Q♦ Q♣ (brelan de dames) sur Q♥ 8♥ 3♣. Pot : 12 bb. Tu parles en premier. Un adversaire pourrait avoir un tirage couleur.',cards:true,q:'Quelle equity a un tirage couleur adverse (9 outs, une seule carte à venir) ?',opts:['≈ 9 %','≈ 19 %','≈ 35 %','≈ 45 %'],ans:'≈ 19 %',why:`9 ÷ 47 = <b>${P0(e)}</b>.`},
+    {q:'Quelle est la plus petite mise qui rend son appel non rentable sur la seule cote directe ?',opts:['1/4 du pot','1/3 du pot','1/2 du pot','le pot'],ans:'1/3 du pot',fixed:true,why:`À 1/4 pot il lui faut 17 % : il paie à profit avec ${P0(e)}. À 1/3 pot il lui faut 20 % > ${P0(e)} : son appel perd de l'argent.`},
+    {q:'Pourquoi miser plutôt la moitié ou 2/3 du pot ?',opts:['Son appel perd plus, et tu gagnes plus des mains inférieures qui paient','Une grosse mise fait toujours coucher les tirages','La taille de la mise ne change rien à ses cotes','Pour bluffer'],ans:'Son appel perd plus, et tu gagnes plus des mains inférieures qui paient',why:`À 1/2 pot il lui faut 25 % alors qu'il n'a que ${P0(e)} : il perd davantage, et tu récupères plus de valeur de ses paires et mains moyennes. Une mise trop grosse peut faire coucher les mains qui te paieraient : il faut équilibrer.`}
+  ],lesson:`La cote que <b>tu offres</b> est la cote que tu calcules à l'envers : miser au moins 1/3 du pot refuse le bon prix aux tirages à 9 outs ; la moitié du pot le refuse nettement.`}}},
+{id:'cs12',title:'Le SPR : engager ou pas un top paire',tag:'Deep Stack puis 60 bb',sum:'La même main, deux pots différents, deux décisions opposées.',build(){
+  const A=97/6,B=52/18;
+  return {hand:sc(['As','Qd']),board:sc(['Qc','8h','3d']),steps:[
+    {intro:'Tu as A♠ Q♦ sur Q♣ 8♥ 3♦ : top paire, top kicker. Situation A : ouverture à 2,2 bb payée par la grosse blinde, pot ≈ 6 bb, tapis effectif de 100 bb (97 bb derrière).',cards:true,q:'Quel est le SPR de la situation A ?',opts:['≈ 3','≈ 8','≈ 16','≈ 30'],ans:'≈ 16',why:`97 ÷ 6 = <b>${n1(A)}</b>.`},
+    {q:'Avec un SPR de 16, es-tu prêt à engager tout ton tapis avec une seule paire ?',opts:['Oui, top paire top kicker','Non, je contrôle la taille du pot'],ans:'Non, je contrôle la taille du pot',fixed:true,why:`À SPR 16, il faudrait mettre 97 bb dans un pot de 6. Ceux qui acceptent ça ont presque toujours mieux qu'une paire. Joue une ou deux mises, pas le tapis.`},
+    {intro:'Situation B : pot « 3-bet ». Tu ouvres, la grosse blinde relance, tu paies. Pot ≈ 18 bb, tapis de départ 60 bb (52 bb derrière).',q:'Quel est le SPR de la situation B ?',opts:['≈ 1','≈ 3','≈ 8','≈ 16'],ans:'≈ 3',why:`52 ÷ 18 = <b>${n1(B)}</b>.`},
+    {q:'Avec un SPR de 3, es-tu prêt à engager tout ton tapis avec top paire top kicker ?',opts:['Oui','Non'],ans:'Oui',fixed:true,why:`Il reste moins de 3 pots à jouer : une paire solide veut aller au bout. Tu es presque engagé dès le flop.`}
+  ],lesson:`<b>Plus le SPR est bas, plus une paire seule peut aller au tapis</b>. Plus il est haut, plus il faut une main forte ou un bon tirage.`}}}
+];
+
+/* ===== INTERFACE ===== */
+let os={ok:0,tot:0,type:'all',ch:0,by:{},cases:{}},cur=null,cs=null,started=false;
+try{const v=JSON.parse(localStorage.getItem('rm_odds')||'null');if(v)Object.assign(os,v)}catch(e){}
+os.by=os.by||{};os.cases=os.cases||{};
+const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){}};
+/* sous-onglets */
+function subShow(k){['th','calc','ex','cs'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex'&&!cur)render();if(k==='cs')csList();if(k==='calc')calc()}
+/* théorie */
+function showChap(i){i=Math.max(0,Math.min(CH.length-1,i));os.ch=i;save();$('chnav').innerHTML=CH.map((c,k)=>`<button data-ch="${k}" aria-pressed="${k===i}">${c.t}</button>`).join('');
+  $('chbody').innerHTML=CH[i].h();$('chprev').disabled=i===0;$('chnext').disabled=i===CH.length-1;$('chpos').textContent=`${i+1} / ${CH.length}`}
+/* calculateur */
+function calc(){
+  const pot=+$('cPot').value||0,bet=+$('cBet').value||0,o=+$('cOuts').value||0,st=$('cStreet').value,behind=+$('cBehind').value||0;
+  if(pot<=0||bet<=0){$('cOut').innerHTML='<p class="read">Entre le pot et la mise adverse.</p>';return}
+  const need=needPct(pot,bet),left=st==='turn'?46:47,e=st==='flopAll'?eq2(o):eq1(o,left),Pf=pot+2*bet;
+  const call=e>=need;const X=o>0?impX(bet,Pf,e/100):null;const fe=bet/(pot+bet)*100,mdf=pot/(pot+bet)*100;
+  const verdict=call?`<div class="verdict" style="background:#0b6b3a"><small>Cote directe</small><strong>Payer</strong><span>${P1(e)} ≥ ${P1(need)} : tu as assez d'equity.</span></div>`:
+    `<div class="verdict" style="background:#b3261e"><small>Cote directe</small><strong>Insuffisant</strong><span>${P1(e)} &lt; ${P1(need)} : il manque ${n1(need-e)} points.</span></div>`;
+  let imp='';
+  if(!call&&o>0){const after=Math.max(0,behind-bet),ok=after>=X*1.5;imp=`<div class="calc" style="margin-top:12px"><b>Cotes implicites :</b> pour que payer soit rentable, il faut gagner <b>${n1(X)}</b> de plus quand tu touches.${behind>0?` Il te reste ${n1(after)} derrière : ${X<=0?'':after>=X*1.5?'<b>faisable</b> si l\'adversaire te paie.':after>=X?'<b>juste</b> : il faudrait qu\'il paie presque tout.':'<b>impossible</b>.'}`:' Renseigne ton tapis derrière pour savoir si c\'est faisable.'}</div>`}
+  $('cOut').innerHTML=`${verdict}<div class="nums" style="margin-top:12px"><div class="num"><b>${P1(need)}</b><span>equity minimale (${bet} ÷ ${Pf})</span></div><div class="num"><b>${P1(e)}</b><span>ton equity (${o} outs, ${st==='flopAll'?'2 cartes':'1 carte'})</span></div><div class="num"><b>${P1(fe)}</b><span>folds requis si tu bluffes cette mise sur ce pot</span></div><div class="num"><b>${P1(mdf)}</b><span>défense minimale face à cette mise</span></div></div>${imp}<p class="hyp">${st==='flop'?'Flop sans tapis : une seule carte compte, car il y aura une autre mise à la turn.':st==='flopAll'?'Flop avec tapis : tu verras turn et river sans payer.':'Turn : une seule carte à venir.'}</p>`}
+/* exercices */
 function render(){
   $('otypes').innerHTML=TYPES.map(([k,l])=>`<button data-ot="${k}" aria-pressed="${os.type===k}">${l}</button>`).join('');
-  cur=make();$('okind').textContent=cur.kind;$('oq').textContent=cur.q;
-  $('oans').innerHTML=cur.opts.map(o=>`<button class="oopt" data-oa="${o}">${o}</button>`).join('');
-  $('ofb').hidden=true;$('onext').hidden=true;stats();
-}
-function stats(){$('oOk').textContent=os.ok;$('oTot').textContent=os.tot;$('oPct').textContent=os.tot?Math.round(os.ok/os.tot*100)+' %':'0 %'}
-function answer(a){if(!cur||cur.done)return;cur.done=true;const good=a===cur.ans;os.tot++;if(good)os.ok++;save();
-  document.querySelectorAll('.oopt').forEach(b=>{b.disabled=true;if(b.dataset.oa===cur.ans)b.classList.add('ok');else if(b.dataset.oa===a)b.classList.add('ko')});
-  $('ofb').innerHTML=`<h3 style="margin:0 0 6px;font-size:20px;color:${good?'var(--felt)':'var(--red)'}">${good?'Juste':'Raté'} : ${cur.ans}</h3><p style="margin:0;font-size:16px;line-height:1.5">${cur.why}</p>`;
+  const t=os.type==='all'?pick(Object.keys(MAKERS)):os.type;
+  cur=MAKERS[t]();cur.t=KEYOF[cur.kind]||t;
+  $('okind').textContent=cur.kind;$('ocards').innerHTML=cur.cards||'';$('ocards').hidden=!cur.cards;$('oq').textContent=cur.q;
+  $('oans').innerHTML=cur.opts.map(o=>`<button class="oopt" data-oa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('');
+  $('ofb').hidden=true;$('onext').hidden=true;stats()}
+function stats(){$('oOk').textContent=os.ok;$('oTot').textContent=os.tot;$('oPct').textContent=os.tot?Math.round(os.ok/os.tot*100)+' %':'0 %';
+  $('oby').innerHTML=TYPES.slice(1).map(([k,l])=>{const b=os.by[k]||{ok:0,tot:0},p=b.tot?Math.round(b.ok/b.tot*100):null;return `<li><span>${l}</span><i><em style="width:${p||0}%;background:${p===null?'transparent':p>=80?'#2e8b47':p>=60?'#f2c230':'#d93a3a'}"></em></i><b>${p===null?'—':p+' %'}</b></li>`}).join('')}
+function answer(a){if(!cur||cur.done)return;cur.done=true;const goods=[].concat(cur.ans),good=goods.includes(a);os.tot++;if(good)os.ok++;
+  const b=os.by[cur.t]||(os.by[cur.t]={ok:0,tot:0});b.tot++;if(good)b.ok++;save();
+  document.querySelectorAll('#oans .oopt').forEach(x=>{x.disabled=true;if(goods.includes(x.dataset.oa))x.classList.add('ok');else if(x.dataset.oa===a)x.classList.add('ko')});
+  $('ofb').innerHTML=`<h3 class="${good?'okh':'koh'}">${good?'Juste':'Raté'} : ${goods.join(' ou ')}</h3><div class="why2">${cur.why}</div>`;
   $('ofb').hidden=false;$('onext').hidden=false;$('onext').focus();stats()}
-let started=false;
-window.oddsInit=()=>{if(!started){started=true;render()}};
+/* études de cas */
+function csList(){
+  $('cslist').hidden=false;$('csrun').hidden=true;
+  $('cslist').innerHTML=CASES.map(c=>{const r=os.cases[c.id];return `<button class="case" data-case="${c.id}"><span class="ctag">${c.tag}</span><b>${c.title}</b><span>${c.sum}</span><em>${r?`Fait : ${r.ok} / ${r.tot}`:'Pas encore fait'}</em></button>`}).join('')}
+function csOpen(id){
+  const def=CASES.find(c=>c.id===id);const b=def.build();
+  cs={def,b,i:0,ok:0,done:false};$('cslist').hidden=true;$('csrun').hidden=false;csStep()}
+function csStep(){
+  const {def,b}=cs,s=b.steps[cs.i];cs.done=false;
+  $('cstitle').textContent=def.title;$('cstag').textContent=def.tag;
+  $('csprog').innerHTML=b.steps.map((_,k)=>`<i class="${k<cs.i?'d':k===cs.i?'c':''}"></i>`).join('');
+  let intro=s.intro?`<p class="csintro">${s.intro}</p>`:'';
+  if(typeof s.cards==='string')cs.cards=s.cards;
+  else if(s.cards===true)cs.cards=tbl(b.hand,b.board);
+  else if(cs.i===0)cs.cards=b.hand.length?tbl(b.hand,[]):'';
+  $('csintro').innerHTML=intro;$('cscards').innerHTML=cs.cards||'';$('cscards').hidden=!cs.cards;
+  $('csq').textContent=s.q;$('csstep').textContent=`Question ${cs.i+1} sur ${b.steps.length}`;
+  const opts=s.fixed?s.opts:shuffle([...s.opts]);
+  $('csans').innerHTML=opts.map(o=>`<button class="oopt" data-ca="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('');
+  $('csfb').hidden=true;$('csnext').hidden=true;$('csend').hidden=true}
+const tbl=(h,bd)=>cardsRow(h,'Ta main')+cardsRow(bd,bd.length===5?'Tableau':bd.length===4?'Flop + turn':'Flop');
+function csAnswer(a){if(!cs||cs.done)return;cs.done=true;const s=cs.b.steps[cs.i],goods=[].concat(s.ans),good=goods.includes(a);if(good)cs.ok++;
+  document.querySelectorAll('#csans .oopt').forEach(x=>{x.disabled=true;if(goods.includes(x.dataset.ca))x.classList.add('ok');else if(x.dataset.ca===a)x.classList.add('ko')});
+  $('csfb').innerHTML=`<h3 class="${good?'okh':'koh'}">${good?'Juste':'Raté'}${goods.length===1?' : '+goods[0]:' : '+goods.join(' ou ')}</h3><div class="why2">${s.why}</div>`;$('csfb').hidden=false;
+  const last=cs.i===cs.b.steps.length-1;$('csnext').hidden=last;$('csnext').textContent='Question suivante';
+  if(last){const n=cs.b.steps.length;os.cases[cs.def.id]={ok:cs.ok,tot:n};save();
+    $('csend').innerHTML=`<h3>Bilan : ${cs.ok} / ${n}</h3><p>${cs.b.lesson}</p><p><button class="btn" id="csback">Retour aux études de cas</button> <button class="btn" id="csagain">Refaire cette étude</button></p>`;$('csend').hidden=false}}
+/* événements */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.os){$('o-th').hidden=b.dataset.os!=='th';$('o-ex').hidden=b.dataset.os!=='ex';document.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(b.dataset.os)subShow(b.dataset.os);
+  else if(b.dataset.ch!==undefined)showChap(+b.dataset.ch);
+  else if(b.id==='chprev')showChap(os.ch-1);
+  else if(b.id==='chnext')showChap(os.ch+1);
+  else if(b.dataset.go){os.type=b.dataset.go;save();subShow('ex');render()}
   else if(b.dataset.ot){os.type=b.dataset.ot;save();render()}
   else if(b.dataset.oa!==undefined)answer(b.dataset.oa);
   else if(b.id==='onext')render();
-  else if(b.id==='oreset'){os.ok=0;os.tot=0;save();stats()}});
-document.addEventListener('keydown',e=>{if(view_is_odds()&&e.key==='Enter'&&cur&&cur.done){e.preventDefault();render()}});
-function view_is_odds(){return !$('v-odds').hidden&&!$('o-ex').hidden}
+  else if(b.id==='oreset'){os.ok=0;os.tot=0;os.by={};os.cases={};save();stats();csList()}
+  else if(b.dataset.case)csOpen(b.dataset.case);
+  else if(b.dataset.ca!==undefined)csAnswer(b.dataset.ca);
+  else if(b.id==='csnext'){cs.i++;csStep()}
+  else if(b.id==='csback')csList();
+  else if(b.id==='csagain')csOpen(cs.def.id)});
+['cPot','cBet','cOuts','cBehind'].forEach(id=>$(id).addEventListener('input',calc));$('cStreet').addEventListener('change',calc);
+document.addEventListener('keydown',e=>{if($('v-odds').hidden)return;if(e.key==='Enter'){if(!$('o-ex').hidden&&cur&&cur.done){e.preventDefault();render()}else if(!$('o-cs').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
+window.oddsInit=()=>{if(!started){started=true;showChap(os.ch||0);subShow(os.sub||'th')}};
+window.__odds={MAKERS,CASES,CH,genOutsScenario,outsOf,icm,get os(){return os}};
 }
+
 {
 const upd=document.getElementById('upd'),msg=document.getElementById('updMsg');
 const isApp=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
