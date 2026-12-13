@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.3.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='1.4.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -240,6 +240,7 @@ const combos=l=>l.length===2?6:l[2]==='s'?4:12;
 function expand(t){
   t=t.trim();const o=[];let m;
   if(t==='broadways'){for(let i=0;i<5;i++)for(let j=0;j<5;j++)o.push(lab(i,j));return o}
+  if(m=t.match(/^([AKQJT2-9])\1-([AKQJT2-9])\2$/)){const a=ix(m[1]),b=ix(m[2]);for(let k=Math.min(a,b);k<=Math.max(a,b);k++)o.push(R[k]+R[k]);return o}
   if(m=t.match(/^([AKQJT2-9])\1(\+)?$/)){if(m[2])for(let i=ix(m[1]);i>=0;i--)o.push(R[i]+R[i]);else o.push(m[1]+m[1]);return o}
   if(m=t.match(/^([AKQJT2-9])([AKQJT2-9])([so])-\1([AKQJT2-9])\3$/)){const a=ix(m[2]),b=ix(m[4]);for(let k=Math.min(a,b);k<=Math.max(a,b);k++)o.push(m[1]+R[k]+m[3]);return o}
   if(m=t.match(/^([AKQJT2-9])([AKQJT2-9])([so])(\+)?$/)){const h=ix(m[1]),k=ix(m[2]);if(m[4])for(let i=k;i>h;i--)o.push(m[1]+R[i]+m[3]);else o.push(t);return o}
@@ -251,6 +252,13 @@ const D={
     {id:'HJ',name:'Hijack',src:17,r:'99+, ATs+, AQo+, KQs, KJs'},
     {id:'CO',name:'Cutoff',src:24,r:'77+, ATs+, A5s-A2s, KQo, QJs'},
     {id:'BTN',name:'Bouton',src:42,r:'22+, A2s+, K8s+, Q9s+, broadways'}]},
+  '50':{name:'50 bb',title:'Ouverture à 50 bb',floor:true,pos:[
+    {id:'UTG',name:'Début de table',src:15,s:'9',ot:'AJo+, KQo',r:'Assorties : petite carte 9 ou plus (T9s, J9s, Q9s), Dépareillées : AJo+, KQo'},
+    {id:'LJ',name:'Lojack',src:19,s:'8',ot:'ATo+, KQo, QJo',r:'Assorties : petite carte 8 ou plus (T8s, J8s, Q8s), Dépareillées : ATo+, KQo, QJo'},
+    {id:'HJ',name:'Hijack',src:25,s:'7',ot:'KTo+, QTo+, JTo',r:'Assorties : petite carte 7 ou plus (87s, T7s, J7s), Dépareillées : KTo+, QTo+, JTo'},
+    {id:'CO',name:'Cutoff',src:33,s:'6',ot:'K9o+, Q9o+, J9o+',r:'Assorties : petite carte 6 ou plus (86s, T6s, J6s), Dépareillées : K9o+, Q9o+, J9o+'},
+    {id:'BTN',name:'Bouton',src:46,s:'5',ot:'J8o+, T8o+, 98o',r:'Assorties : petite carte 5 ou plus (75s, 85s, 95s), Dépareillées : J8o+, T8o+, 98o'},
+    {id:'SB',name:'Petite blinde',src:33,s:'6',ot:'KTo+, QTo+, J9o+',r:'Relance ou couche, Assorties : petite carte 6 ou plus, Dépareillées : KTo+, QTo+, J9o+'}]},
   '40':{name:'40 bb',title:'Ouverture à 40 bb',floor:true,pos:[
     {id:'UTG',name:'Début de table',src:17,s:'9',o:'J',r:'Assorties : petite carte 9 ou plus (T9s, J9s, Q9s), Dépareillées : petite carte valet ou plus (KJo, QJo)'},
     {id:'UTG+1',name:'Début de table +1',src:19,s:'9',o:'J',r:'Assorties : petite carte 9 ou plus (T9s, J9s), Dépareillées : petite carte valet ou plus (KJo, QJo)'},
@@ -259,7 +267,7 @@ const D={
     {id:'CO',name:'Cutoff',src:36,s:'6',o:'9',r:'Assorties : petite carte 6 ou plus (T6s, J6s, 86s), Dépareillées : petite carte 9 ou plus (K9o, Q9o, J9o, T9o)'},
     {id:'BTN',name:'Bouton',src:51,s:'5',o:'8',r:'Assorties : petite carte 5 ou plus (85s, 95s, T5s, J5s), Dépareillées : petite carte 8 ou plus (Q8o, J8o, T8o, 98o)'},
     {id:'SB',name:'Petite blinde',src:35,s:'7',o:'T',x:['J9o'],r:'Relance ou couche, Assorties : petite carte 7 ou plus (T7s, J7s, Q7s), Dépareillées : KTo+, QTo+, J9o+'}]},
-  '20':{name:'20 bb',title:'Tapis ou coucher à 20 bb',pos:[
+  '20':{name:'20 bb',title:'Tapis ou coucher à 20 bb',push:true,prem:['AA','KK','QQ','AKs'],pos:[
     {id:'UTG',name:'Début de table',src:12,r:'66+, ATs+, AJo+, KQs'},
     {id:'LJ',name:'Lojack',src:16,r:'55+, A9s+, ATo+, KJs+, KQo'},
     {id:'HJ',name:'Hijack',src:22,r:'44+, A5s+, A8o+, KTs+, KJo+'},
@@ -267,16 +275,22 @@ const D={
     {id:'BTN',name:'Bouton',src:50,r:'22+, A2s+, A3o+, K2s+, K7o+, Q8s+, Q9o+, J9s+'},
     {id:'SB',name:'Petite blinde',src:40,r:'22+, A2s+, A5o+, K5s+, K9o+, Q9s+, QTo+'}]}
 };
-const PREM=new Set(['AA','KK','QQ','AKs']);
-const ORDER=['100','40','20'];
+D['15']={name:'15 bb',title:'Tapis ou coucher à 15 bb',push:true,pos:[
+    {id:'BTN',name:'Bouton',src:null,r:'22+, A2s+, A2o+, K2s+, K7o+, Q8s+, Q9o+, J8s+, J9o+, T8s+'},
+    {id:'SB',name:'Petite blinde',src:null,r:'22+, A2s+, A7o+, K5s+, K9o+, Q9s+, QTo+, J9s+'}]};
+D['10']={name:'10 bb',title:'Tapis ou coucher à 10 bb',push:true,prem:['AA','KK','QQ'],pos:[
+    {id:'UTG',name:'Début de table',src:13,r:'AA, KK, QQ, JJ-44, A2s+, A9o+, KTs+, KQo'},
+    {id:'BTN',name:'Bouton',src:34,r:'AA, KK, QQ, JJ-22, A2s+, A3o+, K5s+, K8o+, Q9s+'},
+    {id:'SB',name:'Petite blinde',src:26,r:'AA, KK, QQ, JJ-22, A2s+, A7o+, K8s+, KTo+, QTs+'}]};
+const ORDER=['100','50','40','20','15','10'];
 const setOf=p=>new Set(p.r.split(',').flatMap(expand));
 function state(sk,k){
   const S=D[sk],P=S.pos[k],cls={};
   let own,prev=new Set();
-  if(S.floor){own=new Set(P.x||[]);for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i!==j&&Math.max(i,j)<=ix(i<j?P.s:P.o))own.add(lab(i,j))}}
+  if(S.floor){own=new Set([...(P.x||[]),...(P.ot?P.ot.split(',').flatMap(expand):[])]);for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i===j)continue;if(i<j?Math.max(i,j)<=ix(P.s):(!P.ot&&Math.max(i,j)<=ix(P.o)))own.add(lab(i,j))}}
   else{own=setOf(P);if(S.cumul)for(let q=0;q<k;q++)setOf(S.pos[q]).forEach(h=>prev.add(h))}
   const all=new Set([...prev,...own]);
-  all.forEach(h=>{cls[h]=sk==='20'&&PREM.has(h)?'prem':(S.cumul&&k>0&&!prev.has(h))?'new':'in'});
+  all.forEach(h=>{cls[h]=(S.prem||[]).includes(h)?'prem':(S.cumul&&k>0&&!prev.has(h))?'new':'in'});
   if(S.floor)for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);if(!all.has(l)&&(i===j||i===0||j===0))cls[l]='chk'}
   let n=0;all.forEach(h=>n+=combos(h));
   return {cls,pct:Math.round(n/1326*1000)/10,added:S.cumul&&k>0?[...all].filter(h=>!prev.has(h)).length:0};
@@ -294,30 +308,30 @@ function render(){
   $('poss').innerHTML=S.pos.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===pi}">${p.id}</button>`).join('');
   $('grid').innerHTML=gridHTML(s.cls);
   const grey='<li><span class="sw" style="background:var(--off);box-shadow:inset 0 0 0 1px var(--line)"></span>';
-  const leg=st==='40'
+  const leg=S.floor
     ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance), d'après la règle de la carte la plus faible</li><li><span class="sw" style="box-shadow:inset 0 0 0 2px var(--gold)"></span>Paires et as que la règle ne couvre pas : souvent jouables, à vérifier dans l'appli</li>${grey}Se coucher</li>`
     :st==='100'
     ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance), déjà ouvert depuis une place plus tôt</li>${pi>0?'<li><span class="sw" style="background:var(--red)"></span>Mains ajoutées à cette place</li>':''}${grey}Se coucher ou non listé par la source</li>`
-    :`<li><span class="sw" style="background:var(--felt)"></span>Tapis (all-in) en premier</li><li><span class="sw" style="background:var(--gold)"></span>AA, KK, QQ, AKs : tu peux aussi relancer petit et payer le tapis</li>${grey}Se coucher</li>`;
-  const warn=st==='40'
-    ?`<p class="warn">La source donne seulement la limite basse des mains assorties et dépareillées, et précise que tout ce qui est au-dessus s'ouvre aussi. Elle ne détaille pas les paires ni les petits as : ce tableau montre ${fmt(s.pct)} % contre environ ${P.src} % annoncés, l'écart vient surtout des cases encadrées en or. En début de table, les petites paires (22 à 55) se jouent plutôt tapis ou coucher à ce tapis.</p>`
+    :`<li><span class="sw" style="background:var(--felt)"></span>Tapis (all-in) en premier</li>${S.prem?`<li><span class="sw" style="background:var(--gold)"></span>${S.prem.join(', ')} : tu peux aussi relancer petit et payer le tapis</li>`:''}${grey}Se coucher</li>`;
+  const warn=S.floor
+    ?`<p class="warn">La source donne seulement la limite basse des mains assorties et dépareillées, et précise que tout ce qui est au-dessus s'ouvre aussi. Elle ne détaille pas les paires ni les petits as : ce tableau montre ${fmt(s.pct)} % contre environ ${P.src} % annoncés, l'écart vient surtout des cases encadrées en or.${st==='40'?' En début de table, les petites paires (22 à 55) se jouent plutôt tapis ou coucher à ce tapis.':' À 50 bb, les petites paires gardent un peu de valeur en début de table.'}</p>`
     :st==='100'
     ?`<p class="warn">La source annonce environ ${P.src} % mais ne liste que le noyau des mains : ce tableau en montre ${fmt(s.pct)} %. Ce qui est en vert, tu l'ouvres toujours. Pour les cases grises proches de la limite, vérifie avec l'appli. Petite blinde à 100 bb : environ 35 %, relance ou couche, sans liste dans la source.</p>`
-    :`<p class="warn">À 20 bb, si une main est assez bonne pour ouvrir, pousse-la à tapis. Près de la bulle, resserre un peu ces ranges.</p>`;
+    :`<p class="warn">À ${S.name}, si une main est assez bonne pour ouvrir, pousse-la à tapis. Près de la bulle, resserre un peu ces ranges.${st!=='20'?' La source ne donne ce tapis que pour les places affichées.':''}</p>`;
   $('panel').innerHTML=`
     <h2>${S.title} · ${P.name} (${P.id})</h2>
     <div class="big">${fmt(s.pct)} %</div>
-    <p class="sub">des mains dans ce tableau, la source indique environ ${P.src} %${s.added?` · ${s.added} mains ajoutées ici`:''}</p>
+    <p class="sub">des mains dans ce tableau${P.src?`, la source indique environ ${P.src} %`:''}${s.added?` · ${s.added} mains ajoutées ici`:''}</p>
     <ul class="leg">${leg}</ul>
     <div style="font-size:14px;color:var(--soft)">Ce que dit la source pour cette place</div>
     <div class="tok">${P.r.replace('broadways','toutes les grosses cartes').split(',').map(t=>`<span>${t.trim()}</span>`).join('')}</div>
     ${warn}`;
-  $('minis').innerHTML=S.pos.map((p,k)=>{const m=state(st,k);let c='';for(let i=0;i<13;i++)for(let j=0;j<13;j++)c+=`<i class="${m.cls[lab(i,j)]||''}"></i>`;return `<button class="mini" data-p="${k}" aria-pressed="${k===pi}"><div class="g">${c}</div><b>${p.id} · ${p.name}</b><small>${fmt(m.pct)} % ici · ~${p.src} % source</small></button>`}).join('');
+  $('minis').innerHTML=S.pos.map((p,k)=>{const m=state(st,k);let c='';for(let i=0;i<13;i++)for(let j=0;j<13;j++)c+=`<i class="${m.cls[lab(i,j)]||''}"></i>`;return `<button class="mini" data-p="${k}" aria-pressed="${k===pi}"><div class="g">${c}</div><b>${p.id} · ${p.name}</b><small>${fmt(m.pct)} % ici${p.src?` · ~${p.src} % source`:''}</small></button>`}).join('');
 }
 
 /* entraînement */
 const SUITS=[['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
-const QS=['40','20'];
+const QS=['50','40','20','15','10'];
 let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null;
 try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
 if(!QS.includes(q.stack))q.stack='40';
@@ -336,7 +350,7 @@ function deal(){
   cur={k,hand,s,suits:[a,b],done:false};
   $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name}`;
   $('qcards').innerHTML=[hand[0],hand[1]].map((c,n)=>{const su=SUITS[cur.suits[n]];return `<div class="card ${su[1]}"><span class="r">${rk(c)}</span><span class="s">${su[0]}</span></div>`}).join('');
-  $('qyes').textContent=q.stack==='20'?'Tapis':'Ouvrir';
+  $('qyes').textContent=D[q.stack].push?'Tapis':'Ouvrir';
   $('qyes').disabled=$('qno').disabled=false;
   $('qfb').innerHTML='';
   $('qgridwrap').hidden=true;$('qwhy').hidden=true;$('qintro').hidden=false;
@@ -355,7 +369,7 @@ function explain(sk,k,hand,inR,good){
   const n=BEHIND[P.id]??4;
   const prem=100*(1-Math.pow(1-34/1326,n));
   const freq=Math.round(1326/combos(hand));
-  const act=sk==='20'?'pousser à tapis':'ouvrir';
+  const act=S.push?'pousser à tapis':'ouvrir';
   const lead=inR
     ?`Ta main gagne ${pc(eR)} du temps contre une main au hasard, et encore ${pc(eG)} contre une bonne main : assez fort pour ${act} depuis ${P.name.toLowerCase()}.`
     :`Contre une bonne main, elle ne gagne que ${pc(eG)} du temps, et ${n} joueur${n>1?'s':''} peu${n>1?'vent':'t'} encore se réveiller derrière toi.`;
@@ -366,9 +380,10 @@ function explain(sk,k,hand,inR,good){
     [pc(eR),'de victoires contre une main au hasard'],
     [pc(eG),'contre une bonne main (les 10 % meilleures : 77+, AJ, KQ…)'],
     flop,
-    [pc(prem),`de chances qu'un des ${n} joueur${n>1?'s':''} derrière toi ait AA, KK, QQ ou AK`]];
+    [pc(prem),n>1?`de chances qu'un des ${n} joueurs derrière toi ait AA, KK, QQ ou AK`:`de chances que la grosse blinde, seule derrière toi, ait AA, KK, QQ ou AK`]];
   const why=[];
-  if(S.floor){const f=suited?P.s:P.o;why.push(`Depuis ${P.id} à ${S.name}, les mains ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte est ${nm1(lo).toLowerCase()} : ${inR?'c\'est bon.':'c\'est trop bas.'}`)}
+  if(S.floor&&!suited&&P.ot){const hit=P.ot.split(',').map(t=>t.trim()).find(t=>expand(t).includes(hand));why.push(hit?`Depuis ${P.id} à ${S.name}, les dépareillées jouées sont « ${P.ot} » : ta main en fait partie.`:`Depuis ${P.id} à ${S.name}, les seules dépareillées jouées sont « ${P.ot} ». Ta main n'en fait pas partie.`)}
+  else if(S.floor){const f=suited?P.s:P.o;why.push(`Depuis ${P.id} à ${S.name}, les mains ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte est ${nm1(lo).toLowerCase()} : ${inR?'c\'est bon.':'c\'est trop bas.'}`)}
   else{const toks=P.r.split(',').map(t=>t.trim());const hit=toks.find(t=>expand(t).includes(hand));const same=toks.filter(t=>pair?/^(.)\1/.test(t):t[0]===hi&&t[2]===hand[2]);
     why.push(hit?`Depuis ${P.id} à ${S.name}, ta main fait partie de « ${hit} ».`:same.length?`Depuis ${P.id} à ${S.name}, la limite pour ce type de main est « ${same.join(', ')} ». Ta main est en dessous.`:`Depuis ${P.id} à ${S.name}, aucune main de ce type n'est poussée.`)}
   if(!pair&&hi!=='A'&&!suited&&R.indexOf(hi)<=3&&R.indexOf(lo)>=5)why.push(`Une grosse carte avec une petite à côté est souvent dominée : si on te paie avec ${nm1(hi)}-${nm1(hi==='K'?'Q':'K')} par exemple, tu as la même grosse carte mais une seconde carte plus faible.`);
@@ -377,12 +392,12 @@ function explain(sk,k,hand,inR,good){
   else why.push('Une paire est déjà une main faite : elle part devant contre toutes les mains non appariées plus basses.');
   why.push(`Tu reçois cette main 1 fois sur ${freq} environ.`);
   let calc;
-  if(sk==='20'){calc=`Tu mets 20 bb pour gagner les 2,5 bb déjà au milieu. Pour que ce soit rentable sans jamais être payé, il faudrait que tout le monde se couche 89 % du temps. Le reste de la rentabilité vient de tes chances quand on te paie : ici ${pc(eG)} contre une bonne main.`}
+  if(S.push){const bb=+sk,be=Math.round(bb/(bb+2.5)*100);calc=`Tu mets ${bb} bb pour gagner les 2,5 bb déjà au milieu. Pour que ce soit rentable sans jamais être payé, il faudrait que tout le monde se couche ${be} % du temps. Le reste de la rentabilité vient de tes chances quand on te paie : ici ${pc(eG)} contre une bonne main.`}
   else{calc=`Tu relances à 2,2 bb pour gagner les 2,5 bb déjà au milieu. Si tout le monde se couche plus de 47 % du temps, la relance rapporte même sans rien toucher. Quand on te paie, ce sont tes ${pc(eG)} contre une bonne main qui comptent.`}
   const first=S.pos.find((p,j)=>['in','prem'].includes(state(sk,j).cls[hand]));
   const where=first?`À ${S.name}, elle se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, elle ne se joue depuis aucune place.`;
   return `<div class="whyc">
-    <h3 class="${good?'ok':'ko'}">${good?'Juste':'Raté'} : ${inR?(sk==='20'?'tapis':'on ouvre'):'on se couche'} avec ${handName(hand).toLowerCase().replace(/^paire/,'une paire').replace(/^(?!une)/,'')}</h3>
+    <h3 class="${good?'ok':'ko'}">${good?'Juste':'Raté'} : ${inR?(S.push?'tapis':'on ouvre'):'on se couche'} avec ${handName(hand).toLowerCase().replace(/^paire/,'une paire').replace(/^(?!une)/,'')}</h3>
     <p class="lead">${lead}</p>
     <div class="nums">${tiles.map(([b,t])=>`<div class="num"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
     <h4>Pourquoi</h4><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>
@@ -396,8 +411,8 @@ function answer(play){
   const good=play===inR;
   q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[q.stack].pos[cur.k].id} ${D[q.stack].name}`,...q.miss].slice(0,12)}
   save();
-  const verb=q.stack==='20'?'tapis':'ouverture';
-  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(q.stack==='20'?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} L'explication est à droite.`;
+  const verb=D[q.stack].push?'tapis':'ouverture';
+  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(D[q.stack].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} L'explication est à droite.`;
   $('qwhy').innerHTML=explain(q.stack,cur.k,cur.hand,inR,good);$('qwhy').hidden=false;
   $('qyes').disabled=$('qno').disabled=true;
   $('qgridlab').textContent=`${D[q.stack].pos[cur.k].name} · ${D[q.stack].name} : ta main est entourée`;
