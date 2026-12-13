@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.4.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='1.5.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -119,6 +119,38 @@ footer a{color:inherit}
 .whyc ul{margin:0;padding-left:20px;display:grid;gap:4px}
 .calc{background:var(--off);border-radius:10px;padding:10px 12px;margin:0}
 .hyp{font-size:13px;color:var(--soft);margin:6px 0 0}
+/* force & verdict */
+.c.h{color:#111;box-shadow:none}
+.c.h.d{color:#fff}
+.c.h.o{opacity:.28}
+.c.h.in2{box-shadow:inset 0 0 0 2px rgba(0,0,0,.55);font-weight:800}
+.c.h.ck{box-shadow:inset 0 0 0 2px var(--bg);outline:2px dashed var(--gold);outline-offset:-2px}
+#qgrid{max-width:100%}
+#qgrid .c{font-size:11px;letter-spacing:-.04em}
+.stat b{white-space:nowrap;font-size:24px}
+.tiers{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.tiers li{display:flex;align-items:center;gap:6px}
+.verdict{border-radius:14px;padding:14px 16px;color:#fff;margin-bottom:14px}
+.verdict small{display:block;font-size:15px;font-weight:700;opacity:.9}
+.verdict strong{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px}
+.verdict span{font-size:16px;opacity:.95}
+.gauge{margin:4px 0 16px}
+.gauge .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.gauge .lbl b{font-size:22px;font-weight:800}
+.gauge .lbl span{font-size:15px;color:var(--soft)}
+.gbar{position:relative;height:16px;border-radius:8px;display:flex;overflow:visible}
+.gbar i{flex:1;height:100%}
+.gbar i:first-child{border-radius:8px 0 0 8px}.gbar i:last-child{border-radius:0 8px 8px 0}
+.gbar em{position:absolute;top:-6px;width:6px;height:28px;margin-left:-3px;background:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--bg)}
+.gends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kc{border-radius:12px;padding:12px;border-left:6px solid}
+.kc b{display:block;font-size:34px;font-weight:800;line-height:1}
+.kc span{display:block;font-size:15px;line-height:1.3;margin-top:4px}
+.rule{font-size:17px;font-weight:600;line-height:1.4;margin:0 0 12px;padding:10px 12px;background:var(--off);border-radius:10px}
+details.more{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+details.more summary{cursor:pointer;font-weight:700;min-height:32px}
+details.more p{margin:8px 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -140,6 +172,7 @@ footer a{color:inherit}
 <div class="ctrls">
 <div class="seg" id="stacks"></div>
 <div class="seg" id="poss"></div>
+<div class="seg" id="views"></div>
 </div>
 <div class="grid" id="grid"></div>
 <p class="read">En haut à droite de la diagonale : mains assorties (s). En bas à gauche : dépareillées (o). Sur la diagonale : les paires.</p>
@@ -297,16 +330,22 @@ function state(sk,k){
 }
 const fmt=x=>String(x).replace('.',',');
 const $=id=>document.getElementById(id);
-function gridHTML(cls,hit){let g='';for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);g+=`<div class="c${i===j?' p':''} ${cls[l]||''}${l===hit?' hit':''}">${l}</div>`}return g}
+const TIERS=[[65,'Premium','#0b5d33',1],[58,'Forte','#2e8b47',1],[53,'Correcte','#8cc152',0],[48,'Moyenne','#f2c230',0],[42,'Faible','#f08c2e',0],[0,'Très faible','#d93a3a',1]];
+const tierOf=e=>TIERS.find(t=>e>=t[0]);
+const tierLegend=chk=>'<ul class="tiers">'+TIERS.map(t=>`<li><span class="sw" style="background:${t[2]}"></span>${t[1]}</li>`).join('')+(chk?'<li><span class="sw" style="outline:2px dashed var(--gold);outline-offset:-2px"></span>Paires et as non détaillés par la source</li>':'')+'</ul>';
+function gridHTML(cls,hit,heat){let g='';for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);
+  if(heat){const t=tierOf(EQ[l][0]);const on=['in','prem','new'].includes(cls[l]);g+=`<div class="c h${t[3]?' d':''}${on?' in2':cls[l]==='chk'?' ck':' o'}${l===hit?' hit':''}" style="background:${t[2]}">${l}</div>`;continue}
+  g+=`<div class="c${i===j?' p':''} ${cls[l]||''}${l===hit?' hit':''}">${l}</div>`}return g}
 
 /* tableau */
-let st='100',pi=0;
+let st='100',pi=0,hm=false;
 function render(){
   const S=D[st];if(pi>=S.pos.length)pi=0;
   const P=S.pos[pi],s=state(st,pi);
   $('stacks').innerHTML=ORDER.map(k=>`<button data-s="${k}" aria-pressed="${k===st}">${D[k].name}</button>`).join('');
   $('poss').innerHTML=S.pos.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===pi}">${p.id}</button>`).join('');
-  $('grid').innerHTML=gridHTML(s.cls);
+  $('views').innerHTML=`<button data-hm="0" aria-pressed="${!hm}">Couleurs de la range</button><button data-hm="1" aria-pressed="${hm}">Force des mains</button>`;
+  $('grid').innerHTML=gridHTML(s.cls,null,hm);
   const grey='<li><span class="sw" style="background:var(--off);box-shadow:inset 0 0 0 1px var(--line)"></span>';
   const leg=S.floor
     ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance), d'après la règle de la carte la plus faible</li><li><span class="sw" style="box-shadow:inset 0 0 0 2px var(--gold)"></span>Paires et as que la règle ne couvre pas : souvent jouables, à vérifier dans l'appli</li>${grey}Se coucher</li>`
@@ -322,9 +361,9 @@ function render(){
     <h2>${S.title} · ${P.name} (${P.id})</h2>
     <div class="big">${fmt(s.pct)} %</div>
     <p class="sub">des mains dans ce tableau${P.src?`, la source indique environ ${P.src} %`:''}${s.added?` · ${s.added} mains ajoutées ici`:''}</p>
-    <ul class="leg">${leg}</ul>
+    ${hm?`<p style="margin:0 0 6px;font-size:15px">Couleur = force de la main (victoires contre une main au hasard). Couleur pleine et encadrée = jouée ici, pâle = ${st==='100'?'non listée par la source':'pas jouée ici'}.</p>${tierLegend(S.floor)}<div style="height:14px"></div>`:`<ul class="leg">${leg}</ul>`}
     <div style="font-size:14px;color:var(--soft)">Ce que dit la source pour cette place</div>
-    <div class="tok">${P.r.replace('broadways','toutes les grosses cartes').split(',').map(t=>`<span>${t.trim()}</span>`).join('')}</div>
+    <div class="tok">${P.r.replace('broadways','toutes les grosses cartes').split(S.floor?/, (?=Assorties|Dépareillées|Relance)/:',').map(t=>`<span>${t.trim()}</span>`).join('')}</div>
     ${warn}`;
   $('minis').innerHTML=S.pos.map((p,k)=>{const m=state(st,k);let c='';for(let i=0;i<13;i++)for(let j=0;j<13;j++)c+=`<i class="${m.cls[lab(i,j)]||''}"></i>`;return `<button class="mini" data-p="${k}" aria-pressed="${k===pi}"><div class="g">${c}</div><b>${p.id} · ${p.name}</b><small>${fmt(m.pct)} % ici${p.src?` · ~${p.src} % source`:''}</small></button>`}).join('');
 }
@@ -369,41 +408,41 @@ function explain(sk,k,hand,inR,good){
   const n=BEHIND[P.id]??4;
   const prem=100*(1-Math.pow(1-34/1326,n));
   const freq=Math.round(1326/combos(hand));
-  const act=S.push?'pousser à tapis':'ouvrir';
-  const lead=inR
-    ?`Ta main gagne ${pc(eR)} du temps contre une main au hasard, et encore ${pc(eG)} contre une bonne main : assez fort pour ${act} depuis ${P.name.toLowerCase()}.`
-    :`Contre une bonne main, elle ne gagne que ${pc(eG)} du temps, et ${n} joueur${n>1?'s':''} peu${n>1?'vent':'t'} encore se réveiller derrière toi.`;
-  const flop=pair?['12 %','de toucher un brelan au flop (1 fois sur 8,5)']
-    :suited?['11 %','d\'avoir un tirage couleur au flop, et moins de 1 % une couleur faite']
-    :['32 %','de toucher au moins une paire avec tes cartes au flop (1 fois sur 3)'];
-  const tiles=[
-    [pc(eR),'de victoires contre une main au hasard'],
-    [pc(eG),'contre une bonne main (les 10 % meilleures : 77+, AJ, KQ…)'],
-    flop,
-    [pc(prem),n>1?`de chances qu'un des ${n} joueurs derrière toi ait AA, KK, QQ ou AK`:`de chances que la grosse blinde, seule derrière toi, ait AA, KK, QQ ou AK`]];
-  const why=[];
-  if(S.floor&&!suited&&P.ot){const hit=P.ot.split(',').map(t=>t.trim()).find(t=>expand(t).includes(hand));why.push(hit?`Depuis ${P.id} à ${S.name}, les dépareillées jouées sont « ${P.ot} » : ta main en fait partie.`:`Depuis ${P.id} à ${S.name}, les seules dépareillées jouées sont « ${P.ot} ». Ta main n'en fait pas partie.`)}
-  else if(S.floor){const f=suited?P.s:P.o;why.push(`Depuis ${P.id} à ${S.name}, les mains ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte est ${nm1(lo).toLowerCase()} : ${inR?'c\'est bon.':'c\'est trop bas.'}`)}
-  else{const toks=P.r.split(',').map(t=>t.trim());const hit=toks.find(t=>expand(t).includes(hand));const same=toks.filter(t=>pair?/^(.)\1/.test(t):t[0]===hi&&t[2]===hand[2]);
-    why.push(hit?`Depuis ${P.id} à ${S.name}, ta main fait partie de « ${hit} ».`:same.length?`Depuis ${P.id} à ${S.name}, la limite pour ce type de main est « ${same.join(', ')} ». Ta main est en dessous.`:`Depuis ${P.id} à ${S.name}, aucune main de ce type n'est poussée.`)}
-  if(!pair&&hi!=='A'&&!suited&&R.indexOf(hi)<=3&&R.indexOf(lo)>=5)why.push(`Une grosse carte avec une petite à côté est souvent dominée : si on te paie avec ${nm1(hi)}-${nm1(hi==='K'?'Q':'K')} par exemple, tu as la même grosse carte mais une seconde carte plus faible.`);
-  else if(!pair&&!suited)why.push('Dépareillée : pas de couleur possible, elle doit gagner avec des cartes hautes ou une paire.');
-  else if(suited)why.push('Assortie : la couleur possible lui ajoute quelques points de victoire, d\'où un seuil plus bas que pour les dépareillées.');
-  else why.push('Une paire est déjà une main faite : elle part devant contre toutes les mains non appariées plus basses.');
-  why.push(`Tu reçois cette main 1 fois sur ${freq} environ.`);
+  const t=tierOf(eR);
+  const word=inR?(S.push?'Tapis':'Ouvre'):'Couche-toi';
+  const vcol=inR?'#0b6b3a':'#b3261e';
+  const gcol=eG>=50?'#0b6b3a':eG>=40?'#5a9e3a':eG>=33?'#d98a00':'#b3261e';
+  const gtxt=eG>=50?'tu es favori même quand on te paie':eG>=40?'correct quand on te paie':eG>=33?'souvent derrière quand on te paie':'presque toujours derrière quand on te paie';
+  const pcol=prem>=15?'#b3261e':prem>=8?'#d98a00':'#0b6b3a';
+  const pos=Math.max(0,Math.min(100,(eR-30)/(86-30)*100));
+  let rule;
+  if(S.floor&&!suited&&P.ot){const hit=P.ot.split(',').map(x=>x.trim()).find(x=>expand(x).includes(hand));rule=hit?`Les dépareillées jouées ici : ${P.ot}. Ta main en fait partie.`:`Les dépareillées jouées ici : seulement ${P.ot}.`}
+  else if(S.floor){const f=suited?P.s:P.o;rule=`Ici, les ${suited?'assorties':'dépareillées'} se jouent à partir d'une petite carte ${nm1(f).toLowerCase()}. Ta petite carte : ${nm1(lo).toLowerCase()}, ${inR?'ça passe.':'trop bas.'}`}
+  else{const toks=P.r.split(',').map(x=>x.trim());const hit=toks.find(x=>expand(x).includes(hand));const same=toks.filter(x=>pair?/^(.)\1/.test(x):x[0]===hi&&x[2]===hand[2]);
+    rule=hit?`Ta main fait partie de « ${hit} » à cette place.`:same.length?`Ici, pour ce type de main, la limite est ${same.join(', ')}.`:`Ici, aucune main de ce type ne part à tapis.`}
+  let note;
+  if(pair)note='Paire servie : elle fait un brelan au flop 1 fois sur 8,5 (12 %).';
+  else if(suited)note='Assortie : tirage couleur au flop 11 % du temps, couleur faite moins de 1 %.';
+  else if(hi!=='A'&&R.indexOf(hi)<=3&&R.indexOf(lo)>=5)note=`Grosse carte + petite carte : souvent dominée. Si on te paie avec ${nm1(hi)}-${nm1(hi==='K'?'Q':'K')}, tu as la même grosse carte mais tu perds au kicker.`;
+  else note='Dépareillée : pas de couleur possible. Au flop, elle touche au moins une paire 1 fois sur 3 (32 %).';
   let calc;
-  if(S.push){const bb=+sk,be=Math.round(bb/(bb+2.5)*100);calc=`Tu mets ${bb} bb pour gagner les 2,5 bb déjà au milieu. Pour que ce soit rentable sans jamais être payé, il faudrait que tout le monde se couche ${be} % du temps. Le reste de la rentabilité vient de tes chances quand on te paie : ici ${pc(eG)} contre une bonne main.`}
-  else{calc=`Tu relances à 2,2 bb pour gagner les 2,5 bb déjà au milieu. Si tout le monde se couche plus de 47 % du temps, la relance rapporte même sans rien toucher. Quand on te paie, ce sont tes ${pc(eG)} contre une bonne main qui comptent.`}
+  if(S.push){const bb=+sk,be=Math.round(bb/(bb+2.5)*100);calc=`Tu risques ${bb} bb pour gagner les 2,5 bb du milieu. Rentable sans être payé seulement si tout le monde se couche ${be} % du temps. Le reste dépend de tes ${pc(eG)} quand on te paie.`}
+  else calc=`Tu risques 2,2 bb pour gagner les 2,5 bb du milieu. Rentable sans rien toucher si tout le monde se couche plus de 47 % du temps. Quand on te paie, tu gagnes ${pc(eG)} du temps contre une bonne main.`;
   const first=S.pos.find((p,j)=>['in','prem'].includes(state(sk,j).cls[hand]));
-  const where=first?`À ${S.name}, elle se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, elle ne se joue depuis aucune place.`;
-  return `<div class="whyc">
-    <h3 class="${good?'ok':'ko'}">${good?'Juste':'Raté'} : ${inR?(S.push?'tapis':'on ouvre'):'on se couche'} avec ${handName(hand).toLowerCase().replace(/^paire/,'une paire').replace(/^(?!une)/,'')}</h3>
-    <p class="lead">${lead}</p>
-    <div class="nums">${tiles.map(([b,t])=>`<div class="num"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
-    <h4>Pourquoi</h4><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>
-    <h4>Le calcul de rentabilité</h4><p class="calc">${calc}</p>
-    <p class="hyp">${where} Pot de départ : petite blinde 0,5 + grosse blinde 1 + ante de grosse blinde 1 = 2,5 bb. Pourcentages calculés par simulation (30 000 donnes par main).</p>
-  </div>`;
+  const where=first?`À ${S.name}, cette main se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, cette main ne se joue depuis aucune place.`;
+  return `<div class="verdict" style="background:${vcol}"><small>${good?'Juste':'Raté'}</small><strong>${word}</strong><span>${handName(hand)} · ${P.name.toLowerCase()} · ${S.name}</span></div>
+  <div class="gauge"><div class="lbl"><b style="color:${t[3]?t[2]:'var(--ink)'}">${t[1]}</b><span>gagne ${pc(eR)} contre une main au hasard</span></div>
+    <div class="gbar">${TIERS.slice().reverse().map((x,i,arr)=>`<i style="background:${x[2]};flex:${(i<arr.length-1?arr[i+1][0]:86)-Math.max(x[0],30)}"></i>`).join('')}<em style="left:${pos}%"></em></div>
+    <div class="gends"><span>très faible</span><span>premium</span></div></div>
+  <div class="key">
+    <div class="kc" style="border-color:${gcol};background:color-mix(in srgb,${gcol} 12%,transparent)"><b style="color:${gcol}">${pc(eG)}</b><span>de victoires contre une bonne main : ${gtxt}</span></div>
+    <div class="kc" style="border-color:${pcol};background:color-mix(in srgb,${pcol} 12%,transparent)"><b style="color:${pcol}">${pc(prem)}</b><span>de risque qu'${n>1?`un des ${n} joueurs`:'un joueur'} derrière ait AA, KK, QQ ou AK</span></div>
+  </div>
+  <p class="rule">${rule}</p>
+  <details class="more"><summary>Plus de détails</summary>
+    <p>${note}</p><p><b>Rentabilité :</b> ${calc}</p><p>${where} Tu reçois cette main 1 fois sur ${freq}.</p>
+    <p class="hyp">Pot de départ : petite blinde 0,5 + grosse blinde 1 + ante de grosse blinde 1 = 2,5 bb. « Bonne main » = les 10 % meilleures (77+, AJ+, KQ). Pourcentages calculés par simulation, 30 000 donnes par main.</p>
+  </details>`;
 }
 function answer(play){
   if(!cur||cur.done)return;cur.done=true;
@@ -412,11 +451,11 @@ function answer(play){
   q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[q.stack].pos[cur.k].id} ${D[q.stack].name}`,...q.miss].slice(0,12)}
   save();
   const verb=D[q.stack].push?'tapis':'ouverture';
-  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(D[q.stack].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} L'explication est à droite.`;
+  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(D[q.stack].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
   $('qwhy').innerHTML=explain(q.stack,cur.k,cur.hand,inR,good);$('qwhy').hidden=false;
   $('qyes').disabled=$('qno').disabled=true;
-  $('qgridlab').textContent=`${D[q.stack].pos[cur.k].name} · ${D[q.stack].name} : ta main est entourée`;
-  $('qgrid').innerHTML=gridHTML(cur.s.cls,cur.hand);
+  $('qgridlab').innerHTML=`<b>Toutes les mains, ${D[q.stack].pos[cur.k].name.toLowerCase()} à ${D[q.stack].name}</b><br>Couleur = force. Couleur pleine et encadrée = jouée ici, pâle = pas jouée. Ta main est entourée.${tierLegend(D[q.stack].floor)}`;
+  $('qgrid').innerHTML=gridHTML(cur.s.cls,cur.hand,true);
   $('qgridwrap').hidden=false;$('qintro').hidden=true;
   stats();
   $('qnextwrap').hidden=false;$('qnext').focus();
@@ -441,6 +480,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
   else if(b.dataset.s){st=b.dataset.s;pi=0;render()}
+  else if(b.dataset.hm!==undefined){hm=b.dataset.hm==='1';render()}
   else if(b.dataset.p!==undefined){pi=+b.dataset.p;render()}
   else if(b.dataset.qs){q.stack=b.dataset.qs;q.pos='all';save();qctrls();deal()}
   else if(b.dataset.qp!==undefined){q.pos=b.dataset.qp;save();qctrls();deal()}
