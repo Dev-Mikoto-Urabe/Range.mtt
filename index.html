@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.1.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='1.2.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -102,7 +102,7 @@ footer a{color:inherit}
 .bar{width:200px;height:4px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#fff}
 .auto{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;cursor:pointer}
-.auto input{width:18px;height:18px}
+.auto select{font-family:inherit;font-size:15px;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#0a5a31;color:#fff}
 .upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
 .upd button{font-family:inherit;font-weight:700;font-size:14px;min-height:36px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
 .upd button:hover{background:rgba(255,255,255,.12)}
@@ -186,7 +186,8 @@ footer a{color:inherit}
 </div>
 <div class="fb" id="qfb"></div>
 <div class="next" id="qnextwrap" hidden><button class="btn nextb" id="qnext">Main suivante</button><div class="bar"><i id="qbar"></i></div></div>
-<label class="auto"><input type="checkbox" id="qauto"> Main suivante automatique</label>
+<label class="auto">Main suivante <select id="qdelay"><option value="0">quand je clique</option><option value="5">après 5 s</option><option value="10">après 10 s</option><option value="20">après 20 s</option><option value="30">après 30 s</option></select></label>
+<div class="keys">Le délai est doublé quand tu t'es trompé, pour te laisser lire l'explication.</div>
 <div class="keys" id="qkeys">Touche O pour jouer, C pour se coucher, Entrée pour la main suivante</div>
 </div>
 </section>
@@ -304,7 +305,7 @@ function render(){
 /* entraînement */
 const SUITS=[['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
 const QS=['40','20'];
-let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],auto:true},cur=null,timer=null;
+let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null;
 try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
 if(!QS.includes(q.stack))q.stack='40';
 const save=()=>{try{localStorage.setItem('rangesmtt',JSON.stringify(q))}catch(e){}};
@@ -375,8 +376,9 @@ function answer(play){
   $('qgridwrap').hidden=false;$('qintro').hidden=true;
   stats();
   $('qnextwrap').hidden=false;$('qnext').focus();
-  if(q.auto){const ms=good?3000:9000;const b=$('qbar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width='100%';timer=setTimeout(deal,ms)}
-  $('qbar').parentNode.hidden=!q.auto;
+  const dl=+q.delay||0;
+  if(dl){const ms=dl*1000*(good?1:2);const b=$('qbar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width='100%';timer=setTimeout(deal,ms)}
+  $('qbar').parentNode.hidden=!dl;
 }
 function stats(){
   $('sOk').textContent=q.ok;$('sTot').textContent=q.tot;
@@ -410,8 +412,10 @@ document.addEventListener('keydown',e=>{
   else if(k==='c')answer(false);
   else if((k==='enter'||k===' ')&&cur&&cur.done){e.preventDefault();deal()}
 });
-$('qauto').checked=q.auto!==false;
-$('qauto').addEventListener('change',e=>{q.auto=e.target.checked;save();if(!q.auto)clearTimeout(timer)});
+if(q.auto===false){q.delay=0;delete q.auto}
+if(q.delay===undefined)q.delay=10;
+$('qdelay').value=String(q.delay);
+$('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
 render();
 }
 {
