@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='2.2.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.3.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -216,6 +216,63 @@ details.more p{margin:8px 0}
 .tlg .p{background:#06301a;border-color:#3f6b50}.tlg .m{background:#f2c230;border-color:#fff}.tlg .b{background:#2f8f58}
 .felt .tlg{color:#fff}
 #v-tab .tlg{color:var(--soft)}
+
+/* table d'entraînement */
+.room{background:radial-gradient(ellipse at 50% 20%,#17372a,#0a1812 80%)!important;padding:clamp(14px,2.4vw,28px)!important}
+.room .posn{font-size:clamp(20px,2.6vw,28px);margin-bottom:12px}
+.pt{position:relative;width:100%;max-width:760px;margin:0 auto 10px;aspect-ratio:4/3.35;container-type:inline-size}
+.pt-oval{position:absolute;left:1%;right:1%;top:1%;bottom:15%;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#26a35f 0%,#13783f 45%,#0a4b29 100%);border:clamp(8px,1.8cqw,16px) solid transparent;background-clip:padding-box;box-shadow:0 0 0 clamp(8px,1.8cqw,16px) #5a3418,0 0 0 clamp(10px,2cqw,18px) #2d1809,0 14px 30px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.45)}
+.pt-oval::before{content:"";position:absolute;inset:-clamp(8px,1.8cqw,16px);border-radius:50%;background:linear-gradient(160deg,#9a6532,#5a3418 45%,#3a210e);z-index:-1}
+.pt-line{position:absolute;inset:7%;border:2px solid rgba(242,194,48,.35);border-radius:50%}
+.pt-mid{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);text-align:center;color:#fff;width:46%}
+.pot{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.potc{display:flex}
+.potc i{width:clamp(14px,3cqw,22px);height:clamp(14px,3cqw,22px);border-radius:50%;border:3px dashed rgba(255,255,255,.85);margin-left:-6px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.potc i:nth-child(1){background:#c62828}.potc i:nth-child(2){background:#1e5bb8}.potc i:nth-child(3){background:#222}
+.pot b{font-size:clamp(16px,3.4cqw,26px);line-height:1.1}
+.pot small,.pt-mid .eff{font-size:clamp(10px,1.7cqw,13px);opacity:.85;line-height:1.3}
+.pt-mid .eff{display:block;margin-top:4px;font-weight:700}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+.seat .av{width:clamp(34px,8.4cqw,62px);height:clamp(34px,8.4cqw,62px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(9px,2cqw,15px);color:#fff;background:radial-gradient(circle at 35% 30%,#3d5a4b,#17261f);border:2px solid #86a897;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.seat .stk{font-size:clamp(9px,1.7cqw,12px);font-weight:700;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.seat.fold{opacity:.5}
+.seat.fold .av{filter:grayscale(1)}
+.seat.fold .stk{background:transparent;color:#cfe0d6}
+.seat.me .av{width:clamp(44px,10.5cqw,76px);height:clamp(44px,10.5cqw,76px);background:radial-gradient(circle at 35% 30%,#ffe08a,#e0a812);color:#111;border:3px solid #fff;box-shadow:0 0 0 4px rgba(242,194,48,.45),0 4px 10px rgba(0,0,0,.6);font-size:clamp(12px,2.6cqw,20px)}
+.seat .you{font-size:clamp(9px,1.7cqw,12px);font-weight:800;color:#111;background:#f2c230;border-radius:999px;padding:1px 8px}
+.bk{display:flex;gap:2px;margin-top:2px}
+.bk i{width:clamp(9px,1.9cqw,14px);height:clamp(13px,2.7cqw,20px);border-radius:3px;background:repeating-linear-gradient(45deg,#8e1b1b 0 3px,#b32626 3px 6px);border:1.5px solid #fff}
+.bk i:nth-child(2){transform:rotate(8deg) translateX(-3px)}
+.chipm{position:absolute;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;gap:3px;font-size:clamp(9px,1.8cqw,13px);font-weight:800;color:#fff}
+.chipm i{width:clamp(12px,2.4cqw,18px);height:clamp(12px,2.4cqw,18px);border-radius:50%;border:3px dashed #fff;background:#1e5bb8;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.chipm.sb i{background:#2e8b47}
+.chipm .tx{background:rgba(0,0,0,.55);border-radius:999px;padding:0 6px}
+.dbtn{position:absolute;transform:translate(-50%,-50%);z-index:3;width:clamp(16px,3.2cqw,24px);height:clamp(16px,3.2cqw,24px);border-radius:50%;background:#fff;color:#111;font-weight:800;font-size:clamp(9px,1.9cqw,13px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 3px rgba(0,0,0,.5);border:2px solid #d8d8d8}
+#qpt .cards{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);margin:0;gap:clamp(6px,1.4cqw,12px);z-index:3}
+#qpt .card{width:clamp(50px,11.5cqw,86px);box-shadow:0 5px 10px rgba(0,0,0,.55)}
+#qpt .card .r{font-size:clamp(22px,5.2cqw,38px)}
+#qpt .card .s{font-size:clamp(18px,4.2cqw,30px)}
+.pt-act{position:absolute;left:0;right:0;bottom:0;height:12%;display:flex;justify-content:center;align-items:center;gap:clamp(10px,3cqw,24px)}
+.pt-act button{font-family:inherit;font-weight:800;font-size:clamp(15px,2.8cqw,20px);min-height:44px;min-width:clamp(120px,24cqw,190px);border-radius:12px;border:0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.pt-act .yes{background:#fff;color:#08502b}
+.pt-act .no{background:#3a4a42;color:#fff}
+.pt-act button:disabled{opacity:.45;cursor:default}
+.room .tlg{margin-top:2px}
+.cgrp{font-size:19px;margin:22px 0 10px;font-weight:800}.cgrp small{font-size:13px;font-weight:700;color:var(--soft);background:var(--off);border-radius:999px;padding:1px 9px;margin-left:6px}
+.src h2{margin-top:6px}.src h3{font-size:19px;margin:28px 0 8px;font-weight:800}
+.src table{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.src th,.src td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+.src th:first-child,.src td:first-child{text-align:left}
+.src thead th{background:var(--off);font-weight:800}
+.src tr.me td{background:color-mix(in srgb,var(--gold) 24%,var(--bg));font-weight:800}
+.src tr.rg td{background:var(--off);font-weight:700}
+#srchands td{text-align:left;font-size:14px}
+.sfor{display:grid;gap:10px}.sf{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.sf b{font-size:16px}.sf p{margin:4px 0 0;font-size:15px}
+.tmr{height:8px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:16px;overflow:hidden}.tmr i{display:block;height:100%;width:100%;background:var(--gold);border-radius:4px}
+.pt-timer{position:absolute;left:22%;right:22%;bottom:13.2%;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden;z-index:4}.pt-timer i{display:block;height:100%;width:100%;background:#f2c230;border-radius:4px}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none}
+@media(max-width:600px){.tabs button{padding:0 9px;font-size:13px}.pt{aspect-ratio:1/1.05}.pt-oval{bottom:17%}.pt-timer{bottom:14.4%}#qpt .card{width:44px!important}#qpt .cards{top:52%!important}.pt-mid{top:27%!important}}
+@container (max-width:520px){.pt-mid .pot small,.pt-mid .eff{display:none}.pt-mid{top:30%}#qpt .cards{top:60%}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -229,6 +286,7 @@ details.more p{margin:8px 0}
 <button role="tab" data-v="tab" aria-selected="true">Tableau</button>
 <button role="tab" data-v="quiz" aria-selected="false">Entraînement</button>
 <button role="tab" data-v="odds" aria-selected="false">Cotes et equity</button>
+<button role="tab" data-v="src" aria-selected="false">Sources</button>
 </div>
 </div></header>
 
@@ -288,16 +346,20 @@ details.more p{margin:8px 0}
 <div class="seg" id="qtsel"></div>
 <div class="seg" id="qstacks"></div>
 <div class="seg" id="qposs"></div>
+<div class="seg" id="qlim"></div>
 </div>
-<div class="felt">
-<div class="tbl" id="qtable"></div>
+<div class="felt room">
 <div class="pos">Tout le monde s'est couché avant toi. Tu es</div>
 <div class="posn" id="qpos"></div>
+<div class="pt" id="qpt">
+<div class="pt-oval"><div class="pt-line"></div></div>
+<div id="qseats"></div>
+<div class="pt-mid" id="qcenter"></div>
 <div class="cards" id="qcards"></div>
-<div class="ans">
-<button class="yes" id="qyes"></button>
-<button class="no" id="qno">Se coucher</button>
+<div class="pt-timer" id="qtimer" hidden><i></i></div>
+<div class="pt-act"><button class="no" id="qno">Se coucher</button><button class="yes" id="qyes"></button></div>
 </div>
+<div class="tbl" id="qtable"></div>
 <div class="fb" id="qfb"></div>
 <div class="next" id="qnextwrap" hidden><button class="btn nextb" id="qnext">Main suivante</button><div class="bar"><i id="qbar"></i></div></div>
 <label class="auto">Main suivante <select id="qdelay"><option value="0">quand je clique</option><option value="5">après 5 s</option><option value="10">après 10 s</option><option value="20">après 20 s</option><option value="30">après 30 s</option></select></label>
@@ -331,7 +393,7 @@ details.more p{margin:8px 0}
 
 <div id="v-odds" hidden>
 <main class="band"><div class="inner">
-<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="calc" aria-pressed="false">Calculateur</button><button data-os="ex" aria-pressed="false">Exercices</button><button data-os="cs" aria-pressed="false">Études de cas</button></div>
+<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="calc" aria-pressed="false">Calculateur</button><button data-os="ex" aria-pressed="false">Exercices et études de cas</button></div>
 
 <section id="o-th">
 <div class="seg chnav" id="chnav"></div>
@@ -357,34 +419,38 @@ details.more p{margin:8px 0}
 </section>
 
 <section id="o-ex" hidden>
+<div class="seg" id="otypes" style="margin-bottom:14px"></div>
+<div id="oq-mode">
 <div class="main">
 <div>
-<div class="seg" id="otypes" style="margin-bottom:14px"></div>
+<div class="seg" id="olim" style="margin-bottom:12px"></div>
 <div class="felt" style="text-align:left">
 <div class="pos" id="okind"></div>
 <div id="ocards" class="ocards" hidden></div>
 <div class="posn" id="oq" style="font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:6px 0 18px"></div>
 <div class="ans" id="oans" style="justify-content:flex-start"></div>
+<div class="tmr" hidden><i id="otbar"></i></div>
+<p class="read" style="margin:14px 0 0;color:#cfe0d6;font-size:14px">Touches 1, 2, 3, 4 pour répondre.</p>
 </div>
 <div id="ofb" class="panel fb2" style="margin-top:14px" hidden></div>
 <p><button class="btn" id="onext" hidden>Question suivante</button></p>
 </div>
 <aside class="panel">
-<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <div class="stat"><b id="oOk">0</b><span>justes</span></div>
 <div class="stat"><b id="oTot">0</b><span>questions</span></div>
 <div class="stat"><b id="oPct">0 %</b><span>réussite</span></div>
+<div class="stat"><b id="oAvg">—</b><span>temps moyen</span></div>
 </div>
 <h2 style="font-size:18px">Ta réussite par type</h2>
 <ul class="by" id="oby"></ul>
-<p class="read">Vise 80 % et plus sur chaque type avant de passer aux études de cas.</p>
+<p class="read">Vise 80 % et plus sur chaque type, puis passe aux « Études de cas » dans la rangée du haut.</p>
 <p><button class="btn" id="oreset">Remettre les scores à zéro</button></p>
 </aside>
 </div>
-</section>
-
-<section id="o-cs" hidden>
-<div id="cslist" class="cases"></div>
+</div>
+<div id="cs-mode" hidden>
+<div id="cslist"></div>
 <div id="csrun" hidden>
 <p><button class="btn" id="csback">← Toutes les études de cas</button></p>
 <div class="main">
@@ -409,10 +475,30 @@ details.more p{margin:8px 0}
 </aside>
 </div>
 </div>
+
+</div>
 </section>
+
+
 </div></main>
 </div>
-
+<div id="v-src" hidden>
+<main class="band"><div class="inner src">
+<h2>Les sources, comparées : ranges à 6 joueurs</h2>
+<p class="read" style="margin-top:0">J'ai relevé tout ce que j'ai trouvé en ligne sur les ranges d'ouverture à 6 joueurs en tournoi : sites de ranges, guides, forums français et anglais. Chaque ligne est un pourcentage de mains ouvertes (sur les 1 326 combinaisons de départ). Choisis ton tapis.</p>
+<div class="seg" id="srcsk" style="margin:14px 0"></div>
+<div class="scroll"><table id="srctbl"></table></div>
+<div id="srcnote" class="tip"></div>
+<h3>Limites de mains à 100 bb, place par place</h3>
+<p class="read" style="margin-top:0">Les ranges, mot pour mot, telles que les sources les écrivent. « + » signifie cette main et toutes les plus fortes du même groupe.</p>
+<div class="scroll"><table id="srchands"></table></div>
+<h3>Forums et guides : ce qui s'y dit</h3>
+<div id="srcforum" class="sfor"></div>
+<h3>Ce qu'il faut en retenir</h3>
+<div id="srcsum" class="th"></div>
+<p class="read">Limites : aucune source gratuite ne publie de solveur 6-max en tournoi pour chaque tapis ; les solveurs de tournoi (GTO Wizard, HRC) sont payants. Plusieurs pages ne montrent leurs ranges que sous forme d'images illisibles : je n'ai relevé que les chiffres écrits. Les chiffres des tables à 8 joueurs sont donnés pour les places qui ont le même nombre de joueurs derrière elles qu'à 6.</p>
+</div></main>
+</div>
 <footer class="band"><div class="inner">
 Source : Preflop Wizard, « MTT Preflop Strategy », mis à jour en septembre 2026 (preflopwizard.app/blog/mtt-preflop-strategy). Valeurs approximatives, à vérifier avec l'appli ou un second tableau. Les pourcentages « dans ce tableau » sont calculés sur les 1 326 combinaisons de départ.
 </div></footer>
@@ -465,9 +551,6 @@ const D9={
     {id:'SB',name:'Petite blinde',src:40,r:'22+, A2s+, A5o+, K5s+, K9o+, Q9s+, QTo+'}]}
 };
 let D=D9;
-D['15']={name:'15 bb',title:'Tapis ou coucher à 15 bb',push:true,pos:[
-    {id:'BTN',name:'Bouton',src:null,r:'22+, A2s+, A2o+, K2s+, K7o+, Q8s+, Q9o+, J8s+, J9o+, T8s+'},
-    {id:'SB',name:'Petite blinde',src:null,r:'22+, A2s+, A7o+, K5s+, K9o+, Q9s+, QTo+, J9s+'}]};
 D['10']={name:'10 bb',title:'Tapis ou coucher à 10 bb',push:true,prem:['AA','KK','QQ'],pos:[
     {id:'UTG',name:'Début de table',src:13,r:'AA, KK, QQ, JJ-44, A2s+, A9o+, KTs+, KQo'},
     {id:'BTN',name:'Bouton',src:34,r:'AA, KK, QQ, JJ-22, A2s+, A3o+, K5s+, K8o+, Q9s+'},
@@ -482,15 +565,15 @@ const RC={
  'SB':{a:'22+, A2s+, K2s+, Q2s+, J3s+, T5s+, 96s+, 85s+, 75s+, 64s+, 53s+, A4o+, K7o+, Q9o+, J9o+, T8o+, 98o',h:'A3o, Q8o, J8o',p:46.4}};
 const rcSet=(id,k)=>new Set(RC[id]?RC[id][k].split(',').flatMap(expand):[]);
 for(const P of D['100'].pos)P.r=[P.src?`Preflop Wizard (MTT) : ~${P.src} %`:'Preflop Wizard : pas de chiffre pour cette place',`Solveur 9 joueurs (RangeConverter) : ${String(RC[P.id].p).replace('.',',')} %`].join(' | ');
-const NASH={"20":[{"id":"UTG","name":"Début de table","w":{"44":0.09,"55":0.18,"66":0.35,"77":0.8,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":0.83,"A9s":0.18,"A8s":0.11,"A7s":0.07,"A6s":0.05,"A5s":0.05,"AKo":1,"KK":1,"KQs":0.22,"KJs":0.07,"AQo":1,"KQo":0.06,"QQ":1,"AJo":0.72,"JJ":1,"ATo":0.23,"TT":1,"A9o":0.1,"A8o":0.06},"r":"Preflop Wizard : ~12 %"},{"id":"UTG+1","name":"Début de table +1","w":{"44":0.1,"55":0.24,"66":0.53,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":0.23,"A8s":0.13,"A7s":0.09,"A6s":0.06,"A5s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":0.09,"KTs":0.05,"AQo":1,"KQo":0.07,"QQ":1,"AJo":1,"JJ":1,"ATo":0.3,"TT":1,"A9o":0.12,"A8o":0.07},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"33":0.07,"44":0.23,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":0.36,"A7s":0.15,"A6s":0.09,"A5s":0.1,"A4s":0.07,"A3s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":0.73,"AQo":1,"KQo":0.41,"QQ":1,"QJs":0.64,"QTs":0.36,"AJo":1,"KJo":0.05,"JJ":1,"JTs":0.25,"ATo":1,"TT":1,"A9o":0.2,"A8o":0.1,"A7o":0.06},"r":"Preflop Wizard : ~16 %"},{"id":"HJ","name":"Hijack","w":{"33":0.58,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.19,"A5s":0.43,"A4s":0.12,"A3s":0.09,"A2s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.47,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.78,"Q9s":0.22,"AJo":1,"KJo":0.44,"JJ":1,"JTs":0.71,"J9s":0.15,"ATo":1,"TT":1,"T9s":0.2,"A9o":0.5,"A8o":0.18,"A7o":0.09,"A6o":0.05,"A5o":0.05},"r":"Preflop Wizard : ~22 %"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.96,"K8s":0.46,"K7s":0.39,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.72,"Q8s":0.19,"AJo":1,"KJo":1,"QJo":0.69,"JJ":1,"JTs":0.91,"J9s":0.7,"J8s":0.36,"ATo":1,"KTo":0.8,"QTo":0.49,"JTo":0.45,"TT":1,"T9s":0.72,"T8s":0.45,"A9o":1,"98s":0.45,"A8o":1,"A7o":0.33,"A6o":0.12,"A5o":0.12,"A4o":0.06},"r":"Preflop Wizard : ~32 % | PokerExplore : ~14,5 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":0.96,"K6s":0.86,"K5s":0.58,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.83,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.92,"J8s":0.82,"ATo":1,"KTo":1,"QTo":0.91,"JTo":0.85,"TT":1,"T9s":0.92,"T8s":0.84,"T7s":0.56,"A9o":1,"K9o":0.06,"T9o":0.48,"98s":0.85,"97s":0.7,"A8o":1,"87s":0.78,"86s":0.39,"A7o":1,"76s":0.65,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~50 % | PokerExplore : ~21,9 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":0.97,"J5s":0.96,"J4s":0.93,"J3s":0.16,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":0.96,"T5s":0.77,"T4s":0.05,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":0.99,"96s":0.97,"95s":0.92,"A8o":1,"K8o":1,"Q8o":1,"J8o":0.96,"T8o":0.95,"98o":0.95,"87s":0.99,"86s":0.97,"85s":0.94,"A7o":1,"K7o":1,"97o":0.18,"87o":0.92,"76s":0.98,"75s":0.96,"74s":0.89,"A6o":1,"K6o":1,"76o":0.29,"65s":0.97,"64s":0.94,"A5o":1,"K5o":1,"54s":0.96,"53s":0.77,"A4o":1,"K4o":1,"A3o":1,"K3o":1,"A2o":1,"K2o":0.45},"r":"Preflop Wizard : ~40 % | PokerExplore : ~39,1 %"}],"15":[{"id":"UTG","name":"Début de table","w":{"33":0.09,"44":0.22,"55":0.62,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":0.5,"A8s":0.25,"A7s":0.15,"A6s":0.1,"A5s":0.1,"A4s":0.08,"A3s":0.07,"A2s":0.05,"AKo":1,"KK":1,"KQs":1,"KJs":0.22,"KTs":0.09,"AQo":1,"KQo":0.13,"QQ":1,"QJs":0.05,"AJo":1,"KJo":0.06,"JJ":1,"ATo":0.62,"TT":1,"A9o":0.2,"A8o":0.12,"A7o":0.07},"r":"PokerExplore : ~3,5 %"},{"id":"UTG+1","name":"Début de table +1","w":{"33":0.11,"44":0.31,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":0.35,"A7s":0.19,"A6s":0.12,"A5s":0.13,"A4s":0.09,"A3s":0.08,"A2s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":0.28,"AQo":1,"KQo":0.17,"QQ":1,"QJs":0.06,"AJo":1,"KJo":0.07,"JJ":1,"ATo":1,"TT":1,"A9o":0.26,"A8o":0.14,"A7o":0.09,"A6o":0.05,"A5o":0.05},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"22":0.08,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.37,"A5s":1,"A4s":0.21,"A3s":0.15,"A2s":0.1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.3,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.76,"AJo":1,"KJo":0.31,"JJ":1,"JTs":0.69,"ATo":1,"KTo":0.07,"TT":1,"A9o":1,"A8o":0.31,"A7o":0.15,"A6o":0.08,"A5o":0.08,"A4o":0.06},"r":"Pas de chiffre publié pour cette place"},{"id":"HJ","name":"Hijack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":0.26,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.82,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.51,"AJo":1,"KJo":1,"QJo":0.42,"JJ":1,"JTs":0.89,"J9s":0.51,"ATo":1,"KTo":0.45,"TT":1,"T9s":0.57,"A9o":1,"A8o":1,"A7o":0.39,"A6o":0.15,"A5o":0.15,"A4o":0.09,"A3o":0.07},"r":"Pas de chiffre publié pour cette place"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.72,"K7s":0.51,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.87,"Q8s":0.36,"AJo":1,"KJo":1,"QJo":0.88,"JJ":1,"JTs":1,"J9s":0.83,"J8s":0.55,"ATo":1,"KTo":1,"QTo":0.69,"JTo":0.66,"TT":1,"T9s":0.85,"T8s":0.65,"A9o":1,"K9o":0.05,"98s":0.69,"A8o":1,"87s":0.36,"A7o":1,"A6o":1,"A5o":1,"A4o":1,"A3o":0.34,"A2o":0.12},"r":"PokerExplore : ~19,5 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":0.74,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":0.71,"Q6s":0.5,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":0.9,"J7s":0.71,"ATo":1,"KTo":1,"QTo":1,"JTo":0.97,"TT":1,"T9s":0.98,"T8s":0.91,"T7s":0.78,"A9o":1,"K9o":1,"J9o":0.29,"T9o":0.7,"98s":0.91,"97s":0.84,"96s":0.53,"A8o":1,"K8o":0.07,"87s":0.87,"86s":0.71,"A7o":1,"76s":0.81,"A6o":1,"65s":0.64,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"PokerExplore : ~32,4 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":1,"J5s":1,"J4s":1,"J3s":0.97,"J2s":0.92,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":1,"T5s":0.95,"T4s":0.93,"T3s":0.11,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":1,"96s":1,"95s":0.95,"A8o":1,"K8o":1,"Q8o":1,"J8o":1,"T8o":1,"98o":0.99,"87s":1,"86s":1,"85s":0.96,"84s":0.88,"A7o":1,"K7o":1,"Q7o":1,"J7o":0.62,"T7o":0.92,"97o":0.93,"87o":0.95,"76s":1,"75s":0.98,"74s":0.93,"A6o":1,"K6o":1,"Q6o":1,"76o":0.92,"65s":0.99,"64s":0.96,"63s":0.84,"A5o":1,"K5o":1,"Q5o":1,"54s":0.98,"53s":0.92,"A4o":1,"K4o":1,"43s":0.88,"A3o":1,"K3o":1,"A2o":1,"K2o":1},"r":"PokerExplore : ~46,0 %"}],"10":[{"id":"UTG","name":"Début de table","w":{"22":0.3,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.61,"A5s":0.68,"A4s":0.43,"A3s":0.32,"A2s":0.22,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.14,"K8s":0.07,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.15,"AJo":1,"KJo":0.26,"QJo":0.06,"JJ":1,"JTs":0.07,"ATo":1,"KTo":0.14,"TT":1,"A9o":1,"K9o":0.06,"A8o":0.65,"A7o":0.35,"A6o":0.2,"A5o":0.19,"A4o":0.13,"A3o":0.1,"A2o":0.08},"r":"Preflop Wizard : ~13 % | PokerExplore : ~5,3 %"},{"id":"UTG+1","name":"Début de table +1","w":{"22":0.49,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":0.72,"A3s":0.47,"A2s":0.3,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.17,"K8s":0.08,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.65,"AJo":1,"KJo":0.35,"QJo":0.07,"JJ":1,"JTs":0.5,"ATo":1,"KTo":0.16,"TT":1,"A9o":1,"K9o":0.07,"A8o":1,"A7o":0.47,"A6o":0.24,"A5o":0.23,"A4o":0.15,"A3o":0.12,"A2o":0.09},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.12,"K7s":0.09,"K6s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.08,"AJo":1,"KJo":1,"QJo":0.11,"JJ":1,"JTs":1,"J9s":0.25,"ATo":1,"KTo":0.43,"QTo":0.06,"TT":1,"T9s":0.49,"A9o":1,"K9o":0.09,"A8o":1,"A7o":1,"A6o":1,"A5o":1,"A4o":0.41,"A3o":0.26,"A2o":0.16},"r":"Pas de chiffre publié pour cette place"},{"id":"HJ","name":"Hijack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.29,"K7s":0.17,"K6s":0.1,"K5s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.8,"ATo":1,"KTo":1,"QTo":0.09,"JTo":0.11,"TT":1,"T9s":0.83,"T8s":0.31,"A9o":1,"K9o":0.14,"98s":0.47,"A8o":1,"K8o":0.06,"A7o":1,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":0.86},"r":"Pas de chiffre publié pour cette place"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":0.12,"K3s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":0.75,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":0.8,"A9o":1,"K9o":1,"98s":0.83,"97s":0.52,"A8o":1,"K8o":0.13,"87s":0.72,"A7o":1,"K7o":0.07,"76s":0.4,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"PokerExplore : ~27,6 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":0.91,"Q4s":0.5,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":0.88,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":0.87,"T6s":0.54,"A9o":1,"K9o":1,"Q9o":1,"J9o":0.91,"T9o":0.86,"98s":0.97,"97s":0.89,"96s":0.73,"A8o":1,"K8o":1,"Q8o":0.05,"87s":0.91,"86s":0.81,"A7o":1,"K7o":1,"76s":0.87,"75s":0.6,"A6o":1,"K6o":1,"65s":0.81,"A5o":1,"K5o":1,"54s":0.6,"A4o":1,"K4o":0.09,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~34 % | PokerExplore : ~45,4 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":1,"J5s":1,"J4s":1,"J3s":1,"J2s":1,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":1,"T5s":1,"T4s":1,"T3s":1,"T2s":1,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":1,"96s":1,"95s":1,"94s":0.92,"93s":0.83,"A8o":1,"K8o":1,"Q8o":1,"J8o":1,"T8o":1,"98o":1,"87s":1,"86s":1,"85s":1,"84s":0.94,"A7o":1,"K7o":1,"Q7o":1,"J7o":1,"T7o":1,"97o":1,"87o":1,"76s":1,"75s":1,"74s":0.96,"A6o":1,"K6o":1,"Q6o":1,"J6o":1,"T6o":1,"96o":0.89,"86o":0.91,"76o":0.95,"65s":1,"64s":0.99,"63s":0.89,"A5o":1,"K5o":1,"Q5o":1,"J5o":1,"65o":0.89,"54s":1,"53s":0.95,"A4o":1,"K4o":1,"Q4o":1,"J4o":1,"43s":0.92,"A3o":1,"K3o":1,"Q3o":1,"A2o":1,"K2o":1,"Q2o":1},"r":"Preflop Wizard : ~26 % | PokerExplore : ~58,1 %"}]};
-for(const sk of ['20','15','10'])D[sk]={name:sk+' bb',title:`Tapis ou coucher à ${sk} bb`,push:true,nash:true,pos:NASH[sk]};
+const NASH={"20":[{"id":"UTG","name":"Début de table","w":{"44":0.09,"55":0.18,"66":0.35,"77":0.8,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":0.83,"A9s":0.18,"A8s":0.11,"A7s":0.07,"A6s":0.05,"A5s":0.05,"AKo":1,"KK":1,"KQs":0.22,"KJs":0.07,"AQo":1,"KQo":0.06,"QQ":1,"AJo":0.72,"JJ":1,"ATo":0.23,"TT":1,"A9o":0.1,"A8o":0.06},"r":"Preflop Wizard : ~12 %"},{"id":"UTG+1","name":"Début de table +1","w":{"44":0.1,"55":0.24,"66":0.53,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":0.23,"A8s":0.13,"A7s":0.09,"A6s":0.06,"A5s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":0.09,"KTs":0.05,"AQo":1,"KQo":0.07,"QQ":1,"AJo":1,"JJ":1,"ATo":0.3,"TT":1,"A9o":0.12,"A8o":0.07},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"33":0.07,"44":0.23,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":0.36,"A7s":0.15,"A6s":0.09,"A5s":0.1,"A4s":0.07,"A3s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":0.73,"AQo":1,"KQo":0.41,"QQ":1,"QJs":0.64,"QTs":0.36,"AJo":1,"KJo":0.05,"JJ":1,"JTs":0.25,"ATo":1,"TT":1,"A9o":0.2,"A8o":0.1,"A7o":0.06},"r":"Preflop Wizard : ~16 %"},{"id":"HJ","name":"Hijack","w":{"33":0.58,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.19,"A5s":0.43,"A4s":0.12,"A3s":0.09,"A2s":0.06,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.47,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.78,"Q9s":0.22,"AJo":1,"KJo":0.44,"JJ":1,"JTs":0.71,"J9s":0.15,"ATo":1,"TT":1,"T9s":0.2,"A9o":0.5,"A8o":0.18,"A7o":0.09,"A6o":0.05,"A5o":0.05},"r":"Preflop Wizard : ~22 %"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.96,"K8s":0.46,"K7s":0.39,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.72,"Q8s":0.19,"AJo":1,"KJo":1,"QJo":0.69,"JJ":1,"JTs":0.91,"J9s":0.7,"J8s":0.36,"ATo":1,"KTo":0.8,"QTo":0.49,"JTo":0.45,"TT":1,"T9s":0.72,"T8s":0.45,"A9o":1,"98s":0.45,"A8o":1,"A7o":0.33,"A6o":0.12,"A5o":0.12,"A4o":0.06},"r":"Preflop Wizard : ~32 % | PokerExplore : ~14,5 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":0.96,"K6s":0.86,"K5s":0.58,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.83,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.92,"J8s":0.82,"ATo":1,"KTo":1,"QTo":0.91,"JTo":0.85,"TT":1,"T9s":0.92,"T8s":0.84,"T7s":0.56,"A9o":1,"K9o":0.06,"T9o":0.48,"98s":0.85,"97s":0.7,"A8o":1,"87s":0.78,"86s":0.39,"A7o":1,"76s":0.65,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~50 % | PokerExplore : ~21,9 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":0.97,"J5s":0.96,"J4s":0.93,"J3s":0.16,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":0.96,"T5s":0.77,"T4s":0.05,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":0.99,"96s":0.97,"95s":0.92,"A8o":1,"K8o":1,"Q8o":1,"J8o":0.96,"T8o":0.95,"98o":0.95,"87s":0.99,"86s":0.97,"85s":0.94,"A7o":1,"K7o":1,"97o":0.18,"87o":0.92,"76s":0.98,"75s":0.96,"74s":0.89,"A6o":1,"K6o":1,"76o":0.29,"65s":0.97,"64s":0.94,"A5o":1,"K5o":1,"54s":0.96,"53s":0.77,"A4o":1,"K4o":1,"A3o":1,"K3o":1,"A2o":1,"K2o":0.45},"r":"Preflop Wizard : ~40 % | PokerExplore : ~39,1 %"}],"10":[{"id":"UTG","name":"Début de table","w":{"22":0.3,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":0.61,"A5s":0.68,"A4s":0.43,"A3s":0.32,"A2s":0.22,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.14,"K8s":0.07,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.15,"AJo":1,"KJo":0.26,"QJo":0.06,"JJ":1,"JTs":0.07,"ATo":1,"KTo":0.14,"TT":1,"A9o":1,"K9o":0.06,"A8o":0.65,"A7o":0.35,"A6o":0.2,"A5o":0.19,"A4o":0.13,"A3o":0.1,"A2o":0.08},"r":"Preflop Wizard : ~13 % | PokerExplore : ~5,3 %"},{"id":"UTG+1","name":"Début de table +1","w":{"22":0.49,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":0.72,"A3s":0.47,"A2s":0.3,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":0.17,"K8s":0.08,"K7s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":0.65,"AJo":1,"KJo":0.35,"QJo":0.07,"JJ":1,"JTs":0.5,"ATo":1,"KTo":0.16,"TT":1,"A9o":1,"K9o":0.07,"A8o":1,"A7o":0.47,"A6o":0.24,"A5o":0.23,"A4o":0.15,"A3o":0.12,"A2o":0.09},"r":"Pas de chiffre publié pour cette place"},{"id":"LJ","name":"Lojack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.12,"K7s":0.09,"K6s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":0.08,"AJo":1,"KJo":1,"QJo":0.11,"JJ":1,"JTs":1,"J9s":0.25,"ATo":1,"KTo":0.43,"QTo":0.06,"TT":1,"T9s":0.49,"A9o":1,"K9o":0.09,"A8o":1,"A7o":1,"A6o":1,"A5o":1,"A4o":0.41,"A3o":0.26,"A2o":0.16},"r":"Pas de chiffre publié pour cette place"},{"id":"HJ","name":"Hijack","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":0.29,"K7s":0.17,"K6s":0.1,"K5s":0.06,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":0.8,"ATo":1,"KTo":1,"QTo":0.09,"JTo":0.11,"TT":1,"T9s":0.83,"T8s":0.31,"A9o":1,"K9o":0.14,"98s":0.47,"A8o":1,"K8o":0.06,"A7o":1,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":0.86},"r":"Pas de chiffre publié pour cette place"},{"id":"CO","name":"Cutoff","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":0.12,"K3s":0.07,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":0.96,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":0.75,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":0.8,"A9o":1,"K9o":1,"98s":0.83,"97s":0.52,"A8o":1,"K8o":0.13,"87s":0.72,"A7o":1,"K7o":0.07,"76s":0.4,"A6o":1,"A5o":1,"A4o":1,"A3o":1,"A2o":1},"r":"PokerExplore : ~27,6 %"},{"id":"BTN","name":"Bouton","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":0.91,"Q4s":0.5,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":0.88,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":0.87,"T6s":0.54,"A9o":1,"K9o":1,"Q9o":1,"J9o":0.91,"T9o":0.86,"98s":0.97,"97s":0.89,"96s":0.73,"A8o":1,"K8o":1,"Q8o":0.05,"87s":0.91,"86s":0.81,"A7o":1,"K7o":1,"76s":0.87,"75s":0.6,"A6o":1,"K6o":1,"65s":0.81,"A5o":1,"K5o":1,"54s":0.6,"A4o":1,"K4o":0.09,"A3o":1,"A2o":1},"r":"Preflop Wizard : ~34 % | PokerExplore : ~45,4 %"},{"id":"SB","name":"Petite blinde","w":{"22":1,"33":1,"44":1,"55":1,"66":1,"77":1,"88":1,"99":1,"AA":1,"AKs":1,"AQs":1,"AJs":1,"ATs":1,"A9s":1,"A8s":1,"A7s":1,"A6s":1,"A5s":1,"A4s":1,"A3s":1,"A2s":1,"AKo":1,"KK":1,"KQs":1,"KJs":1,"KTs":1,"K9s":1,"K8s":1,"K7s":1,"K6s":1,"K5s":1,"K4s":1,"K3s":1,"K2s":1,"AQo":1,"KQo":1,"QQ":1,"QJs":1,"QTs":1,"Q9s":1,"Q8s":1,"Q7s":1,"Q6s":1,"Q5s":1,"Q4s":1,"Q3s":1,"Q2s":1,"AJo":1,"KJo":1,"QJo":1,"JJ":1,"JTs":1,"J9s":1,"J8s":1,"J7s":1,"J6s":1,"J5s":1,"J4s":1,"J3s":1,"J2s":1,"ATo":1,"KTo":1,"QTo":1,"JTo":1,"TT":1,"T9s":1,"T8s":1,"T7s":1,"T6s":1,"T5s":1,"T4s":1,"T3s":1,"T2s":1,"A9o":1,"K9o":1,"Q9o":1,"J9o":1,"T9o":1,"98s":1,"97s":1,"96s":1,"95s":1,"94s":0.92,"93s":0.83,"A8o":1,"K8o":1,"Q8o":1,"J8o":1,"T8o":1,"98o":1,"87s":1,"86s":1,"85s":1,"84s":0.94,"A7o":1,"K7o":1,"Q7o":1,"J7o":1,"T7o":1,"97o":1,"87o":1,"76s":1,"75s":1,"74s":0.96,"A6o":1,"K6o":1,"Q6o":1,"J6o":1,"T6o":1,"96o":0.89,"86o":0.91,"76o":0.95,"65s":1,"64s":0.99,"63s":0.89,"A5o":1,"K5o":1,"Q5o":1,"J5o":1,"65o":0.89,"54s":1,"53s":0.95,"A4o":1,"K4o":1,"Q4o":1,"J4o":1,"43s":0.92,"A3o":1,"K3o":1,"Q3o":1,"A2o":1,"K2o":1,"Q2o":1},"r":"Preflop Wizard : ~26 % | PokerExplore : ~58,1 %"}]};
+for(const sk of ['20','10'])D[sk]={name:sk+' bb',title:`Tapis ou coucher à ${sk} bb`,push:true,nash:true,pos:NASH[sk]};
 /* table à 6 : une place a la même range que la place à 9 qui a autant de joueurs derrière (LJ = UTG à 6, HJ, CO, BTN, SB) */
 const SIX=['LJ','HJ','CO','BTN','SB'];const D6={};
 for(const sk in D9){const S0=D9[sk];D6[sk]={...S0,pos:S0.pos.filter(p=>SIX.includes(p.id)).map(p=>p.id==='LJ'?{...p,key:'LJ',id:'UTG',name:'Début de table'}:{...p,key:p.id})}}
 let TS='9';
 const useTable=t=>{TS=t==='6'?'6':'9';D=TS==='6'?D6:D9};
 const tsn=()=>TS==='6'?'6 joueurs':'9 joueurs';
-const ORDER=['100','50','40','20','15','10'];
+const ORDER=['100','50','40','20','10'];
 const setOf=p=>new Set(p.r.split(',').flatMap(expand));
 function state(sk,k){
   const S=D[sk],P=S.pos[k],cls={};
@@ -538,6 +621,21 @@ function tableHTML(heroId){
   g+='</svg>';
   const behind=N-1-hi;
   return g+`<p class="tlg"><span><i class="d p"></i>Couchés devant toi : ${hi}</span><span><i class="d m"></i>Toi</span><span><i class="d b"></i>Restent à parler après toi : ${behind}</span></p>`}
+function renderTable(heroId,sk){
+  const seats=TS==='6'?SEATS6:SEATS9,N=seats.length,hi=seats.indexOf(heroId);
+  const cx=50,cy=44,rx=43,ry=36;
+  const pt=i=>{const th=(i-hi)*2*Math.PI/N;return [cx-rx*Math.sin(th),cy+ry*Math.cos(th)]};
+  const toward=(x,y,f)=>[x+(50-x)*f,y+(33-y)*f];
+  let h='',ex='';
+  seats.forEach((id,i)=>{const [x,y]=pt(i),me=i===hi,past=i<hi,cls=me?'me':past?'fold':'wait';
+    h+=`<div class="seat ${cls}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><div class="av">${id}</div>${me?'<span class="you">TOI</span>':''}<span class="stk">${past?'couché':sk+' bb'}</span>${!me&&!past?'<span class="bk"><i></i><i></i></span>':''}</div>`;
+    if(id==='SB'||id==='BB'){const [a,b]=toward(x,y,.3+(me?.05:0));ex+=`<div class="chipm ${id==='SB'?'sb':''}" style="left:${a.toFixed(1)}%;top:${b.toFixed(1)}%"><i></i><span class="tx">${id==='SB'?'0,5':'1'}</span></div>`}
+    if(id==='BTN'){const [a,b]=toward(x,y,.28);ex+=`<div class="dbtn" style="left:${(a+(x<50?4:-4)).toFixed(1)}%;top:${(b-2).toFixed(1)}%">D</div>`}
+  });
+  $('qseats').innerHTML=h+ex;
+  $('qcenter').innerHTML=`<div class="pot"><span class="potc"><i></i><i></i><i></i></span><b>Pot : 2,5 bb</b><small>petite blinde 0,5 + grosse blinde 1 + ante 1</small></div><span class="eff">Tapis de chacun : ${sk} bb · table à ${N}</span>`;
+  const behind=N-1-hi;
+  $('qtable').innerHTML=`<p class="tlg"><span><i class="d p"></i>Couchés devant toi : ${hi}</span><span><i class="d m"></i>Toi (${heroId})</span><span><i class="d b"></i>Restent à parler après toi : ${behind}</span><span>Tapis de chacun : ${sk} bb</span></p>`}
 /* tableau */
 let st='100',pi=0,hm=false;
 function render(){
@@ -576,13 +674,14 @@ function render(){
 const SUITS=[['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
 const QS=['all','100','50','40','20','10'];
 const QALL=['100','50','40','20','10'];
-let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null;
+let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null,limTimer=null;
 try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
 if(!QS.includes(q.stack))q.stack='40';
 if(!['9','6','mix'].includes(q.tmode))q.tmode='9';
 useTable(q.tmode==='6'?'6':'9');
 const save=()=>{try{localStorage.setItem('rangesmtt',JSON.stringify(q))}catch(e){}};
 const rk=c=>c==='T'?'10':c;
+const n1x=x=>(Math.round(x*10)/10).toString().replace('.',',');
 function deal(){
   clearTimeout(timer);$('qnextwrap').hidden=true;$('qbar').style.transition='none';$('qbar').style.width='0';
   if(q.tmode==='mix')useTable(Math.random()<.5?'6':'9');
@@ -596,17 +695,18 @@ function deal(){
   const r=Math.random()*w;const hand=pool.find(p=>r<p[1])[0];
   const a=Math.floor(Math.random()*4);let b=a;
   if(hand.length===2||hand[2]==='o'){while(b===a)b=Math.floor(Math.random()*4)}
-  cur={sk,k,hand,s,suits:[a,b],done:false,ts:TS};
+  clearTimeout(limTimer);cur={sk,k,hand,s,suits:[a,b],done:false,ts:TS,t0:performance.now()};
   $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name} · table à ${TS==='6'?6:9}`;
-  $('qtable').innerHTML=tableHTML(S.pos[k].id);
+  renderTable(S.pos[k].id,sk);
   $('qcards').innerHTML=[hand[0],hand[1]].map((c,n)=>{const su=SUITS[cur.suits[n]];return `<div class="card ${su[1]}"><span class="r">${rk(c)}</span><span class="s">${su[0]}</span></div>`}).join('');
   $('qyes').textContent=S.push?'Tapis':'Ouvrir';
   $('qyes').disabled=$('qno').disabled=false;
   $('qfb').innerHTML='';
   $('qgridwrap').hidden=true;$('qwhy').hidden=true;$('qintro').hidden=false;
+  const tm=$('qtimer');tm.hidden=!q.limit;if(q.limit){const bar=tm.firstChild;bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition=`width ${q.limit}s linear`;bar.style.width='0';limTimer=setTimeout(()=>answer(null),q.limit*1000)}
 }
 const EQ={"22":[50.4,39.2],"33":[53.4,39.3],"44":[57.1,39.8],"55":[60.1,40.5],"66":[62.8,40.7],"77":[66.1,41.8],"88":[69.2,45.5],"99":[72,48.6],"AA":[85.2,84.2],"AKs":[67.2,59.1],"AQs":[66.6,52.6],"AJs":[65.3,45.5],"ATs":[64.5,42.6],"A9s":[62.6,39.5],"A8s":[61.3,38.7],"A7s":[61.3,37.4],"A6s":[59.7,37.3],"A5s":[59.8,38.7],"A4s":[59.1,37.8],"A3s":[58.3,38.1],"A2s":[57.4,37.5],"AKo":[65,56.9],"KK":[82.6,73.4],"KQs":[63.2,42.1],"KJs":[62.3,37.9],"KTs":[61.8,37],"K9s":[60.1,35],"K8s":[58.3,33.7],"K7s":[57.6,32.6],"K6s":[56.6,32.6],"K5s":[56,33.2],"K4s":[55.5,33.1],"K3s":[53.7,32.5],"K2s":[53,31.8],"AQo":[64.7,50.1],"KQo":[61.6,38.5],"QQ":[79.6,64.6],"QJs":[60.3,36.1],"QTs":[59.8,35.2],"Q9s":[57.6,34],"Q8s":[56.1,32.5],"Q7s":[54.4,31],"Q6s":[53.9,31.5],"Q5s":[52.7,31.4],"Q4s":[51.8,30.9],"Q3s":[50.8,30.4],"Q2s":[50.2,30.3],"AJo":[63.6,43.2],"KJo":[60.2,34.3],"QJo":[58.1,32.2],"JJ":[77.6,57.8],"JTs":[57.5,36.3],"J9s":[55,34.5],"J8s":[53.9,33.1],"J7s":[52.1,31.5],"J6s":[51,31],"J5s":[50.3,31.2],"J4s":[49.3,30.4],"J3s":[48.5,29.8],"J2s":[47.7,29.4],"ATo":[63,39.4],"KTo":[59.6,33.6],"QTo":[57.1,31.8],"JTo":[55.7,32.3],"TT":[75.1,53.1],"T9s":[53.9,35.3],"T8s":[52.5,34.4],"T7s":[50.6,32.5],"T6s":[48.8,31.3],"T5s":[47.4,30.5],"T4s":[46.1,30.7],"T3s":[45.8,30.3],"T2s":[44.4,30],"A9o":[60.8,35.8],"K9o":[57.4,31.4],"Q9o":[55.5,29.8],"J9o":[53.2,30.9],"T9o":[51.5,31.6],"98s":[50.7,34.7],"97s":[48.4,33],"96s":[47.7,32.5],"95s":[45.8,30.9],"94s":[43.4,29.8],"93s":[43.5,30],"92s":[42.1,29],"A8o":[60,34.7],"K8o":[56.2,29.7],"Q8o":[53.1,28.5],"J8o":[51.4,29.4],"T8o":[49.3,30.2],"98o":[48.3,31],"87s":[47.9,33.3],"86s":[46.4,33],"85s":[44.6,32.1],"84s":[42.7,30.9],"83s":[40.9,29.4],"82s":[40.2,29.2],"A7o":[59,34.6],"K7o":[55.6,29.1],"Q7o":[51.3,27.2],"J7o":[49.8,27.8],"T7o":[48,28.9],"97o":[46.3,29.6],"87o":[44.3,29.9],"76s":[45.3,33.3],"75s":[43.8,32],"74s":[41.9,30.8],"73s":[40.5,29.8],"72s":[38.4,28.1],"A6o":[57,33.8],"K6o":[54.5,28.9],"Q6o":[51.5,27.7],"J6o":[47.9,27.3],"T6o":[46,28.1],"96o":[44.8,28.4],"86o":[43.4,28.9],"76o":[42.4,29.7],"65s":[43.1,33.2],"64s":[41.5,31.4],"63s":[39.7,30.5],"62s":[37.2,29.3],"A5o":[57.5,34.9],"K5o":[53.8,29.5],"Q5o":[50.2,27.1],"J5o":[46.7,27.2],"T5o":[44.7,26.7],"95o":[42.8,27.7],"85o":[42.2,28.3],"75o":[40.4,28.8],"65o":[40.1,29.8],"54s":[40.9,33.1],"53s":[39.5,31.6],"52s":[37.8,30.3],"A4o":[56.5,34.1],"K4o":[52.1,28.8],"Q4o":[49,27.4],"J4o":[46.6,26.1],"T4o":[43.4,26.7],"94o":[40.8,26],"84o":[38.8,27.1],"74o":[38.3,27.6],"64o":[38.1,28.4],"54o":[38.2,29.6],"43s":[38.7,31.6],"42s":[36.9,30.7],"A3o":[56,34.2],"K3o":[51.1,28.2],"Q3o":[48.2,26.4],"J3o":[45.1,26.3],"T3o":[43,25.9],"93o":[39.6,26.5],"83o":[37.3,25.6],"73o":[36.1,25.8],"63o":[35.7,27.1],"53o":[36.4,28.6],"43o":[35.3,27.7],"32s":[36,30.2],"A2o":[54.9,33.9],"K2o":[50.3,28],"Q2o":[47.2,26.4],"J2o":[44.6,25.4],"T2o":[41.5,26.1],"92o":[39,25.8],"82o":[36.5,25.4],"72o":[34.6,24.5],"62o":[34.1,25.4],"52o":[34.2,26.8],"42o":[33.6,26.2],"32o":[32.1,26.5]};
-const EQR={"10":{"UTG":{"pct":17.2,"eq":[85.3,61.6,57.8,53.7,50.3,45.9,43.3,41.6,40.3,40.6,39.8,39.1,38.3,59.8,73.7,44.6,42.1,40.7,38.3,36.8,36.9,36.7,35.9,35.3,34.6,34.2,55.7,41.5,68.8,40.9,39.9,38.1,36.8,35.6,35.5,35,34.3,33.6,33.2,51.3,39.1,37.5,64.8,40.5,38.7,37.4,36.1,34.9,34.6,33.9,33.3,32.8,47.6,37.5,36.7,37.2,61.3,39.2,38,36.6,35.4,33.8,33.4,32.6,32.3,42.9,34.8,34.6,35.2,35.9,57.3,38.3,37.1,35.8,34.4,32.6,32.2,31.7,40.1,33.3,33.3,33.9,34.6,34.9,54.5,37.7,36.5,35,33.3,31.5,31.5,38.3,33.3,31.9,32.5,33.2,33.6,34.5,51.9,37.2,35.6,33.9,32.3,30.8,36.9,32.9,32,31.3,31.8,32.3,33.1,33.7,49.6,36.4,34.8,33.1,31.5,37.2,32.3,31.3,30.8,30.1,30.7,31.6,32.2,33,47.4,35.4,33.5,32.4,36.2,31.5,30.7,30.2,29.8,28.9,29.6,30.4,31.1,32.1,44.8,33,31.6,35.4,30.8,29.8,29.4,28.9,28.6,27.9,28.5,29.6,30.2,29.3,42.3,31,34.8,30.3,29.4,29,28.4,28,27.7,26.9,27.7,28.5,27.7,27.1,40.7]},"UTG+1":{"pct":18.6,"eq":[85.4,62.2,58.7,54.8,51.6,47.2,44.5,42.5,41.1,41.3,40.4,39.7,38.9,60.4,73.7,45.1,42.7,41.3,39,37.3,37.4,37.2,36.4,35.9,35.2,34.8,56.5,42.1,69.1,41.5,40.6,38.6,37.1,36,35.9,35.4,34.7,34,33.6,52.5,39.7,38.2,65.3,40.8,39,37.6,36.4,35.2,34.9,34.2,33.6,33.1,49,38.2,37.4,37.6,61.9,39.6,38.2,36.8,35.6,34.1,33.6,32.9,32.6,44.3,35.5,35.1,35.5,36.2,57.9,38.6,37.5,36.2,34.7,33,32.6,32,41.3,33.7,33.7,34,34.8,35.1,55.2,38,36.7,35.2,33.5,31.8,31.7,39.2,33.8,32.3,32.8,33.4,34,34.7,52.6,37.5,35.9,34.2,32.6,31.1,37.7,33.4,32.4,31.5,32,32.7,33.3,34,50.3,36.6,35,33.4,31.8,37.9,32.9,31.8,31.1,30.4,31.1,31.8,32.5,33.3,48.1,35.7,33.8,32.7,36.9,32.1,31.2,30.5,30.1,29.2,29.8,30.7,31.5,32.4,45.6,33.4,32,36.2,31.4,30.3,29.8,29.3,29,28.1,28.9,29.9,30.6,29.7,43.1,31.3,35.5,30.9,29.8,29.2,28.7,28.4,27.9,27.2,28,28.8,28.1,27.4,41.4]},"LJ":{"pct":23.3,"eq":[85.7,64,60.7,57.7,54.8,50.8,48.2,45.9,44,43.7,42.8,42.2,41.3,62.2,74,46.9,44.4,42.8,40.2,38.5,38.3,37.9,37.1,36.7,36.1,35.6,58.7,44,69.8,42.8,41.9,39.9,38.5,37.2,36.9,36.3,35.8,35.2,34.7,55.5,41.5,39.5,66.6,41.8,40,38.7,37.2,35.9,35.6,35,34.5,33.9,52.4,39.8,38.7,38.7,63.3,40.5,39.2,37.7,36.3,34.7,34.5,33.8,33.3,48.1,36.8,36.4,36.6,37.2,59.5,39.6,38.4,37,35.4,33.9,33.6,32.9,45.2,35,35.1,35.2,35.8,36.3,57.1,39,37.6,36.1,34.7,32.9,32.8,42.9,34.7,33.5,33.6,34.3,34.9,35.9,54.7,38.2,36.6,35.1,33.6,31.9,40.8,34.2,33.4,32.3,32.7,33.4,34.2,34.8,52.5,37.3,35.9,34.3,32.5,40.5,33.5,32.7,31.8,31.1,31.7,32.7,33.3,34,50.2,36.5,34.8,33.4,39.4,33,32.3,31.4,31,30.1,31,31.7,32.4,33.2,47.8,34.4,32.8,38.8,32.3,31.5,30.7,30.2,30,29.3,29.9,30.7,31.5,30.7,45.5,32.2,38,31.7,30.9,30.1,29.6,29.2,28.9,28.1,28.7,29.5,29,28.4,43.4]},"HJ":{"pct":27.5,"eq":[85.8,65,62.2,59.5,56.9,52.9,50.5,48.3,46.4,46.1,45,44.4,43.5,63.3,74.7,48.7,46.5,44.7,42,40.1,40,39.5,38.8,38.2,37.5,36.9,60.2,45.9,70.6,44.1,42.7,40.7,39.2,38,37.7,37.1,36.4,35.8,35.2,57.5,43.8,40.8,67.4,42.4,40.6,39.2,37.8,36.7,36.3,35.5,34.9,34.2,54.6,41.7,39.5,39.3,64,40.9,39.6,38.3,36.9,35.4,34.9,34.1,33.6,50.5,38.7,37.3,37.2,37.6,60.2,40.1,38.9,37.6,36,34.2,33.9,33.2,47.7,36.7,35.8,35.7,36.2,36.7,57.8,39.6,38.3,36.8,35.1,33.4,33.1,45.4,36.4,34.3,34.3,34.9,35.4,36.4,55.6,38.9,37.4,35.7,34.1,32.4,43.3,35.9,34.2,33,33.4,34,34.9,35.6,53.6,38.2,36.6,34.8,33.1,43,35.3,33.6,32.5,31.8,32.3,33.4,34.1,34.8,51.7,37.2,35.4,34,41.8,34.5,32.9,31.8,31.4,30.4,31.5,32.3,33.1,33.9,49.3,34.9,33.2,41.2,33.7,32.1,31.1,30.5,30.3,29.7,30.4,31.3,32.1,31.2,46.8,32.5,40.3,33.1,31.3,30.5,29.8,29.5,29.3,28.5,29.3,30.2,29.4,28.7,44.6]},"CO":{"pct":32.7,"eq":[85.3,65.5,62.8,60.5,58.6,54.7,52.5,50.4,48.7,48.4,47.4,46.9,46,63.8,76,51.7,49.7,48.1,44.8,42.6,42.1,41.4,40.6,40.1,39.4,38.8,60.9,49,71.6,46.3,44.6,41.9,40.5,39.1,38.8,38.3,37.7,37.1,36.5,58.5,47.1,43.2,68.4,43.3,41.1,39.8,38.3,37.2,36.8,36.2,35.7,35,56.3,45.4,41.5,40.4,65,41.2,39.8,38.5,37.2,35.7,35.4,34.6,34.1,52.3,41.7,38.6,37.8,37.9,60.9,40.2,39,37.7,36.2,34.5,34.2,33.6,49.9,39.4,37.2,36.3,36.4,36.8,58.1,39.6,38.3,36.8,35.3,33.6,33.4,47.6,38.6,35.5,34.8,35.1,35.5,36.3,55.7,39,37.4,35.9,34.4,32.7,45.7,38,35.4,33.5,33.6,34.2,34.8,35.7,53.7,38.3,36.8,35.1,33.4,45.4,37.2,34.8,33.1,32.1,32.5,33.4,34.1,34.9,51.8,37.6,35.8,34.3,44.3,36.5,34.2,32.6,31.8,30.7,31.6,32.4,33.3,34.2,49.6,35.4,33.7,43.7,35.8,33.5,31.9,31,30.7,30,30.6,31.6,32.5,31.7,47.5,33.1,43,35.2,32.7,31.3,30.4,29.8,29.5,28.9,29.6,30.6,29.9,29.4,45.4]},"BTN":{"pct":42.9,"eq":[84.9,66.3,63.7,61.8,60.4,57.5,55.4,53.8,52.2,51.9,50.8,50.3,49.5,64.7,78,55.8,54.1,52.8,50,47.2,46.1,44.9,43.8,43.1,42.5,42,61.8,53.5,73.1,49.3,47.8,45.1,43,41.5,40.9,40.3,39.7,39.2,38.7,59.8,51.8,46.3,70,46.1,43.5,41.7,40.1,38.8,38.4,38,37.5,37,58.2,50.3,44.9,43.3,67,42.9,41.3,39.9,38.4,36.9,36.7,36.1,35.7,55.2,47.2,41.9,40.3,39.7,63.1,41.2,39.9,38.4,36.9,35.5,35.2,34.7,52.9,44.2,39.8,38.4,38.1,37.9,60,40.3,39,37.5,36.1,34.6,34.3,51.2,43,38,36.8,36.5,36.4,37.1,57.5,39.4,37.9,36.5,35,33.4,49.6,41.7,37.6,35.2,35,35,35.5,36,55,38.6,37.3,35.6,34.1,49.1,40.6,36.8,34.8,33.3,33.4,34.1,34.6,35.2,52.7,38,36.4,34.9,48,39.7,36.3,34.4,33.2,31.7,32.5,33.1,33.7,34.6,50.5,36.1,34.5,47.3,39,35.7,33.9,32.5,31.7,30.9,31.3,32.1,33.1,32.4,48.6,33.9,46.7,38.4,35,33.3,31.9,31,30.5,29.6,30.3,31.2,30.7,30.2,46.6]},"SB":{"pct":72.3,"eq":[84.8,66.8,65.6,64.2,63.1,60.8,59.7,58.6,57.4,56.9,55.9,55.2,54.3,65.1,81,61.5,60.1,59,56.8,54.8,53.9,52.8,51.6,50.6,49.9,49.2,63.9,59.5,77.5,56.8,55.5,53.3,51.4,49.5,48.5,47.4,46.4,45.7,45,62.3,58.1,54.2,74.1,52.6,50.3,48.4,46.5,44.7,43.9,43,42.3,41.6,61,56.9,53.1,50,71.2,48.6,46.6,44.7,42.9,41.2,40.6,40,39.4,58.7,54.4,50.7,47.6,45.7,67.8,45.4,43.7,41.9,40.3,38.6,38.2,37.6,57.5,52.2,48.6,45.6,43.6,42.5,64.8,43,41.3,39.9,38.2,36.7,36.4,56.3,51.3,46.4,43.5,41.6,40.4,39.9,61.9,41.1,39.8,38.2,36.7,35.1,55,50.2,45.6,41.5,39.6,38.6,38,37.8,58.7,40,38.4,36.9,35.3,54.4,48.8,44.3,40.6,37.8,36.9,36.5,36.5,36.7,55.9,39.2,37.6,36.1,53.5,47.8,43.4,39.7,37.2,34.9,34.7,34.6,34.9,35.8,53.2,37.1,35.6,52.6,46.9,42.5,39,36.5,34.7,33,33,33.3,34.2,33.4,50.9,35,51.8,46.1,41.7,38.3,35.9,34.1,32.6,31.3,31.5,32.5,31.8,31.3,48.7]}},"15":{"UTG":{"pct":10.3,"eq":[84.5,57.2,51.5,45.6,41.1,37.4,36.1,35,34.1,34.9,34.4,33.9,33.5,55.2,72.2,40.4,38.5,37.9,36.4,34.7,34.6,34.2,33.5,33.1,32.7,32.6,49,37.1,66.5,38.2,37.8,36.2,34.7,33.3,32.8,32.6,32.1,31.6,31.3,42.6,35.3,34.8,61.2,38,36.4,35,33.4,31.9,31.7,31.3,30.9,30.6,37.8,34.4,34.5,34.6,56.6,36.9,35.5,33.8,32.5,30.9,30.7,30.2,30,33.8,32.8,32.6,32.9,33.6,51.9,35.9,34.5,33,31.7,30.2,30.1,29.6,32.5,31.1,31.1,31.4,32,32.3,48.8,35,33.5,32.1,30.6,29.1,29.2,31.3,31,29.4,29.7,30.3,31,31.7,45.4,33.9,32.4,31,29.7,28.4,30.3,30.3,29.2,28.1,28.6,29.4,30,30.4,42.3,33,31.7,30.3,28.9,31.2,29.9,28.8,27.8,27.1,27.9,28.5,29,29.7,40.1,32.3,30.7,29.7,30.5,29.2,28.3,27.6,27,26.2,26.7,27.3,27.8,28.9,38.4,30.5,29.2,30.2,28.9,27.8,27,26.4,26.3,25.4,25.9,26.7,27.5,26.6,37.4,28.9,29.8,28.5,27.5,26.7,26.1,25.9,25.3,24.4,24.9,25.8,25.3,24.9,36.9]},"UTG+1":{"pct":11.6,"eq":[84.6,58.4,53.1,47.9,43.1,38.9,37.3,36.3,35.4,35.9,35.4,34.8,34.4,56.5,72.5,41.6,39.4,38.1,36.6,35.2,35.1,34.7,33.8,33.5,33.1,32.9,50.7,38.3,67.1,38.9,38.1,36.7,35.4,34,33.6,33.2,32.7,32.2,31.9,45.1,36.2,35.4,62.4,38.3,36.9,35.6,34.1,32.6,32.2,31.8,31.5,31.1,40,34.7,34.9,34.9,57.7,37.2,36,34.4,33,31.3,31.1,30.6,30.4,35.4,33,33.1,33.3,33.9,53,36.5,35.1,33.7,32.1,30.7,30.6,30,33.8,31.5,31.8,32,32.5,32.9,50.2,35.8,34.3,32.7,31.2,29.8,29.9,32.6,31.5,30.3,30.5,30.9,31.6,32.5,47,34.8,33.1,31.7,30.3,29,31.7,30.9,30.1,28.9,29.2,30.1,30.9,31.3,44.2,33.7,32.3,31,29.6,32.3,30.2,29.4,28.3,27.4,28.4,29.1,29.7,30.4,41.6,32.9,31.3,30.3,31.5,29.5,28.9,28.1,27.4,26.7,27.3,28,28.6,29.5,39.4,31,29.7,31.2,29.2,28.4,27.6,26.8,26.8,26.1,26.6,27.5,28,27.1,38.4,29.4,30.7,28.8,28.2,27.2,26.5,26.4,26,25.1,25.6,26.4,25.8,25.4,37.9]},"LJ":{"pct":16.3,"eq":[84.8,60.9,57,52.8,49.2,44.6,42.4,41,40,40.4,39.6,38.9,38.3,59,73.9,44.8,42,40.6,38.2,36.9,36.9,36.8,35.9,35.3,34.7,34.4,54.8,41.8,68.8,40.8,39.8,37.7,36.6,35.4,35.3,34.7,34.1,33.3,33,50.3,39.1,37.5,64.4,39.8,37.9,37,35.6,34.4,34,33.4,32.7,32.3,46.5,37.4,36.6,36.5,60.5,38.4,37.5,35.9,34.8,33.1,32.7,32,31.8,41.5,34.6,34.1,34.4,35.1,56.1,37.8,36.5,35.3,33.8,32.1,31.7,31.2,39.1,33.4,33.2,33.4,34,34.3,53.4,37.4,36.1,34.5,32.9,31.2,31.3,37.7,33.4,31.6,32,32.5,33.1,34.1,50.8,36.8,35.1,33.5,31.9,30.5,36.6,33,31.8,30.7,31.2,31.8,32.8,33.3,48.5,35.9,34.4,32.7,31.2,37,32.3,31,30.2,29.4,30.1,31.1,31.8,32.6,46.3,34.9,33,32,36,31.5,30.5,29.7,29.1,28.3,29.2,30,30.7,31.6,43.7,32.6,31.3,35.3,30.9,29.6,28.9,28.3,28,27.5,28.2,29.2,29.8,28.9,41.2,30.7,34.8,30.5,29.3,28.5,27.9,27.6,27.4,26.6,27.5,28.1,27.4,26.8,40]},"HJ":{"pct":20.6,"eq":[85,62.6,59.1,55.9,52.7,48.5,45.9,44.1,43,43.2,42.4,41.8,40.9,60.7,74.7,47.4,44.5,42.5,40,38.1,38.3,38.2,37.4,36.9,36.2,35.7,57,44.5,69.9,42.3,41.1,39.1,37.5,36.6,36.4,36,35.4,34.6,34.2,53.6,41.7,39,65.9,40.8,38.9,37.5,36.4,35.3,35,34.3,33.7,33.1,50.2,39.4,38,37.6,62,39.4,38,36.8,35.6,34.2,33.7,33,32.6,45.7,36.5,35.6,35.4,36,57.8,38.5,37.5,36.3,34.9,33.1,32.7,32.1,42.8,34.6,34.1,34,34.6,35.1,55.1,38.2,36.9,35.5,33.8,32.1,32,41,34.8,32.9,32.8,33.4,34,35,52.7,37.8,36.2,34.6,33,31.4,39.6,34.4,33,31.6,32.1,32.7,33.5,34.3,50.6,37,35.5,33.8,32.1,39.9,34,32.4,31.2,30.5,31.2,32.1,32.9,33.8,48.7,36.2,34.4,33.1,39,33.2,31.9,30.6,30.2,29.4,30.1,31.2,31.9,32.9,46.4,33.9,32.4,38.4,32.4,31,29.9,29.3,29.1,28.4,29.3,30.3,31.1,30.2,44,31.8,37.6,31.9,30.4,29.3,28.8,28.4,28.2,27.6,28.5,29.3,28.6,27.9,42.1]},"CO":{"pct":27.8,"eq":[85.3,64.6,61.9,59.3,56.9,52.7,50.5,48.3,46.5,46.3,45.3,44.8,44.1,62.8,75.3,49.9,47.7,45.8,43,41.2,40.8,40.3,39.6,39,38.6,38.1,60,47.2,71.2,45.3,43.5,41.2,39.6,38.3,38,37.5,36.8,36.4,36,57.2,45,42.1,67.6,42.4,40.6,39,37.6,36.4,36.1,35.4,35,34.5,54.6,43,40.3,39.4,63.9,40.6,39.1,37.7,36.4,34.9,34.5,33.9,33.6,50.2,39.7,37.8,37.1,37.2,59.8,39.7,38.5,37.2,35.7,34,33.8,33.3,47.7,37.8,36.2,35.6,35.7,36.3,57.1,39.1,37.7,36.3,34.6,33.2,33,45.4,37.3,34.6,34,34.3,35,35.8,54.7,38.4,36.9,35.3,33.9,32.3,43.4,36.8,34.5,32.8,32.8,33.7,34.3,35.1,52.7,37.7,36.2,34.7,33.1,43.2,36.2,33.9,32.4,31.3,32.1,32.9,33.6,34.4,50.7,36.9,35.4,34,42.1,35.4,33.3,31.7,30.9,30.2,30.9,31.8,32.7,33.5,48.3,34.8,33.3,41.6,34.9,32.8,31.2,30.3,30.3,29.5,30.2,31.2,32.1,31.2,46.2,32.8,40.9,34.4,32.1,30.7,29.8,29.6,29.2,28.6,29.3,30.2,29.5,29.1,44.4]},"BTN":{"pct":35.3,"eq":[84.8,65.4,63,60.9,59.1,55.5,53.3,51.4,49.6,49.2,48.3,47.7,46.9,63.6,76.5,52.8,51,49.5,46.4,44.1,43.6,42.9,42.1,41.5,40.9,40.3,61,50.2,72.5,47.9,46.2,43.6,42.1,40.6,40.1,39.6,39,38.4,37.9,58.8,48.5,44.8,69.3,44.9,42.6,41.1,39.5,38.3,37.9,37.3,36.8,36.2,56.8,46.8,43.2,42,65.8,42.1,40.6,39.1,37.7,36.3,35.9,35.2,34.8,53.2,43.3,40.4,39.4,38.8,61.6,40.7,39.3,38,36.5,34.8,34.6,34,50.6,40.9,38.9,37.7,37.2,37.3,58.6,39.8,38.5,37.1,35.5,33.9,33.7,48.6,40.3,37.1,36.1,35.7,35.8,36.6,56.1,38.9,37.6,36,34.5,32.8,46.7,39.6,36.8,34.7,34.2,34.5,35,35.6,53.8,38.3,36.8,35.2,33.5,46.3,38.7,36.1,34.2,32.7,32.9,33.7,34.2,35,51.8,37.6,36,34.5,45.3,37.9,35.5,33.7,32.4,31.1,31.9,32.5,33.3,34.2,49.7,35.5,33.9,44.6,37.3,34.9,33.1,31.6,31,30.3,30.8,31.6,32.7,31.9,47.6,33.3,43.9,36.7,34.2,32.5,31,30.2,29.8,29,29.8,30.8,30.1,29.6,45.6]},"SB":{"pct":61.7,"eq":[84.7,66.6,64.9,63.3,62.3,59.9,58.7,57.4,55.7,55.5,54.4,53.9,53,65,80.1,60,58.5,57.4,55,52.9,51.8,50.4,49.3,48.3,47.6,47,63.2,57.9,76,54.3,53.1,50.8,48.8,46.8,45.6,44.8,44,43.4,42.8,61.4,56.3,51.6,72.8,50.6,48.3,46.2,44.4,42.6,42.1,41.6,40.9,40.3,60.1,55.2,50.5,47.9,70,47.1,45,43.1,41.5,40,39.6,38.9,38.4,57.8,52.5,48,45.4,44.1,66.6,44.1,42.3,40.9,39.3,37.8,37.4,36.8,56.4,50.2,45.9,43.3,42,41,63.4,41.9,40.6,39.1,37.6,36,35.7,55,49.1,43.6,41.2,39.9,39,38.7,60.1,40.5,39,37.6,36.1,34.4,53.2,47.5,42.6,39.3,38.1,37.6,37.2,37.2,57.2,39.6,38.2,36.6,35,52.9,46.3,41.6,38.7,36.5,35.9,35.7,35.6,36.3,54.8,38.9,37.2,35.8,51.9,45.2,40.9,38.2,36.2,34.1,34.1,34,34.6,35.5,52.3,36.8,35.3,51.1,44.5,40.1,37.5,35.4,33.9,32.4,32.3,33,33.9,33.1,50,34.7,50.3,43.8,39.4,36.8,34.8,33.3,32,30.6,31.3,32.2,31.6,31.1,48]}},"20":{"UTG":{"pct":8.1,"eq":[84.3,55.3,47.9,41.3,37.3,34.3,33.1,32.3,31.9,33,32.6,32.1,31.7,53.1,71.2,38.3,37.1,36.9,35.1,33.2,33.2,33.1,32.6,32.3,31.9,31.8,45.2,34.9,64.4,36.7,36.4,34.6,32.9,31.5,31.3,31.4,31,30.6,30.2,38.1,33.8,33.2,58.3,36.5,34.8,33.2,31.6,30.4,30.4,30.1,29.7,29.5,33.7,33.3,33.1,33.2,53.3,35.3,33.8,32.1,31.1,29.8,29.7,29.2,29,30.5,31.5,30.9,31.2,32,48,34,32.5,31.5,30.5,29,28.9,28.3,29.4,29.5,29.3,29.5,30.1,30.3,44.4,32.9,31.8,30.6,29.1,27.7,27.8,28.4,29.5,27.5,27.8,28.6,28.9,29.4,40.7,32.1,31,29.7,28.3,27,27.9,29.1,27.7,26.6,27.1,27.7,28.2,28.6,38.8,31.7,30.5,29.2,27.7,29.3,29,27.5,26.5,25.9,26.5,26.9,27.5,28.4,38,31.5,29.9,28.9,28.6,28.4,27,26.4,25.9,24.8,25.3,25.8,26.6,28.1,36.8,30,28.6,28.3,28.2,26.6,25.9,25.4,25.1,23.9,24.4,25.6,26.8,26,36.2,28.3,28,27.6,26.4,25.5,25,24.5,23.8,22.9,23.8,25,24.7,24.3,35.8]},"UTG+1":{"pct":9,"eq":[84.4,56.4,49.8,42.9,38.6,35.5,34.3,33.4,32.9,34,33.6,33.1,32.7,54.2,71.7,39.1,37.2,37.1,35.5,33.7,33.6,33.4,32.8,32.6,32.2,32.1,47.2,35.7,65.2,36.9,36.8,35.1,33.5,32.1,31.7,31.8,31.4,31,30.6,39.8,33.9,33.4,59.2,36.9,35.2,33.7,32,30.7,30.7,30.4,30,29.8,35.1,33.6,33.5,33.5,54.3,35.9,34.4,32.7,31.5,30.2,30.1,29.6,29.5,31.8,31.9,31.4,31.6,32.5,49.4,34.8,33.2,32,31,29.5,29.5,28.9,30.7,30,29.9,30,30.8,31.1,46,33.7,32.4,31.2,29.8,28.3,28.4,29.6,29.9,28.1,28.3,29.2,29.7,30.3,42.3,32.8,31.5,30.3,28.9,27.6,29,29.4,28,26.9,27.6,28.3,28.9,29.2,39.9,32.2,31,29.7,28.2,30.2,29.3,27.9,26.8,26.3,27.1,27.6,28.1,28.8,38.8,31.9,30.4,29.3,29.6,28.6,27.5,26.7,26.4,25.4,25.9,26.4,27.1,28.5,37.6,30.4,29,29.3,28.4,27,26.2,25.8,25.6,24.6,25.1,26.1,27.2,26.4,37,28.7,29,27.9,26.8,25.8,25.4,25.1,24.5,23.6,24.3,25.5,25.1,24.8,36.5]},"LJ":{"pct":12,"eq":[84.4,58.7,53.6,48.4,43.8,39.7,38.3,37.3,36.6,37.1,36.6,36.2,35.8,56.8,73.1,42.6,40.1,38.6,36.9,35.5,35.4,35.2,34.3,33.9,33.6,33.4,51.3,39.4,67.3,39,37.8,36.4,35.1,33.8,33.4,33.1,32.6,32.1,31.8,45.6,37,35.6,62.1,37.9,36.6,35.4,33.9,32.4,32.1,31.7,31.4,31,40.7,35.2,34.6,34.4,57.3,36.8,35.6,34,32.7,31.1,30.9,30.4,30.2,36.2,33.4,32.8,33,33.5,52.6,36.4,35,33.6,32.1,30.7,30.6,30.1,34.7,31.9,31.6,31.8,32.1,32.8,49.8,35.7,34.3,32.7,31.2,29.8,29.9,33.7,31.9,30,30.2,30.5,31.5,32.4,46.8,34.8,33.2,31.8,30.4,29.2,32.9,31.3,29.9,28.7,28.9,30,30.8,31.3,44.1,33.8,32.4,31.2,29.7,33.6,30.7,29.2,28.2,27.2,28.4,29.1,29.8,30.5,41.6,33.1,31.5,30.5,32.8,30,28.8,28,27.2,26.8,27.4,28.1,28.7,29.7,39.6,31.2,30,32.6,29.8,28.3,27.4,26.6,26.9,26.1,26.7,27.7,28.3,27.4,38.7,29.6,32.1,29.3,28.1,27.1,26.3,26.4,26.1,25.3,25.8,26.6,26,25.7,38.3]},"HJ":{"pct":15.3,"eq":[84.5,60.5,56.3,51.9,48.2,44,42.2,40.9,40,40.5,39.8,39.2,38.6,58.6,74.2,45.1,42,40.4,38.3,36.8,36.7,36.5,35.8,35.2,34.6,34.4,54.1,42.1,68.6,40.5,39.5,37.6,36.3,35,34.9,34.4,33.8,33.1,32.8,49.3,39,37.1,63.7,39.3,37.6,36.4,35,33.8,33.5,32.8,32.3,31.9,45.3,37.1,36.3,35.9,59.5,37.9,36.8,35.3,34.2,32.6,32.1,31.5,31.3,40.9,34.8,34,34,34.6,55,37.4,36.1,34.8,33.4,31.7,31.4,30.9,38.9,33.2,32.8,32.9,33.4,33.9,52.3,36.8,35.6,34.1,32.4,30.8,31,37.6,33.1,31.3,31.4,31.8,32.6,33.6,49.7,36.2,34.6,33,31.5,30.2,36.6,32.8,31.3,30.1,30.5,31.3,32.2,32.8,47.3,35.4,33.9,32.3,30.9,37.1,32.2,30.7,29.7,28.8,29.7,30.7,31.3,32.1,45.1,34.5,32.7,31.7,36.2,31.3,30.1,29.1,28.5,27.9,28.7,29.5,30.2,31.2,42.5,32.3,31.1,35.6,30.8,29.3,28.4,27.8,27.8,27.2,27.8,28.8,29.5,28.5,40.5,30.4,35.2,30.4,29.1,28.1,27.4,27.3,27.1,26.3,27.1,27.9,27.2,26.6,39.6]},"CO":{"pct":22.9,"eq":[84.7,63,59.9,57,54.2,49.8,47.6,45.8,44.7,45,44.2,43.7,42.9,61.2,75.6,49.5,46.8,44.7,41.8,39.9,39.8,39.6,38.9,38.5,37.9,37.2,57.9,46.8,70.8,44,42.2,39.9,38.3,37.3,37.2,36.8,36.2,35.6,35,54.8,44.2,40.9,66.6,41.1,39.3,37.8,36.6,35.6,35.4,34.7,34.1,33.4,51.8,41.8,39.1,38,62.4,39.3,37.8,36.7,35.6,34.2,33.8,33.1,32.5,47.2,38.5,36.5,35.9,35.9,58,38.4,37.5,36.3,35,33.3,32.9,32.2,44.6,36.5,35,34.3,34.4,35,55.1,38.1,36.9,35.6,33.9,32.3,32,42.7,36.4,33.6,33,33.3,34,34.9,52.7,37.9,36.4,34.8,33.3,31.6,41.5,36,33.8,32,32,32.8,33.5,34.5,50.8,37.3,35.8,34.2,32.4,41.8,35.6,33.2,31.6,30.5,31.3,32.2,33.1,34,49,36.6,34.8,33.4,40.9,34.8,32.7,31.1,30.2,29.5,30.2,31.4,32.3,33.2,46.8,34.3,32.8,40.4,34.2,32,30.4,29.4,29.3,28.6,29.6,30.7,31.6,30.7,44.8,32.2,39.6,33.5,31.2,29.7,28.7,28.5,28.2,27.8,28.7,29.6,28.9,28.4,42.8]},"BTN":{"pct":32,"eq":[85,65.1,62.7,60.4,58.4,54.3,52.3,50.2,48.3,48,46.9,46.4,45.6,63.3,75.7,51.2,49.2,47.7,44.9,43,42.5,41.9,41.1,40.5,39.9,39.3,60.8,48.5,71.9,46.8,45,42.7,41,39.6,39.2,38.7,38.1,37.5,36.9,58.3,46.6,43.7,68.6,43.9,42,40.4,38.9,37.7,37.4,36.7,36.1,35.5,56.1,44.9,42,40.9,65,41.8,40,38.7,37.2,35.8,35.4,34.7,34.2,51.9,41.7,39.4,38.7,38.5,60.9,40.5,39.2,37.8,36.4,34.7,34.4,33.7,49.6,39.8,37.7,36.9,36.7,37.1,58.2,39.6,38.3,36.8,35.3,33.6,33.3,47.3,39.1,36.1,35.4,35.3,35.7,36.4,55.7,38.8,37.3,35.8,34.2,32.5,45.3,38.4,35.9,34.1,33.7,34.4,34.9,35.5,53.5,38.2,36.7,35,33.3,44.9,37.7,35.2,33.6,32.2,32.8,33.4,34,34.8,51.6,37.5,35.7,34.2,43.9,36.9,34.6,33.1,31.9,30.9,31.6,32.4,33.2,34.1,49.5,35.3,33.6,43.2,36.2,33.9,32.4,31,30.9,29.9,30.5,31.5,32.4,31.7,47.3,32.9,42.5,35.6,33.2,31.8,30.4,30,29.5,28.7,29.5,30.5,29.8,29.3,45.2]},"SB":{"pct":53.9,"eq":[84.6,66.5,64.3,62.8,61.6,59,57.7,55.9,54.4,54.3,53.2,52.6,51.7,64.8,79.3,58.5,57,55.8,53.3,51,49.5,48.3,47.3,46.3,45.7,45.1,62.5,56.3,74.8,52.3,51.1,48.6,46.6,44.7,44,43.4,42.5,41.9,41.4,60.9,54.7,49.5,71.9,49.2,46.8,44.6,42.9,41.4,41,40.3,39.6,39.2,59.4,53.5,48.3,46.4,69.1,45.7,43.5,42.1,40.6,39.1,38.6,37.9,37.6,56.9,50.7,45.7,43.8,42.7,65.5,42.9,41.7,40.1,38.6,37,36.6,36.2,55.3,48.2,43.6,41.5,40.4,39.7,62,41.3,39.9,38.4,36.7,35.2,35,53.4,46.6,41.3,39.7,38.9,38.3,38.1,58.9,40.3,38.8,37.2,35.7,34.2,51.9,45.4,40.8,38,37.2,36.8,36.4,37,56.4,39.3,37.8,36.2,34.7,51.6,44.2,40.1,37.6,35.6,35.2,34.9,35.4,36,54.1,38.5,36.9,35.5,50.6,43.1,39.3,36.8,35.2,33.3,33.2,33.7,34.3,35.1,51.7,36.3,35,49.8,42.3,38.5,36.1,34.4,33.1,31.5,32,32.7,33.6,32.7,49.4,34.3,49,41.8,37.9,35.6,33.9,32.5,31.2,30.4,31,31.9,31.3,30.7,47.5]}}};
+const EQR={"10":{"UTG":{"pct":17.2,"eq":[85.3,61.6,57.8,53.7,50.3,45.9,43.3,41.6,40.3,40.6,39.8,39.1,38.3,59.8,73.7,44.6,42.1,40.7,38.3,36.8,36.9,36.7,35.9,35.3,34.6,34.2,55.7,41.5,68.8,40.9,39.9,38.1,36.8,35.6,35.5,35,34.3,33.6,33.2,51.3,39.1,37.5,64.8,40.5,38.7,37.4,36.1,34.9,34.6,33.9,33.3,32.8,47.6,37.5,36.7,37.2,61.3,39.2,38,36.6,35.4,33.8,33.4,32.6,32.3,42.9,34.8,34.6,35.2,35.9,57.3,38.3,37.1,35.8,34.4,32.6,32.2,31.7,40.1,33.3,33.3,33.9,34.6,34.9,54.5,37.7,36.5,35,33.3,31.5,31.5,38.3,33.3,31.9,32.5,33.2,33.6,34.5,51.9,37.2,35.6,33.9,32.3,30.8,36.9,32.9,32,31.3,31.8,32.3,33.1,33.7,49.6,36.4,34.8,33.1,31.5,37.2,32.3,31.3,30.8,30.1,30.7,31.6,32.2,33,47.4,35.4,33.5,32.4,36.2,31.5,30.7,30.2,29.8,28.9,29.6,30.4,31.1,32.1,44.8,33,31.6,35.4,30.8,29.8,29.4,28.9,28.6,27.9,28.5,29.6,30.2,29.3,42.3,31,34.8,30.3,29.4,29,28.4,28,27.7,26.9,27.7,28.5,27.7,27.1,40.7]},"UTG+1":{"pct":18.6,"eq":[85.4,62.2,58.7,54.8,51.6,47.2,44.5,42.5,41.1,41.3,40.4,39.7,38.9,60.4,73.7,45.1,42.7,41.3,39,37.3,37.4,37.2,36.4,35.9,35.2,34.8,56.5,42.1,69.1,41.5,40.6,38.6,37.1,36,35.9,35.4,34.7,34,33.6,52.5,39.7,38.2,65.3,40.8,39,37.6,36.4,35.2,34.9,34.2,33.6,33.1,49,38.2,37.4,37.6,61.9,39.6,38.2,36.8,35.6,34.1,33.6,32.9,32.6,44.3,35.5,35.1,35.5,36.2,57.9,38.6,37.5,36.2,34.7,33,32.6,32,41.3,33.7,33.7,34,34.8,35.1,55.2,38,36.7,35.2,33.5,31.8,31.7,39.2,33.8,32.3,32.8,33.4,34,34.7,52.6,37.5,35.9,34.2,32.6,31.1,37.7,33.4,32.4,31.5,32,32.7,33.3,34,50.3,36.6,35,33.4,31.8,37.9,32.9,31.8,31.1,30.4,31.1,31.8,32.5,33.3,48.1,35.7,33.8,32.7,36.9,32.1,31.2,30.5,30.1,29.2,29.8,30.7,31.5,32.4,45.6,33.4,32,36.2,31.4,30.3,29.8,29.3,29,28.1,28.9,29.9,30.6,29.7,43.1,31.3,35.5,30.9,29.8,29.2,28.7,28.4,27.9,27.2,28,28.8,28.1,27.4,41.4]},"LJ":{"pct":23.3,"eq":[85.7,64,60.7,57.7,54.8,50.8,48.2,45.9,44,43.7,42.8,42.2,41.3,62.2,74,46.9,44.4,42.8,40.2,38.5,38.3,37.9,37.1,36.7,36.1,35.6,58.7,44,69.8,42.8,41.9,39.9,38.5,37.2,36.9,36.3,35.8,35.2,34.7,55.5,41.5,39.5,66.6,41.8,40,38.7,37.2,35.9,35.6,35,34.5,33.9,52.4,39.8,38.7,38.7,63.3,40.5,39.2,37.7,36.3,34.7,34.5,33.8,33.3,48.1,36.8,36.4,36.6,37.2,59.5,39.6,38.4,37,35.4,33.9,33.6,32.9,45.2,35,35.1,35.2,35.8,36.3,57.1,39,37.6,36.1,34.7,32.9,32.8,42.9,34.7,33.5,33.6,34.3,34.9,35.9,54.7,38.2,36.6,35.1,33.6,31.9,40.8,34.2,33.4,32.3,32.7,33.4,34.2,34.8,52.5,37.3,35.9,34.3,32.5,40.5,33.5,32.7,31.8,31.1,31.7,32.7,33.3,34,50.2,36.5,34.8,33.4,39.4,33,32.3,31.4,31,30.1,31,31.7,32.4,33.2,47.8,34.4,32.8,38.8,32.3,31.5,30.7,30.2,30,29.3,29.9,30.7,31.5,30.7,45.5,32.2,38,31.7,30.9,30.1,29.6,29.2,28.9,28.1,28.7,29.5,29,28.4,43.4]},"HJ":{"pct":27.5,"eq":[85.8,65,62.2,59.5,56.9,52.9,50.5,48.3,46.4,46.1,45,44.4,43.5,63.3,74.7,48.7,46.5,44.7,42,40.1,40,39.5,38.8,38.2,37.5,36.9,60.2,45.9,70.6,44.1,42.7,40.7,39.2,38,37.7,37.1,36.4,35.8,35.2,57.5,43.8,40.8,67.4,42.4,40.6,39.2,37.8,36.7,36.3,35.5,34.9,34.2,54.6,41.7,39.5,39.3,64,40.9,39.6,38.3,36.9,35.4,34.9,34.1,33.6,50.5,38.7,37.3,37.2,37.6,60.2,40.1,38.9,37.6,36,34.2,33.9,33.2,47.7,36.7,35.8,35.7,36.2,36.7,57.8,39.6,38.3,36.8,35.1,33.4,33.1,45.4,36.4,34.3,34.3,34.9,35.4,36.4,55.6,38.9,37.4,35.7,34.1,32.4,43.3,35.9,34.2,33,33.4,34,34.9,35.6,53.6,38.2,36.6,34.8,33.1,43,35.3,33.6,32.5,31.8,32.3,33.4,34.1,34.8,51.7,37.2,35.4,34,41.8,34.5,32.9,31.8,31.4,30.4,31.5,32.3,33.1,33.9,49.3,34.9,33.2,41.2,33.7,32.1,31.1,30.5,30.3,29.7,30.4,31.3,32.1,31.2,46.8,32.5,40.3,33.1,31.3,30.5,29.8,29.5,29.3,28.5,29.3,30.2,29.4,28.7,44.6]},"CO":{"pct":32.7,"eq":[85.3,65.5,62.8,60.5,58.6,54.7,52.5,50.4,48.7,48.4,47.4,46.9,46,63.8,76,51.7,49.7,48.1,44.8,42.6,42.1,41.4,40.6,40.1,39.4,38.8,60.9,49,71.6,46.3,44.6,41.9,40.5,39.1,38.8,38.3,37.7,37.1,36.5,58.5,47.1,43.2,68.4,43.3,41.1,39.8,38.3,37.2,36.8,36.2,35.7,35,56.3,45.4,41.5,40.4,65,41.2,39.8,38.5,37.2,35.7,35.4,34.6,34.1,52.3,41.7,38.6,37.8,37.9,60.9,40.2,39,37.7,36.2,34.5,34.2,33.6,49.9,39.4,37.2,36.3,36.4,36.8,58.1,39.6,38.3,36.8,35.3,33.6,33.4,47.6,38.6,35.5,34.8,35.1,35.5,36.3,55.7,39,37.4,35.9,34.4,32.7,45.7,38,35.4,33.5,33.6,34.2,34.8,35.7,53.7,38.3,36.8,35.1,33.4,45.4,37.2,34.8,33.1,32.1,32.5,33.4,34.1,34.9,51.8,37.6,35.8,34.3,44.3,36.5,34.2,32.6,31.8,30.7,31.6,32.4,33.3,34.2,49.6,35.4,33.7,43.7,35.8,33.5,31.9,31,30.7,30,30.6,31.6,32.5,31.7,47.5,33.1,43,35.2,32.7,31.3,30.4,29.8,29.5,28.9,29.6,30.6,29.9,29.4,45.4]},"BTN":{"pct":42.9,"eq":[84.9,66.3,63.7,61.8,60.4,57.5,55.4,53.8,52.2,51.9,50.8,50.3,49.5,64.7,78,55.8,54.1,52.8,50,47.2,46.1,44.9,43.8,43.1,42.5,42,61.8,53.5,73.1,49.3,47.8,45.1,43,41.5,40.9,40.3,39.7,39.2,38.7,59.8,51.8,46.3,70,46.1,43.5,41.7,40.1,38.8,38.4,38,37.5,37,58.2,50.3,44.9,43.3,67,42.9,41.3,39.9,38.4,36.9,36.7,36.1,35.7,55.2,47.2,41.9,40.3,39.7,63.1,41.2,39.9,38.4,36.9,35.5,35.2,34.7,52.9,44.2,39.8,38.4,38.1,37.9,60,40.3,39,37.5,36.1,34.6,34.3,51.2,43,38,36.8,36.5,36.4,37.1,57.5,39.4,37.9,36.5,35,33.4,49.6,41.7,37.6,35.2,35,35,35.5,36,55,38.6,37.3,35.6,34.1,49.1,40.6,36.8,34.8,33.3,33.4,34.1,34.6,35.2,52.7,38,36.4,34.9,48,39.7,36.3,34.4,33.2,31.7,32.5,33.1,33.7,34.6,50.5,36.1,34.5,47.3,39,35.7,33.9,32.5,31.7,30.9,31.3,32.1,33.1,32.4,48.6,33.9,46.7,38.4,35,33.3,31.9,31,30.5,29.6,30.3,31.2,30.7,30.2,46.6]},"SB":{"pct":72.3,"eq":[84.8,66.8,65.6,64.2,63.1,60.8,59.7,58.6,57.4,56.9,55.9,55.2,54.3,65.1,81,61.5,60.1,59,56.8,54.8,53.9,52.8,51.6,50.6,49.9,49.2,63.9,59.5,77.5,56.8,55.5,53.3,51.4,49.5,48.5,47.4,46.4,45.7,45,62.3,58.1,54.2,74.1,52.6,50.3,48.4,46.5,44.7,43.9,43,42.3,41.6,61,56.9,53.1,50,71.2,48.6,46.6,44.7,42.9,41.2,40.6,40,39.4,58.7,54.4,50.7,47.6,45.7,67.8,45.4,43.7,41.9,40.3,38.6,38.2,37.6,57.5,52.2,48.6,45.6,43.6,42.5,64.8,43,41.3,39.9,38.2,36.7,36.4,56.3,51.3,46.4,43.5,41.6,40.4,39.9,61.9,41.1,39.8,38.2,36.7,35.1,55,50.2,45.6,41.5,39.6,38.6,38,37.8,58.7,40,38.4,36.9,35.3,54.4,48.8,44.3,40.6,37.8,36.9,36.5,36.5,36.7,55.9,39.2,37.6,36.1,53.5,47.8,43.4,39.7,37.2,34.9,34.7,34.6,34.9,35.8,53.2,37.1,35.6,52.6,46.9,42.5,39,36.5,34.7,33,33,33.3,34.2,33.4,50.9,35,51.8,46.1,41.7,38.3,35.9,34.1,32.6,31.3,31.5,32.5,31.8,31.3,48.7]}},"20":{"UTG":{"pct":8.1,"eq":[84.3,55.3,47.9,41.3,37.3,34.3,33.1,32.3,31.9,33,32.6,32.1,31.7,53.1,71.2,38.3,37.1,36.9,35.1,33.2,33.2,33.1,32.6,32.3,31.9,31.8,45.2,34.9,64.4,36.7,36.4,34.6,32.9,31.5,31.3,31.4,31,30.6,30.2,38.1,33.8,33.2,58.3,36.5,34.8,33.2,31.6,30.4,30.4,30.1,29.7,29.5,33.7,33.3,33.1,33.2,53.3,35.3,33.8,32.1,31.1,29.8,29.7,29.2,29,30.5,31.5,30.9,31.2,32,48,34,32.5,31.5,30.5,29,28.9,28.3,29.4,29.5,29.3,29.5,30.1,30.3,44.4,32.9,31.8,30.6,29.1,27.7,27.8,28.4,29.5,27.5,27.8,28.6,28.9,29.4,40.7,32.1,31,29.7,28.3,27,27.9,29.1,27.7,26.6,27.1,27.7,28.2,28.6,38.8,31.7,30.5,29.2,27.7,29.3,29,27.5,26.5,25.9,26.5,26.9,27.5,28.4,38,31.5,29.9,28.9,28.6,28.4,27,26.4,25.9,24.8,25.3,25.8,26.6,28.1,36.8,30,28.6,28.3,28.2,26.6,25.9,25.4,25.1,23.9,24.4,25.6,26.8,26,36.2,28.3,28,27.6,26.4,25.5,25,24.5,23.8,22.9,23.8,25,24.7,24.3,35.8]},"UTG+1":{"pct":9,"eq":[84.4,56.4,49.8,42.9,38.6,35.5,34.3,33.4,32.9,34,33.6,33.1,32.7,54.2,71.7,39.1,37.2,37.1,35.5,33.7,33.6,33.4,32.8,32.6,32.2,32.1,47.2,35.7,65.2,36.9,36.8,35.1,33.5,32.1,31.7,31.8,31.4,31,30.6,39.8,33.9,33.4,59.2,36.9,35.2,33.7,32,30.7,30.7,30.4,30,29.8,35.1,33.6,33.5,33.5,54.3,35.9,34.4,32.7,31.5,30.2,30.1,29.6,29.5,31.8,31.9,31.4,31.6,32.5,49.4,34.8,33.2,32,31,29.5,29.5,28.9,30.7,30,29.9,30,30.8,31.1,46,33.7,32.4,31.2,29.8,28.3,28.4,29.6,29.9,28.1,28.3,29.2,29.7,30.3,42.3,32.8,31.5,30.3,28.9,27.6,29,29.4,28,26.9,27.6,28.3,28.9,29.2,39.9,32.2,31,29.7,28.2,30.2,29.3,27.9,26.8,26.3,27.1,27.6,28.1,28.8,38.8,31.9,30.4,29.3,29.6,28.6,27.5,26.7,26.4,25.4,25.9,26.4,27.1,28.5,37.6,30.4,29,29.3,28.4,27,26.2,25.8,25.6,24.6,25.1,26.1,27.2,26.4,37,28.7,29,27.9,26.8,25.8,25.4,25.1,24.5,23.6,24.3,25.5,25.1,24.8,36.5]},"LJ":{"pct":12,"eq":[84.4,58.7,53.6,48.4,43.8,39.7,38.3,37.3,36.6,37.1,36.6,36.2,35.8,56.8,73.1,42.6,40.1,38.6,36.9,35.5,35.4,35.2,34.3,33.9,33.6,33.4,51.3,39.4,67.3,39,37.8,36.4,35.1,33.8,33.4,33.1,32.6,32.1,31.8,45.6,37,35.6,62.1,37.9,36.6,35.4,33.9,32.4,32.1,31.7,31.4,31,40.7,35.2,34.6,34.4,57.3,36.8,35.6,34,32.7,31.1,30.9,30.4,30.2,36.2,33.4,32.8,33,33.5,52.6,36.4,35,33.6,32.1,30.7,30.6,30.1,34.7,31.9,31.6,31.8,32.1,32.8,49.8,35.7,34.3,32.7,31.2,29.8,29.9,33.7,31.9,30,30.2,30.5,31.5,32.4,46.8,34.8,33.2,31.8,30.4,29.2,32.9,31.3,29.9,28.7,28.9,30,30.8,31.3,44.1,33.8,32.4,31.2,29.7,33.6,30.7,29.2,28.2,27.2,28.4,29.1,29.8,30.5,41.6,33.1,31.5,30.5,32.8,30,28.8,28,27.2,26.8,27.4,28.1,28.7,29.7,39.6,31.2,30,32.6,29.8,28.3,27.4,26.6,26.9,26.1,26.7,27.7,28.3,27.4,38.7,29.6,32.1,29.3,28.1,27.1,26.3,26.4,26.1,25.3,25.8,26.6,26,25.7,38.3]},"HJ":{"pct":15.3,"eq":[84.5,60.5,56.3,51.9,48.2,44,42.2,40.9,40,40.5,39.8,39.2,38.6,58.6,74.2,45.1,42,40.4,38.3,36.8,36.7,36.5,35.8,35.2,34.6,34.4,54.1,42.1,68.6,40.5,39.5,37.6,36.3,35,34.9,34.4,33.8,33.1,32.8,49.3,39,37.1,63.7,39.3,37.6,36.4,35,33.8,33.5,32.8,32.3,31.9,45.3,37.1,36.3,35.9,59.5,37.9,36.8,35.3,34.2,32.6,32.1,31.5,31.3,40.9,34.8,34,34,34.6,55,37.4,36.1,34.8,33.4,31.7,31.4,30.9,38.9,33.2,32.8,32.9,33.4,33.9,52.3,36.8,35.6,34.1,32.4,30.8,31,37.6,33.1,31.3,31.4,31.8,32.6,33.6,49.7,36.2,34.6,33,31.5,30.2,36.6,32.8,31.3,30.1,30.5,31.3,32.2,32.8,47.3,35.4,33.9,32.3,30.9,37.1,32.2,30.7,29.7,28.8,29.7,30.7,31.3,32.1,45.1,34.5,32.7,31.7,36.2,31.3,30.1,29.1,28.5,27.9,28.7,29.5,30.2,31.2,42.5,32.3,31.1,35.6,30.8,29.3,28.4,27.8,27.8,27.2,27.8,28.8,29.5,28.5,40.5,30.4,35.2,30.4,29.1,28.1,27.4,27.3,27.1,26.3,27.1,27.9,27.2,26.6,39.6]},"CO":{"pct":22.9,"eq":[84.7,63,59.9,57,54.2,49.8,47.6,45.8,44.7,45,44.2,43.7,42.9,61.2,75.6,49.5,46.8,44.7,41.8,39.9,39.8,39.6,38.9,38.5,37.9,37.2,57.9,46.8,70.8,44,42.2,39.9,38.3,37.3,37.2,36.8,36.2,35.6,35,54.8,44.2,40.9,66.6,41.1,39.3,37.8,36.6,35.6,35.4,34.7,34.1,33.4,51.8,41.8,39.1,38,62.4,39.3,37.8,36.7,35.6,34.2,33.8,33.1,32.5,47.2,38.5,36.5,35.9,35.9,58,38.4,37.5,36.3,35,33.3,32.9,32.2,44.6,36.5,35,34.3,34.4,35,55.1,38.1,36.9,35.6,33.9,32.3,32,42.7,36.4,33.6,33,33.3,34,34.9,52.7,37.9,36.4,34.8,33.3,31.6,41.5,36,33.8,32,32,32.8,33.5,34.5,50.8,37.3,35.8,34.2,32.4,41.8,35.6,33.2,31.6,30.5,31.3,32.2,33.1,34,49,36.6,34.8,33.4,40.9,34.8,32.7,31.1,30.2,29.5,30.2,31.4,32.3,33.2,46.8,34.3,32.8,40.4,34.2,32,30.4,29.4,29.3,28.6,29.6,30.7,31.6,30.7,44.8,32.2,39.6,33.5,31.2,29.7,28.7,28.5,28.2,27.8,28.7,29.6,28.9,28.4,42.8]},"BTN":{"pct":32,"eq":[85,65.1,62.7,60.4,58.4,54.3,52.3,50.2,48.3,48,46.9,46.4,45.6,63.3,75.7,51.2,49.2,47.7,44.9,43,42.5,41.9,41.1,40.5,39.9,39.3,60.8,48.5,71.9,46.8,45,42.7,41,39.6,39.2,38.7,38.1,37.5,36.9,58.3,46.6,43.7,68.6,43.9,42,40.4,38.9,37.7,37.4,36.7,36.1,35.5,56.1,44.9,42,40.9,65,41.8,40,38.7,37.2,35.8,35.4,34.7,34.2,51.9,41.7,39.4,38.7,38.5,60.9,40.5,39.2,37.8,36.4,34.7,34.4,33.7,49.6,39.8,37.7,36.9,36.7,37.1,58.2,39.6,38.3,36.8,35.3,33.6,33.3,47.3,39.1,36.1,35.4,35.3,35.7,36.4,55.7,38.8,37.3,35.8,34.2,32.5,45.3,38.4,35.9,34.1,33.7,34.4,34.9,35.5,53.5,38.2,36.7,35,33.3,44.9,37.7,35.2,33.6,32.2,32.8,33.4,34,34.8,51.6,37.5,35.7,34.2,43.9,36.9,34.6,33.1,31.9,30.9,31.6,32.4,33.2,34.1,49.5,35.3,33.6,43.2,36.2,33.9,32.4,31,30.9,29.9,30.5,31.5,32.4,31.7,47.3,32.9,42.5,35.6,33.2,31.8,30.4,30,29.5,28.7,29.5,30.5,29.8,29.3,45.2]},"SB":{"pct":53.9,"eq":[84.6,66.5,64.3,62.8,61.6,59,57.7,55.9,54.4,54.3,53.2,52.6,51.7,64.8,79.3,58.5,57,55.8,53.3,51,49.5,48.3,47.3,46.3,45.7,45.1,62.5,56.3,74.8,52.3,51.1,48.6,46.6,44.7,44,43.4,42.5,41.9,41.4,60.9,54.7,49.5,71.9,49.2,46.8,44.6,42.9,41.4,41,40.3,39.6,39.2,59.4,53.5,48.3,46.4,69.1,45.7,43.5,42.1,40.6,39.1,38.6,37.9,37.6,56.9,50.7,45.7,43.8,42.7,65.5,42.9,41.7,40.1,38.6,37,36.6,36.2,55.3,48.2,43.6,41.5,40.4,39.7,62,41.3,39.9,38.4,36.7,35.2,35,53.4,46.6,41.3,39.7,38.9,38.3,38.1,58.9,40.3,38.8,37.2,35.7,34.2,51.9,45.4,40.8,38,37.2,36.8,36.4,37,56.4,39.3,37.8,36.2,34.7,51.6,44.2,40.1,37.6,35.6,35.2,34.9,35.4,36,54.1,38.5,36.9,35.5,50.6,43.1,39.3,36.8,35.2,33.3,33.2,33.7,34.3,35.1,51.7,36.3,35,49.8,42.3,38.5,36.1,34.4,33.1,31.5,32,32.7,33.6,32.7,49.4,34.3,49,41.8,37.9,35.6,33.9,32.5,31.2,30.4,31,31.9,31.3,30.7,47.5]}}};
 const PL={A:'as',K:'rois',Q:'dames',J:'valets',T:'10'};
 const SG={A:'As',K:'Roi',Q:'Dame',J:'Valet',T:'10'};
 const nm1=c=>SG[c]||c;
@@ -662,14 +762,16 @@ function explain(sk,k,hand,inR,good,lim){
   </details>`;
 }
 function answer(play){
-  if(!cur||cur.done)return;cur.done=true;
+  if(!cur||cur.done)return;cur.done=true;clearTimeout(limTimer);$('qtimer').hidden=true;
   const inR=['in','prem'].includes(cur.s.cls[cur.hand]);
   const lim=cur.s.cls[cur.hand]==='lim';
-  const good=lim||play===inR;
+  const late=play===null,el=performance.now()-cur.t0;
+  const good=!late&&(lim||play===inR);
+  if(!late){q.ms=(q.ms||0)+el;q.nms=(q.nms||0)+1}
   q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[cur.sk].pos[cur.k].id} ${D[cur.sk].name} (${cur.ts} j.)`,...q.miss].slice(0,12)}
   save();
   const verb=D[cur.sk].push?'tapis':'ouverture';
-  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${lim?'zone limite, les deux réponses sont justes':inR?(D[cur.sk].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
+  $('qfb').innerHTML=`<b>${late?'Trop tard':good?'Juste':'Raté'}</b>${late?'':`<small style="display:block;opacity:.8">${n1x(el/1000)} s · moyenne ${n1x((q.ms||0)/(q.nms||1)/1000)} s</small>`}${handName(cur.hand)} : ${lim?'zone limite, les deux réponses sont justes':inR?(D[cur.sk].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
   $('qwhy').innerHTML=explain(cur.sk,cur.k,cur.hand,inR,good,lim);$('qwhy').hidden=false;
   $('qyes').disabled=$('qno').disabled=true;
   $('qgridlab').innerHTML=`<b>Toutes les mains, ${D[cur.sk].pos[cur.k].name.toLowerCase()} à ${D[cur.sk].name}</b><br>Couleur = force. Couleur pleine et encadrée = jouée ici, pâle = pas jouée. Ta main est entourée.${tierLegend(cur.s.lim?'Zone limite : les deux se défendent':'')}`;
@@ -688,21 +790,86 @@ function stats(){
   $('qmiss').innerHTML=q.miss.length?q.miss.map(m=>`<span>${m}</span>`).join(''):'<span>Aucune pour l\'instant</span>';
 }
 function qctrls(){
+  $('qlim').innerHTML=[[0,'Sans chrono'],[6,'Chrono 6 s'],[4,'Chrono 4 s'],[2,'Chrono 2 s']].map(([k,l])=>`<button data-ql="${k}" aria-pressed="${(q.limit||0)===k}">${l}</button>`).join('');
   $('qtsel').innerHTML=[['9','Table à 9'],['6','Table à 6'],['mix','Les deux, au hasard']].map(([k,l])=>`<button data-qt="${k}" aria-pressed="${(q.tmode||'9')===k}">${l}</button>`).join('');
   $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${k==='all'?'Tous les tapis':D[k].name}</button>`).join('');
   $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'||q.tmode==='mix'}">Toutes les places</button>`+(q.stack==='all'||q.tmode==='mix'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
 }
 
 let view='tab';
-function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';$('v-odds').hidden=v!=='odds';if(v==='odds')window.oddsInit&&window.oddsInit();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
+/* sources 6 joueurs */
+let srcSk='40';
+const SRC={
+ '100':[
+  ['RangerPro · tournoi 6 joueurs, ante de BB, ranges faites à la main (pas un solveur)',[24.9,29.7,36.7,57.2,'78,3 % *']],
+  ['Pokerskill · solveur, cash 6 joueurs',[16.4,22.3,28.2,42.4,33.0]],
+  ['Grindlab · solveur, cash 6 joueurs',[16.4,19.2,23.7,42.7,22.2]],
+  ['Preflop Wizard · cash 6 joueurs (l\'ante ajoute 2 à 4 points)',[[15,17],[19,22],[25,28],[40,45],[39,47]]],
+  ['BeyondGTO · cash 6 joueurs',[17,22,28,42,44]]],
+ '50':[
+  ['RangerPro · tournoi 6 joueurs, ante de BB, faites à la main',[25.8,30.3,37.0,56.0,'74,1 % *']],
+  ['Preflop Wizard · page « preflop-charts », tableau 8 joueurs, ante 1 bb',['—',17,22,36,28]]],
+ '40':[
+  ['Preflop Wizard et BBZ · tournoi 40 bb (table de 9 supposée : le Lojack vaut le début de table à 6)',[23,28,36,51,35]],
+  ['Preflop Wizard · foire aux questions : première place à 6 joueurs',[[22,26],'—','—','—','—']],
+  ['BeyondGTO · tournoi à 8 joueurs, ante de BB, jetons seuls',[24,29,37,52,'83 % *']],
+  ['RangerPro · tournoi 6 joueurs, entre 25 bb et 50 bb (pas de page à 40 bb)',[[24.7,25.8],[30.3,30.8],[36.8,37.0],[47.8,56.0],'74 à 76 % *']],
+  ['Preflop Wizard · page « preflop-charts », tableau 8 joueurs, ante 1 bb',['—',17,23,35,27]]],
+ '20':[
+  ['RangerPro · tournoi 6 joueurs, ante de BB, faites à la main',[24.0,27.6,33.6,45.4,'75,6 % *']],
+  ['BeyondGTO · tournoi à 8 joueurs, ante de BB, jetons seuls',[22,26,32,42,'84 % *']],
+  ['Preflop Wizard · page « preflop-charts », tableau 8 joueurs, ante 1 bb',['—',18,24,36,27]]],
+ '10':[
+  ['RangerPro · tournoi 6 joueurs, ante de BB (relances et tapis)',[22.5,27.0,30.9,37.6,'66,2 % *']],
+  ['Preflop Wizard · 6 joueurs, tapis ou coucher',[20,26,38,52,58]],
+  ['BeyondGTO · tournoi à 8 joueurs, ante de BB, jetons seuls',[23,28,33,41,'79 % *']]]};
+const SRCNOTE={
+ '100':'<b>À 100 bb, les sources ne s\'accordent pas.</b> Les solveurs cash donnent 16 à 17 % en début de table ; RangerPro, qui a bâti ses ranges à la main pour le tournoi avec ante, donne 25 %. Il le dit lui-même : « ranges d\'étude pratiques, pas des ranges d\'équilibre ». L\'ante de grosse blinde élargit les ranges de 2 à 4 points (Preflop Wizard), ce qui explique une partie de l\'écart, pas tout. Ce logiciel reprend la version solveur (son pourcentage ne compte pas les mains que le solveur joue une fois sur deux, qui s\'y ajoutent) ; si ta table paie trop, tu peux ouvrir un peu plus large.',
+ '50':'<b>À 50 bb, une seule source à 6 joueurs en tournoi (RangerPro).</b> Elle reste à 26 % en début de table, comme à 100 bb. Les chiffres 8 joueurs de Preflop Wizard sont nettement plus serrés pour le hijack et le cutoff : ils contredisent même la page « MTT » du même site, qui donne 28 % et 36 % à 40 bb. Je ne les ai pas retenus.',
+ '40':'<b>À 40 bb, les sources de tournoi s\'accordent</b> : 23 à 26 % en début de table à 6 joueurs, 28 à 31 % au hijack, 36 à 37 % au cutoff, 48 à 56 % au bouton. Seul le tableau 8 joueurs de Preflop Wizard (« preflop-charts ») est plus serré, et il est isolé. Les listes de mains de ce logiciel, bâties sur les limites publiées, couvrent un peu moins de mains que ces pourcentages.',
+ '20':'<b>À 20 bb, il ne faut pas comparer des pommes et des poires.</b> Les sources comptent toutes les ouvertures (mini-relance ET tapis) ; ce logiciel ne montre que le tapis (équilibre tapis ou coucher), donc sa range paraît bien plus étroite. Les sources s\'accordent sur 22 à 24 % en début de table et 42 à 45 % au bouton pour <i>ouvrir</i> à 20 bb.',
+ '10':'<b>À 10 bb, tout le monde est en tapis ou coucher,</b> donc la comparaison est directe. Les trois sources vont de 20 % à 23 % en début de table et de 37 % à 52 % au bouton ; l\'écart vient surtout du modèle (jetons seuls ou ICM, relances incluses ou non). Le logiciel tombe dans cette fourchette à chaque place.'};
+const SRCH=[
+ ['Début de table (UTG)','44+, A3s+, K7s+, Q9s+, J9s+, T8s+, 98s, 76s, AJo+, KQo','22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s, 87s, 76s, 65s, ATo+, KTo+, QTo+, JTo','__app_LJ'],
+ ['Hijack (HJ)','33+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, 65s, 54s, ATo+, KJo+, QJo','22+, A2s+, K6s+, Q6s+, J7s+, T7s+, 98s-96s, 87s-86s, 76s, 65s, 54s, A8o+, KTo+, QTo+, JTo, T9o','__app_HJ']];
+const SFOR=[
+ ['Poker Académie · bibibiatch (2018)','Guide « Quelles mains relancer en MTT 6-max selon les stacks ». Ranges publiées en images, pour 20 bb et plus, sans ICM, frontière floue de ±5 bb. Repères écrits : en début de table, 77 s\'ouvre à 23 bb et 66 non ; 52s seulement à 40 bb et plus. Hijack : J9s à 32 bb, T7s à 40 bb et plus. Cutoff : 87s à 19 bb, A8o à 30 bb et plus. Bouton : 65s vers 20 bb, 42s à 65 bb. Sous 15-20 bb, passer aux tableaux de tapis.'],
+ ['Poker Académie · discussion du guide','Zones proposées dans la discussion : 15-25 bb (ouvrir ou pousser), 26-35 bb, plus de 35 bb. « 20 bb- » veut dire : pousse si ton tapis effectif est inférieur, sinon ouvre. Une coquille a été relevée (« fold sous 25 bb » pour 65s, à lire 15 bb). La question de savoir si ces ranges ont été comparées à un solveur reste sans réponse.'],
+ ['Club Poker · fils « ranges d\'open 6-max » (2019-2020)','Des ranges publiées en images (illisibles ici). Réactions écrites : « vraiment trop tight, surtout en 6-max » pour les unes ; un joueur de cash propose, en tournoi au bouton, de remplacer K6o-K8o par 56s, 76s et 86s, plus faciles à jouer après le flop.'],
+ ['2+2 · « 6max Hypers: developing hand ranges » (2017)','Au bouton à 15 bb : relance ou tapis avec 99+, ATs+, AJo+, complétés par environ autant de mains de bluff (K8o, Q8o, T8s, 96s-98s, 85s-87s, 75s-76s, 65s, 54s). Un répondant : utiliser la même range à 10 bb et à 5 bb, c\'est jouer n\'importe comment. Un autre : les tableaux sont un mauvais outil d\'équilibre, parce que l\'ICM compte.'],
+ ['2+2 · fil sur les tapis de 15 bb et moins','À 12-15 bb : mini-relancer toutes ses ouvertures si tu es meilleur que les blindes, tout pousser si tu es moins bon. Range de tapis proposée : paires, as, KQo, JT et T9 assortis. Chiffres cités par l\'auteur pour le bouton : 43 % (avec ICM) ou 36 % (pour gagner) ; je n\'ai pas pu les vérifier.'],
+ ['Preflop Wizard · page tournoi','« Dans un tournoi à 6 joueurs, la première place ouvre 22 à 26 % » (cinq joueurs derrière). C\'est le seul chiffre 6 joueurs de la page ; les autres sont donnés pour 9 joueurs.'],
+ ['BBZ Poker · tournoi à 40 bb (places à 9)','UTG 17 %, UTG+1 19,4 %, LJ 23 %, HJ 28 %, CO 36 %, BTN 51 %. Limites : au hijack, assorties jusqu\'à 97s et T7s ; au cutoff jusqu\'à J6s, T6s, 96s, 86s, dépareillées jusqu\'à T9o, J9o, Q9o, K9o ; au bouton assorties jusqu\'à 75s, 85s, 95s, dépareillées jusqu\'à 98o, T8o, J8o, Q8o.']];
+const SRCSUM=`<ul class="li"><li><b>À 40-50 bb, les sources de tournoi se recoupent</b> (23-26 % en tête de table à 6 joueurs). Le tableau de ce logiciel est un peu plus serré que ces chiffres : vois la ligne en jaune ci-dessus.</li><li><b>À 100 bb, c'est le point faible :</b> les solveurs cash (16-17 %) sont bien plus serrés que la source pratique de tournoi (25 %). Le logiciel est du côté solveur. À l'ante près (+2 à 4 points), ouvrir un peu plus large est défendable.</li><li><b>À 20 bb, le tableau montre seulement le tapis.</b> Les ouvertures complètes (mini-relance et tapis) sont plus larges : 22-24 % en tête de table, 42-45 % au bouton.</li><li><b>À 10 bb,</b> la comparaison directe tient : 20-23 % en tête de table, 37-52 % au bouton selon le modèle.</li><li><b>Aucune source n'est un solveur de tournoi 6 joueurs par tapis.</b> Les ranges de RangerPro sont faites à la main ; Preflop Wizard et BeyondGTO donnent des pourcentages sans toutes les mains. Les guides de forum sont des repères, pas des preuves.</li></ul>`;
+const cellTxt=v=>Array.isArray(v)?fmt(v[0])+' à '+fmt(v[1])+' %':typeof v==='number'?fmt(v)+' %':v;
+function appSix(sk){const old=TS;useTable('6');try{return D[sk].pos.map((p,k)=>state(sk,k).pct)}finally{useTable(old)}}
+function renderSrc(){
+  $('srcsk').innerHTML=['100','50','40','20','10'].map(k=>`<button data-sk="${k}" aria-pressed="${k===srcSk}">${k} bb</button>`).join('');
+  const rows=SRC[srcSk],app=appSix(srcSk),P=['UTG','HJ','CO','BTN','SB'];
+  let lo=[],hi=[];for(let c=0;c<5;c++){const v=[];rows.forEach(r=>{const x=r[1][c];if(Array.isArray(x))v.push(x[0],x[1]);else if(typeof x==='number')v.push(x)});lo[c]=v.length?Math.min(...v):null;hi[c]=v.length?Math.max(...v):null}
+  const kind=srcSk==='20'||srcSk==='10'?'Ce logiciel (équilibre tapis ou coucher)':srcSk==='100'?'Ce logiciel (solveur cash, sans ante)':'Ce logiciel (Preflop Wizard, tournoi)';
+  $('srctbl').innerHTML=`<thead><tr><th>Source</th>${P.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>`+
+   `<tr class="me"><td>${kind}</td>${app.map((x,c)=>`<td>${fmt(x)} %${c===4&&srcSk==='100'?' †':''}</td>`).join('')}</tr>`+
+   rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(cellTxt).map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')+
+   `<tr class="rg"><td>Fourchette des sources (hors ce logiciel)</td>${lo.map((l,c)=>`<td>${c===4?'—':l===null?'—':l===hi[c]?fmt(l)+' %':fmt(l)+' à '+fmt(hi[c])+' %'}</td>`).join('')}</tr></tbody>`;
+  const cmp=P.slice(0,4).map((p,c)=>lo[c]===null?null:app[c]<lo[c]-.5?[p,'sous']:app[c]>hi[c]+.5?[p,'au-dessus']:[p,'dans']).filter(Boolean);
+  const below=cmp.filter(x=>x[1]==='sous').map(x=>x[0]),above=cmp.filter(x=>x[1]==='au-dessus').map(x=>x[0]);
+  const cmpTxt=srcSk==='20'?'':below.length||above.length?`<br><b>Ce logiciel par rapport à la fourchette :</b> ${below.length?`en dessous à ${below.join(', ')}`:''}${below.length&&above.length?' ; ':''}${above.length?`au-dessus à ${above.join(', ')}`:''}.`:'<br><b>Ce logiciel par rapport à la fourchette :</b> dans la fourchette à chaque place.';
+  $('srcnote').innerHTML=SRCNOTE[srcSk]+cmpTxt+`<br><small>* petite blinde : le total compte les limps (paiement de la grosse blinde), donc il n'est pas comparable à une range de relance seule${srcSk==='100'?'. † petite blinde du logiciel : relance seulement':''}. « — » : pas de chiffre pour cette place.</small>`;
+  $('srchands').innerHTML=`<thead><tr><th>Place</th><th>Solveur cash (Pokerskill)</th><th>RangerPro (à la main, tournoi)</th><th>Ce logiciel (solveur)</th></tr></thead><tbody>`+SRCH.map(r=>{const id=r[3]==='__app_LJ'?'LJ':'HJ';const R_=RC[id];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>Toujours :</b> ${R_.a}<br><b>Parfois :</b> ${R_.h}</td></tr>`}).join('')+'</tbody>';
+  $('srcforum').innerHTML=SFOR.map(f=>`<div class="sf"><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
+  $('srcsum').innerHTML=SRCSUM}
+function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';$('v-odds').hidden=v!=='odds';$('v-src').hidden=v!=='src';if(v==='src')renderSrc();if(v==='odds')window.oddsInit&&window.oddsInit();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
+  else if(b.dataset.sk){srcSk=b.dataset.sk;renderSrc()}
   else if(b.dataset.ts){const key=D[st].pos[pi].key||D[st].pos[pi].id;useTable(b.dataset.ts);q.tmode=b.dataset.ts;save();const i=D[st].pos.findIndex(p=>(p.key||p.id)===key);pi=i<0?0:i;cur=null;render()}
   else if(b.dataset.qt){q.tmode=b.dataset.qt;if(q.tmode!=='mix')useTable(q.tmode);q.pos='all';save();qctrls();deal()}
   else if(b.dataset.s){st=b.dataset.s;pi=0;render()}
   else if(b.dataset.hm!==undefined){hm=b.dataset.hm==='1';render()}
   else if(b.dataset.p!==undefined){pi=+b.dataset.p;render()}
+  else if(b.dataset.ql!==undefined){q.limit=+b.dataset.ql;save();qctrls();deal()}
   else if(b.dataset.qs){q.stack=b.dataset.qs;q.pos='all';save();qctrls();deal()}
   else if(b.dataset.qp!==undefined){q.pos=b.dataset.qp;save();qctrls();deal()}
   else if(b.id==='qyes')answer(true);
@@ -722,14 +889,13 @@ if(q.delay===undefined)q.delay=10;
 $('qdelay').value=String(q.delay);
 $('qdelay').addEventListener('change',e=>{q.delay=+e.target.value;save();if(!q.delay){clearTimeout(timer);$('qbar').parentNode.hidden=true}});
 const LABS=[];for(let i=0;i<13;i++)for(let j=0;j<13;j++)LABS.push(lab(i,j));
-window.RMDATA={get D(){return D},get TS(){return TS},state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
+window.RMDATA={get D(){return D},get TS(){return TS},useTable,state,EQ,NASH,EQR,handName,gridHTML,labs:LABS};
 render();
 }
 
 {
 const $=id=>document.getElementById(id);
 const RM=()=>window.RMDATA;
-const posLbl=p=>p==='LJ'?(RM().TS==='6'?'UTG':'Lojack'):p;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -825,7 +991,7 @@ function whyOuts(s){
   return `<b>${s.outs} outs</b> : ${s.outs/4} hauteur${s.outs/4>1?'s':''} complète${s.outs/4>1?'nt':''} ta quinte, 4 cartes de chaque (${s.outs/4} × 4 = ${s.outs}).`}
 
 /* ===== EXERCICES ===== */
-const TYPES=[['all','Tous'],['pot','Cote du pot'],['ratio','Cote et mise max'],['outs','Compter les outs'],['eq','Règle du 2 et 4'],['call','Payer ou se coucher'],['imp','Cotes implicites'],['set','Miner un brelan'],['fe','Bluff et défense'],['push','Valeur d\'un tapis'],['bbcall','Défendre face à un tapis'],['icm','ICM']];
+const TYPES=[['all','Tous'],['pot','Cote du pot'],['ratio','Cote et mise max'],['outs','Compter les outs'],['eq','Règle du 2 et 4'],['call','Payer ou se coucher'],['imp','Cotes implicites'],['set','Miner un brelan'],['fe','Bluff et défense'],['push','Valeur d\'un tapis'],['bbcall','Défendre face à un tapis'],['icm','ICM'],['cases','Études de cas']];
 const distinctOpts=(ans,pool,n=4,minGap=0,num=null)=>{const out=[ans];for(const p of shuffle([...pool])){if(out.length>=n)break;if(p===ans||out.includes(p))continue;if(num&&out.some(o=>Math.abs(num(o)-num(p))<minGap))continue;out.push(p)}return shuffle(out)};
 function mkPot(){
   const v=ri(0,2);
@@ -916,14 +1082,14 @@ function nashCls(S,pos){const P=RM().NASH[S].find(p=>p.id===pos),cls={};for(cons
 function mkBBcall(){
   const R=RM();
   for(let t=0;t<200;t++){
-    const S=pick([10,15,20]),pos=pick(RM().TS==='6'?['LJ','HJ','CO','BTN','SB']:['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);
+    const S=pick([10,20]),pos=pick(['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);
     const hand=pick(R.labs);const need=(S-1)/(2*S+1.5)*100;const eq=eqrOf(S,pos,hand);
     if(Math.abs(eq-need)<3)continue;
     const call=eq>=need;const {cls,P}=nashCls(S,pos);
     const a=ri(0,3);let b=a;if(hand.length===2||hand[2]==='o')while(b===a)b=ri(0,3);else b=a;
     const h=[{r:hand[0],s:a},{r:hand[1],s:b}];
     const pct=R.EQR[S][pos].pct;
-    return {kind:'Défendre face à un tapis',cards:cardsRow(h,'Ta main (grosse blinde)'),q:`Tapis effectif ${S} bb. Le joueur en ${posLbl(pos)} fait tapis (sa range de tapis : environ ${n0(pct)} % des mains). Tout le monde se couche avant toi. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
+    return {kind:'Défendre face à un tapis',cards:cardsRow(h,'Ta main (grosse blinde)'),q:`Tapis effectif ${S} bb. Le joueur en ${pos} fait tapis (sa range de tapis : environ ${n0(pct)} % des mains). Tout le monde se couche avant toi. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',
       why:`Tu paies ${S-1} de plus pour un pot final de ${S} + ${S} + 1,5 = ${n1(2*S+1.5)}. Equity minimale : ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>.<br>Contre sa range de tapis, ${hand} a <b>${n1(eq)} %</b> d'equity. ${call?`${n1(eq)} ≥ ${n1(need)} : payer.`:`${n1(eq)} &lt; ${n1(need)} : se coucher.`}<br><span class="hyp">Plus la range adverse est large, plus ta main a d'equity. Voici sa range de tapis (vert = toujours, jaune = parfois) :</span>${miniGridHTML(cls,hand)}<span class="hyp">Simplification : on suppose qu'aucun autre joueur ne peut payer après toi.</span>`}}
   return mkPot()}
 function mkIcm(){
@@ -1097,7 +1263,7 @@ ${T('Pourquoi c\'est fort','Au lieu de « payer et espérer », tu relances : l\
 </div>
 </div>
 ${EXs('S\'entraîner : bluff et défense','fe')}`}},
-{id:'c8',t:'8. Préflop : tapis et défense',h:()=>{const q=[10,15,20].map(S=>`<tr><td>${S} bb</td><td>${S-1} ÷ ${n1(2*S+1.5)}</td><td><b>${P1((S-1)/(2*S+1.5)*100)}</b></td></tr>`).join('');
+{id:'c8',t:'8. Préflop : tapis et défense',h:()=>{const q=[10,20].map(S=>`<tr><td>${S} bb</td><td>${S-1} ÷ ${n1(2*S+1.5)}</td><td><b>${P1((S-1)/(2*S+1.5)*100)}</b></td></tr>`).join('');
 const r=RM().EQR;const g=h=>RM().labs.indexOf(h);
 return `
 <div class="cols">
@@ -1112,8 +1278,8 @@ return `
 <h2>Payer un tapis : la grosse blinde</h2>
 <div class="scroll"><table><thead><tr><th>Tapis</th><th>Calcul</th><th>Equity requise</th></tr></thead><tbody>${q}</tbody></table></div>
 <p class="read">Tu es en grosse blinde (1 bb déjà posée), pot de départ 2,5 bb, un seul tapis à payer.</p>
-<p>Ton equity dépend de <b>la range qui pousse</b>. Même main, deux adversaires, à 15 bb :</p>
-<div class="calc">A9o contre le bouton (${P0(r[15].BTN.pct)} des mains) : <b>${P1(r[15].BTN.eq[g('A9o')])}</b> → ${r[15].BTN.eq[g('A9o')]>=44.4?'payer':'se coucher'}.<br>A9o contre le début de table (${P0(r[15].UTG.pct)}) : <b>${P1(r[15].UTG.eq[g('A9o')])}</b> → ${r[15].UTG.eq[g('A9o')]>=44.4?'payer':'se coucher'}.</div>
+<p>Ton equity dépend de <b>la range qui pousse</b>. Même main, deux adversaires, à 20 bb (il te faut ${P1(19/41.5*100)}) :</p>
+<div class="calc">A9o contre le bouton (${P0(r[20].BTN.pct)} des mains) : <b>${P1(r[20].BTN.eq[g('A9o')])}</b> → ${r[20].BTN.eq[g('A9o')]>=19/41.5*100?'payer':'se coucher'}.<br>A9o contre le hijack (${P0(r[20].HJ.pct)}) : <b>${P1(r[20].HJ.eq[g('A9o')])}</b> → ${r[20].HJ.eq[g('A9o')]>=19/41.5*100?'payer':'se coucher'}.</div>
 ${T('Lien avec tes ranges','Les tableaux de tapis de l\'onglet Tableau sont les mains que les autres poussent. Plus la place est tardive, plus leur range est large, et plus tu peux payer avec des mains moyennes.')}
 </div>
 </div>
@@ -1163,6 +1329,132 @@ ${EXs('S\'entraîner : ICM','icm')}`}},
 </div>
 </div>`}
 ];
+
+/* ===== THEORIE (suite) ===== */
+const EXl=(label,type,lim)=>`<button class="btn" data-go="${type}" data-lim="${lim}">${label}</button>`;
+const TBL=(head,rows)=>`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+const combN=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r};
+CH.push(
+{id:'c11',t:'11. L\'aide-mémoire à connaître par cœur',h:()=>{
+  const outs=[2,3,4,6,8,9,12,15].map(o=>`<tr><td>${o}</td><td>${P0(eq1(o,47))}</td><td>${P0(eq1(o,46))}</td><td>${P0(eq2(o))}</td><td>${2*o} % / ${4*o} %</td></tr>`).join('');
+  const stl=[2.2,2].map(R=>`<tr><td>${n1(R)} bb</td><td>${P0(R/(R+2.5)*100)}</td><td>${P0(R/(R+1.5)*100)}</td><td>${P0((R-1)/(R+2.5+R-1)*100)}</td></tr>`).join('');
+  return `
+<p class="read" style="margin-top:0">Pour décider vite, il faut ne plus calculer. Cette page rassemble les <b>chiffres à connaître</b>. Apprends-les par blocs, puis entraîne-toi au chrono (dernier chapitre).</p>
+<div class="cols">
+<div>
+<h2>1. Mise adverse → ce qu'il te faut</h2>
+${TBL(['Mise adverse','Cote','Equity pour payer','Folds pour bluffer','Défense (MDF)'],potTable())}
+<p class="read">À retenir : <b>1/3 → 20 %, 1/2 → 25 %, 2/3 → 29 %, pot → 33 %</b>. Les folds pour bluffer, c'est la mise ÷ (pot + mise).</p>
+<h2>2. Outs → equity</h2>
+${TBL(['Outs','Flop, 1 carte','Turn, 1 carte','Flop, 2 cartes','Règle 2 / 4'],outs)}
+<p class="read">À retenir : <b>4 outs ≈ 9 % ; 8 outs ≈ 17 % (1 carte) ou 32 % (2) ; 9 outs ≈ 19 % ou 35 % ; 15 outs ≈ 54 % (2 cartes)</b>.</p>
+</div>
+<div>
+<h2>3. Préflop : les seuils</h2>
+${TBL(['Ouverture','Folds requis (avec ante)','Sans ante','Equity BB pour payer'],stl)}
+<p class="read">La grosse blinde (1 bb déjà posée) ne paie qu'<b>un peu plus de 1 bb pour gagner presque 5 bb</b> : c'est pour cela qu'elle défend si large.</p>
+${TBL(['Situation','Seuil'],`<tr><td>Payer un tapis en grosse blinde, 10 bb</td><td><b>${P0(9/21.5*100)}</b></td></tr><tr><td>Payer un tapis en grosse blinde, 20 bb</td><td><b>${P0(19/41.5*100)}</b></td></tr><tr><td>Tapis de 10 bb : folds requis (0 % d'equity)</td><td>${P0(10/12.5*100)}</td></tr><tr><td>Tapis de 20 bb : folds requis</td><td>${P0(20/22.5*100)}</td></tr><tr><td>Miner un brelan</td><td>tapis effectif ≥ <b>15 ×</b> l'appel</td></tr><tr><td>Brelan au flop avec une paire</td><td><b>12 %</b> (1 fois sur 8,5)</td></tr><tr><td>Tirage couleur au flop avec 2 cartes assorties</td><td><b>11 %</b></td></tr>`)}
+<h2>4. Les trois questions de 3 secondes</h2>
+<ul class="li"><li><b>Où suis-je ?</b> Place, tapis effectif, qui a déjà parlé. Cela fixe la range.</li><li><b>Que dit le prix ?</b> Mise ÷ (pot + 2 × mise) : tu connais déjà 20 / 25 / 29 / 33.</li><li><b>Combien j'ai ?</b> Outs × 2 (une carte) ou × 4 (deux cartes) ; au-delà de 8 outs, retire (outs − 8).</li></ul>
+${T('Astuce','Ne cherche pas la valeur exacte : cherche de quel côté du seuil tu es. 17 % contre 25 % et 34 % contre 25 % ne demandent aucun calcul fin.')}
+</div>
+</div>
+<p class="go">${EXl('S\'entraîner : cote du pot, chrono 15 s','pot',15)} ${EXl('S\'entraîner : compter les outs, chrono 15 s','outs',15)} ${EXl('S\'entraîner : règle du 2 et 4, chrono 8 s','eq',8)}</p>`}},
+{id:'c12',t:'12. Combinatoire, blockers et tirages à rebours',h:()=>{
+  const eg=(h)=>{const R=RM();return R.EQ[h]?[R.EQ[h][0],R.EQ[h][1]]:[0,0]};
+  const rows=['AA','AKs','AKo','77','A5s','T9s','KQo','72o'].map(h=>{const [a,b]=eg(h);return `<tr><td>${RM().handName(h)}</td><td>${n1(a)} %</td><td>${n1(b)} %</td></tr>`}).join('');
+  const bdf=combN(10,2)/combN(47,2)*100;
+  return `
+<div class="cols">
+<div>
+<h2>Compter les combinaisons</h2>
+<p>Une main de départ se compte en <b>combos</b> (combinaisons de cartes) :</p>
+<ul class="li"><li><b>Une paire</b> (AA) : 6 combos.</li><li><b>Deux cartes assorties</b> (AKs) : 4 combos.</li><li><b>Deux cartes dépareillées</b> (AKo) : 12 combos.</li><li>Il y a en tout <b>1 326 combos</b> de départ.</li></ul>
+<div class="calc"><b>Exemple :</b> AA, KK, QQ et AK font 6 + 6 + 6 + 16 = <b>34 combos</b>, soit ${P1(34/1326*100)} des mains. C'est le « risque qu'un joueur derrière ait une main premium » de l'entraînement.</div>
+<h2>Les blockers</h2>
+<p>Les cartes que tu tiens <b>retirent des combos</b> à ton adversaire. C'est une information gratuite.</p>
+<div class="calc">Tu as A♠ K♦ :<br>AA passe de 6 à <b>3</b> combos (il reste 3 as).<br>KK passe de 6 à <b>3</b>.<br>AK passe de 16 à 3 × 3 = <b>9</b>.<br>Total premium adverse : 3 + 3 + 6 (QQ) + 9 = 21 combos au lieu de 34.</div>
+<p style="margin-top:10px">C'est pourquoi un <b>A5s</b> est un bon bluff de relance : il bloque AA et AK, les mains qui te paieraient.</p>
+</div>
+<div>
+<h2>Les tirages à rebours (backdoor)</h2>
+<p>Un tirage <b>à rebours</b> demande deux cartes précises, à la turn <i>et</i> à la river.</p>
+<div class="calc"><b>Couleur à rebours</b> (tu as 2 cartes assorties, une sur le flop, 10 cartes de la couleur restent) :<br>C(10,2) ÷ C(47,2) = 45 ÷ 1 081 = <b>${P1(bdf)}</b>.</div>
+<p style="margin-top:10px">Ce n'est pas énorme, mais ça s'ajoute aux autres atouts de ta main (une paire, des overcards). Ne la compte pas comme un vrai tirage : <b>environ 4 %</b>.</p>
+<h2>L'equity dépend de la range d'en face</h2>
+${TBL(['Main','Contre une main au hasard','Contre les 10 % meilleures mains'],rows)}
+<p class="read">Une main faible contre une main au hasard peut devenir très faible contre une bonne range. <b>La question n'est jamais « ma main est-elle bonne ? » mais « contre quelles mains ? »</b></p>
+</div>
+</div>
+${T('À retenir','Compte les combos de ton adversaire quand tu hésites à payer à la river : peu de combos de bluffs = couche-toi, beaucoup = paie.')}
+${EXs('S\'entraîner : compter les outs','outs')}`}},
+{id:'c13',t:'13. La river : value, bluffs et bluff-catchers',h:()=>{
+  const sizes=[[1/3,'1/3 du pot'],[1/2,'la moitié du pot'],[2/3,'2/3 du pot'],[1,'le pot'],[2,'2 fois le pot']].map(([f,n])=>`<tr><td>${n}</td><td>${P0(f/(1+2*f)*100)}</td><td>1 bluff pour ${n1((1+f)/f)} mains de valeur</td></tr>`).join('');
+  const need=75/(100+150)*100;
+  return `
+<div class="cols">
+<div>
+<h2>Trois types de mains à la river</h2>
+<ul class="li"><li><b>Mains de valeur :</b> tu veux être payé. Tu mises.</li><li><b>Bluffs (air) :</b> aucune chance de gagner au showdown. Tu mises seulement si l'adversaire se couche assez souvent.</li><li><b>Bluff-catchers :</b> main moyenne qui bat des bluffs mais perd contre la valeur. Tu ne mises pas ; tu <b>paies</b> quand il y a assez de bluffs en face.</li></ul>
+<h2>Payer un bluff-catcher</h2>
+<p>Face à une mise, ton « equity » est <b>la part de bluffs dans sa range de mises</b>.</p>
+<div class="calc"><b>Exemple :</b> pot de 100, il mise 75.<br>Il te faut 75 ÷ (100 + 75 + 75) = <b>${P0(need)}</b> de bluffs dans sa range de mises.<br>Il a 9 combos de mains de valeur (3 sets de 3 combos). Pour que payer rapporte, il lui faut au moins B bluffs avec B ÷ (B + 9) ≥ ${n2(need/100)} : B ≥ ${n1(9*need/(100-need))}, soit <b>4 combos</b> de bluffs.<br>S'il en a 9 (tirages ratés), tu paies. S'il n'en a que 2, tu te couches.</div>
+</div>
+<div>
+<h2>La taille de ta mise fixe tes bluffs</h2>
+${TBL(['Ta mise','Part de bluffs','Équilibre'],sizes)}
+<p class="read">Plus la mise est grosse, plus tu peux bluffer : tu demandes à l'adversaire de risquer beaucoup pour gagner peu.</p>
+<h2>Contre un vrai joueur : exploiter</h2>
+<ul class="li"><li><b>Joueur passif qui mise gros à la river :</b> presque jamais un bluff. Couche tes bluff-catchers.</li><li><b>Joueur agressif qui bluffe souvent :</b> paie plus large que l'équilibre.</li><li><b>Joueur qui se couche trop :</b> bluffe plus, avec de petites mises.</li><li><b>Joueur qui paie trop :</b> ne bluffe presque jamais. Mise pour la valeur, avec des mains moyennes aussi.</li></ul>
+${T('À retenir','L\'équilibre te dit où est la limite ; l\'exploitation te dit de quel côté de la limite se trouve ton adversaire. Les chiffres sont les mêmes, la décision change.')}
+</div>
+</div>
+${EXs('S\'entraîner : bluff et défense','fe')}`}},
+{id:'c14',t:'14. Préflop approfondi : le calcul derrière les ranges',h:()=>{
+  const nbs=[1,2,3,4,5,8].map(N=>`<tr><td>${N}</td>${[.6,.7,.8].map(f=>`<td>${P0(Math.pow(f,N)*100)}</td>`).join('')}</tr>`).join('');
+  const withA=2.2/(2.2+2.5)*100,noA=2.2/(2.2+1.5)*100;
+  return `
+<div class="cols">
+<div>
+<h2>Pourquoi voler : le calcul du bouton</h2>
+<p>Tu ouvres à 2,2 bb. Si tout le monde se couche, tu gagnes le pot de départ : <b>2,5 bb</b> (petite blinde 0,5 + grosse blinde 1 + ante 1).</p>
+<div class="formula">Folds requis = <b>mise</b> ÷ (mise + pot de départ)</div>
+<div class="calc">Avec l'ante de grosse blinde : 2,2 ÷ (2,2 + 2,5) = <b>${P0(withA)}</b>.<br>Sans ante (cash) : 2,2 ÷ (2,2 + 1,5) = <b>${P0(noA)}</b>.</div>
+<p style="margin-top:10px">L'ante fait baisser le seuil de ${P0(noA)} à ${P0(withA)} : <b>c'est pour cela que les ranges de tournoi avec ante sont plus larges que celles du cash</b>. Ce seuil ne compte que les folds ; quand on te paie, ta main et ta position t'aident encore.</p>
+<h2>Pourquoi les ranges s'élargissent vers le bouton</h2>
+<p>Pour gagner le pot, <b>tous</b> les joueurs derrière toi doivent se coucher. Plus il y en a, moins c'est probable.</p>
+${TBL(['Joueurs derrière toi','Chacun se couche 60 %','70 %','80 %'],nbs)}
+<p class="read">Avec 5 joueurs derrière toi qui se couchent chacun 80 % du temps, tous se couchent seulement ${P0(Math.pow(.8,5)*100)} du temps, bien sous les ${P0(withA)} requis : il faut une vraie main. Au bouton (2 joueurs derrière), ${P0(Math.pow(.7,2)*100)} suffisent : la range s'élargit.</p>
+</div>
+<div>
+<h2>6 joueurs ou 9 : la même place, pas la même range</h2>
+<p>Une place ne se définit pas par son nom, mais par le <b>nombre de joueurs derrière</b>. Le début de table à 6 (5 derrière) a la même range que le Lojack à 9. C'est le nombre derrière toi qui fixe la fréquence de coucher de tous.</p>
+<h2>Pourquoi les ranges rétrécissent avec le tapis… jusqu'à un point</h2>
+<ul class="li"><li><b>100 bb :</b> beaucoup d'argent derrière : les mains qui jouent bien après le flop gagnent de la valeur. Les sources divergent beaucoup (16 à 25 % en début de table).</li><li><b>40-50 bb :</b> les sources de tournoi s'accordent (23 à 26 % en début de table) ; les ranges restent proches de celles de 100 bb.</li><li><b>15-20 bb :</b> relancer puis se coucher coûte cher : la range d'ouverture rétrécit (RangerPro : de 25 % à 18 % en début de table), et on bascule vers tapis ou coucher.</li><li><b>10 bb :</b> le pot de départ vaut un quart de ton tapis : on pousse large de nouveau.</li></ul>
+<h2>Les mains qui se jouent « par la frontière »</h2>
+<ul class="li"><li><b>As faibles assortis (A5s-A2s) :</b> bloquent les as, font des couleurs. Ils s'ouvrent plus tôt que les dépareillés.</li><li><b>Petites paires :</b> font un brelan 12 % du temps ; elles passent à tapis quand le tapis ne permet plus de les miner.</li><li><b>Gros dépareillés (KJo, QJo) :</b> souvent dominés quand on te paie. Ils s'ouvrent tard.</li></ul>
+${T('À retenir','Regarde chaque range comme la réponse à une question : combien de joueurs peuvent me payer, et combien j\'ai à risquer ?')}
+</div>
+</div>
+${EXs('S\'entraîner : valeur d\'un tapis','push')} ${EXs('S\'entraîner : défendre face à un tapis','bbcall')}`}},
+{id:'c15',t:'15. Décider vite : transformer tout ça en automatisme',h:()=>`
+<p class="read" style="margin-top:0">En tournoi, tu as <b>quelques secondes</b> par décision, pas le temps de poser une division. Le but n'est donc pas de calculer plus vite : c'est de <b>ne plus calculer</b> pour les cas courants, et de garder ton temps pour les cas rares.</p>
+<div class="cols">
+<div>
+<h2>Ce qui doit devenir automatique</h2>
+<ul class="li"><li><b>Préflop :</b> ouvrir ou se coucher selon la place et le tapis. À force de revoir les mêmes grilles, la réponse vient avant la question.</li><li><b>La cote du pot :</b> 1/3 → 20 %, 1/2 → 25 %, 2/3 → 29 %, pot → 33 %.</li><li><b>Les outs :</b> couleur 9, suite ouverte 8, ventrale 4, deux overcards 6 (douteux).</li><li><b>Equity :</b> × 2 par carte à venir ; × 4 sur le flop avec deux cartes ; au-delà de 8 outs, retire (outs − 8).</li><li><b>Tapis :</b> miner un brelan à 15 × l'appel ; tapis ou coucher à 10-20 bb.</li></ul>
+<h2>Ce qui ne doit jamais l'être</h2>
+<ul class="li"><li>Les situations d'<b>ICM</b> près des prix : prends ton temps.</li><li>Les adversaires qui sortent du lot (un joueur qui fait quelque chose d'inhabituel).</li><li>Les grosses décisions pour tout ton tapis : utilise ta réserve de temps.</li></ul>
+</div>
+<div>
+<h2>L'échelle d'entraînement</h2>
+<ol class="li"><li><b>Sans chrono</b> jusqu'à 80 % de réussite par type. Comprends pourquoi.</li><li><b>Chrono long (15 s)</b> : le bon réflexe, sans panique.</li><li><b>Chrono moyen (8 s)</b> : tu n'as plus le temps de calculer, tu dois reconnaître.</li><li><b>Chrono court (4 s)</b> : le rythme réel d'une table rapide.</li></ol>
+<p>Le chrono se règle en haut de l'onglet Exercices, et dans l'Entraînement (ranges) : 6 s, 4 s ou 2 s par main. Quand le temps est écoulé, la main compte comme ratée : en vrai, une décision trop lente est automatiquement un coucher.</p>
+<p class="go">${EXl('Chrono 15 s : cote du pot','pot',15)} ${EXl('Chrono 8 s : tous types','all',8)} ${EXl('Chrono 4 s : tous types','all',4)}</p>
+${T('Pour garder la tête froide','Après deux décisions ratées d\'affilée, respire cinq secondes avant la suivante. La vitesse s\'acquiert en gardant un rythme régulier, pas en accélérant quand ça va mal.')}
+</div>
+</div>`}
+);
 
 /* ===== ETUDES DE CAS ===== */
 function rangeStep(sk,posId,hand,intro){
@@ -1233,13 +1525,13 @@ const CASES=[
     {q:'Tu le connais : un joueur passif qui ne mise gros à la river que quand il a le roi ou mieux. Tu paies ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`Sa range de mises contient presque aucun bluff : tu gagnes bien moins que 33 %. Couche-toi, même avec une paire d'as.`},
     {q:'Autre joueur : agressif, il bluffe souvent à la river quand le tableau est sec. Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Si au moins 1 mise sur 3 est un bluff ou une main moins bonne, ta main gagne assez. Contre un bluffeur, ta paire d'as est un call rentable.`}
   ],lesson:`À la river, le chiffre (33 %) est le même ; ce qui change, c'est <b>la fréquence de bluff de l'adversaire</b>. C'est là que lire les joueurs rapporte.`}}},
-{id:'cs8',title:'Défendre ta grosse blinde face à un tapis',tag:'Tournoi · 10 à 20 bb',sum:'Quatre tapis, quatre décisions : l\'equity dépend de la range qui pousse.',build(){
-  const R=RM(),sets=[[15,'BTN','A9o'],[15,'LJ','A9o'],[10,'SB','K5o'],[20,'CO','KTo']];
+{id:'cs8',title:'Défendre ta grosse blinde face à un tapis',tag:'Tournoi · 10 et 20 bb',sum:'Quatre tapis, quatre décisions : l\'equity dépend de la range qui pousse.',build(){
+  const R=RM(),sets=[[10,'UTG','A8o'],[10,'CO','A8o'],[20,'HJ','A9o'],[20,'BTN','A9o']];
   const steps=sets.map(([S,pos,hand],i)=>{const need=(S-1)/(2*S+1.5)*100,eq=eqrOf(S,pos,hand),call=eq>=need,{cls}=nashCls(S,pos),pct=R.EQR[S][pos].pct;
     return {intro:i===0?'Tu es en grosse blinde. Tout le monde se couche jusqu\'au joueur qui fait tapis. On suppose que personne d\'autre ne peut payer.':null,cards:`${cardsRow([{r:hand[0],s:0},{r:hand[1],s:hand.length===2||hand[2]==='o'?1:0}],'Ta main')}`,
-      q:`Tapis effectif ${S} bb. Le joueur en ${posLbl(pos)} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
+      q:`Tapis effectif ${S} bb. Le joueur en ${pos} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
       why:`Il te faut ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>. Contre sa range, ${hand} a <b>${n1(eq)} %</b> → ${call?'payer':'se coucher'}.${miniGridHTML(cls,hand)}`}});
-  return {hand:[],board:[],steps,lesson:`<b>La même main change de valeur selon la range qui pousse</b> : A9o paie contre un bouton à 15 bb mais pas contre un début de table. Plus la range adverse est large, plus tu défends.`}}},
+  return {hand:[],board:[],steps,lesson:`<b>La même main change de valeur selon la range qui pousse</b> : A8o paie contre un cutoff à 10 bb mais pas contre un début de table, et A9o paie contre un bouton à 20 bb mais pas contre un hijack. Plus la range adverse est large, plus tu défends.`}}},
 {id:'cs9',title:'Pousser 10 bb au bouton',tag:'Tournoi · 10 bb',sum:'Le tableau dit « tapis ». L\'EV dit pourquoi.',build(){
   const D=2.5,S=10,e=.38,tot=2*S+D-1,Ecalled=e*tot-S,f=.7,ev=f*D+(1-f)*Ecalled,fmin=-Ecalled/(D-Ecalled),ev2=.35*D+.65*Ecalled;
   return {hand:sc(['As','5d']),board:[],steps:[
@@ -1274,13 +1566,176 @@ const CASES=[
   ],lesson:`<b>Plus le SPR est bas, plus une paire seule peut aller au tapis</b>. Plus il est haut, plus il faut une main forte ou un bon tirage.`}}}
 ];
 
+/* ===== ETUDES DE CAS (suite) ===== */
+const withT=(t,fn)=>{const R=RM(),old=R.TS;R.useTable(t);try{return fn()}finally{R.useTable(old)}};
+const inRange=(sk,posId,hand)=>{const R=RM(),S=R.D[sk],k=S.pos.findIndex(p=>p.id===posId);if(k<0)return false;const c=R.state(sk,k).cls[hand];return c==='in'||c==='prem'||c==='new'};
+const posIds=sk=>RM().D[sk].pos.map(p=>p.id);
+const opt3=(ans,pool)=>distinctOpts(ans,pool,4,0,null);
+const pctOpts=(v,extra)=>{const r=Math.round(v);return distinctOpts(r,[r+6,r-6,r+12,r-10,r+3,...(extra||[])].filter(x=>x>=3&&x<=95),4,3,x=>x).map(x=>x+' %')};
+function bbStep(S,pos,hand,intro){
+  const R=RM(),need=(S-1)/(2*S+1.5)*100,eq=eqrOf(S,pos,hand),call=eq>=need,{cls}=nashCls(S,pos),pct=R.EQR[S][pos].pct;
+  return {intro:intro||null,cards:cardsRow([{r:hand[0],s:0},{r:hand[1],s:hand.length===2||hand[2]==='o'?1:0}],'Ta main'),
+    q:`Tapis effectif ${S} bb. Le joueur en ${pos} (${n0(pct)} % des mains) fait tapis. Tu paies avec ${R.handName(hand)} ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,
+    why:`Il te faut ${S-1} ÷ ${n1(2*S+1.5)} = <b>${n1(need)} %</b>. Contre sa range, ${hand} a <b>${n1(eq)} %</b> → ${call?'payer':'se coucher'}.${miniGridHTML(cls,hand)}`}}
+const GRP={cs1:'post',cs2:'post',cs3:'pre',cs4:'post',cs5:'post',cs6:'post',cs7:'post',cs8:'push',cs9:'push',cs10:'icm',cs11:'post',cs12:'post'};
+CASES.forEach(c=>{c.grp=GRP[c.id]||c.grp});
+
+CASES.push(
+{id:'cs13',grp:'pre',title:'6 joueurs ou 9 : la même place, pas la même range',tag:'Préflop · 40 bb',sum:'Le début de table à 6 joue des mains que le début de table à 9 jette.',build(){
+  const R=RM(),sk='40',cand=['KJo','QTs','J9s','A9o','K9s','A8s','KTo','T9s','98s','A5s','QJo','A9s'];
+  let hand=cand[0];for(const h of cand){if(!withT('9',()=>inRange(sk,'UTG',h))&&withT('6',()=>inRange(sk,'UTG',h))){hand=h;break}}
+  const s9=withT('9',()=>rangeStep(sk,'UTG',hand,'Table à 9 joueurs, tournoi, ante de grosse blinde. Tout le monde a 40 bb.'));
+  const s6=withT('6',()=>rangeStep(sk,'UTG',hand,'Maintenant une table à 6 joueurs. Même tapis, même main, même place : le début de table.'));
+  const p9=withT('9',()=>R.state(sk,0).pct),p6=withT('6',()=>R.state(sk,0).pct);
+  return {hand:[],board:[],steps:[s9,s6,
+    {q:'Pourquoi la même main passe à 6 joueurs et pas à 9 ?',opts:['Il reste moins de joueurs derrière toi : moins de risque de tomber sur une grosse main','Les blindes sont plus grosses à 6 joueurs','Il n\'y a pas d\'ante à 6 joueurs','Les joueurs à 6 sont toujours plus faibles'],ans:'Il reste moins de joueurs derrière toi : moins de risque de tomber sur une grosse main',
+      why:`Ta range dépend surtout du <b>nombre de joueurs encore à parler</b>. Début de table à 9 : 8 joueurs derrière, ${n1(p9)} % des mains. Début de table à 6 : 5 joueurs derrière, ${n1(p6)} % des mains.`},
+    {q:'À une table de 9, quelle place a la même range que le début de table à 6 ?',opts:['Le Lojack (LJ)','UTG+1','Le cutoff','Le bouton'],ans:'Le Lojack (LJ)',why:'Au Lojack, il reste 5 joueurs à parler (HJ, CO, BTN, SB, BB) : comme au début de table à 6. C\'est pour cela que l\'entraînement à 6 réutilise les ranges du Lojack.'}],
+    lesson:`<b>La place compte par le nombre de joueurs derrière toi, pas par son nom.</b> ${hand} ne s'ouvre pas en tête à 9 joueurs (${n1(p9)} % des mains) mais s'ouvre à 6 (${n1(p6)} %).`}}},
+{id:'cs14',grp:'pre',title:'À la frontière : cinq mains au bouton',tag:'Préflop · 50 bb',sum:'Des mains qui hésitent entre ouvrir et se coucher, avec la grille à l\'appui.',build(){
+  const sk='50',pos='BTN',cand=['K8s','Q9o','T8s','J8o','95s','A4o','K6o','Q7s','64s','K3s','T7o','A2o','Q5s'];
+  const ins=cand.filter(h=>inRange(sk,pos,h)),outs=cand.filter(h=>!inRange(sk,pos,h));
+  const hands=shuffle([...ins.slice(0,3),...outs.slice(0,2)]);
+  const steps=hands.map((h,i)=>rangeStep(sk,pos,h,i===0?'Tournoi, tapis de 50 bb pour tout le monde. Au bouton, la range est large, mais pas infinie. Cinq mains, tu décides.':null));
+  return {hand:[],board:[],steps,lesson:'Au bouton, la limite se joue sur les <b>petites assorties, les as faibles et les gros dépareillés</b>. Une main marginale se joue ou se jette selon le tableau ; retiens-en la frontière plutôt que chaque main.'}}},
+{id:'cs15',grp:'pre',title:'La même main, de plus en plus tard',tag:'Préflop · 40 bb',sum:'Une seule main, quatre places : à partir d\'où est-elle jouable ?',build(){
+  const sk='40',ps=['UTG','HJ','CO','BTN'],cand=['A9o','K9s','J9s','Q9s','T9o','A8o','K9o','98s','A7o','K8s','QTo','J9o'];
+  let best=cand[0],bs=-1;
+  withT('9',()=>{for(const h of cand){const r=ps.map(p=>inRange(sk,p,h)),n=r.filter(Boolean).length;if(n>=1&&n<=3&&!r[0]){const v=n===2?2:1;if(v>bs){bs=v;best=h}}}});
+  const first=withT('9',()=>ps.find(p=>inRange(sk,p,best)));
+  const steps=withT('9',()=>ps.map((p,i)=>rangeStep(sk,p,best,i===0?`Table à 9 joueurs, tournoi, 40 bb. Tu as ${RM().handName(best)} : voyons ce que ça donne quand la place change.`:null)));
+  steps.push({q:`À partir de quelle place ${best} entre-t-elle dans la range ?`,opts:ps,ans:first,why:`${best} devient jouable ${first==='UTG'?'dès le début de table':`à partir de ${first}`}. Plus tu es tard, moins il reste de joueurs derrière toi, plus ta range s'élargit.`});
+  return {hand:[],board:[],steps,lesson:`<b>Une main n'est jamais « bonne » ou « mauvaise » : elle est bonne <i>à partir d'une place</i>.</b> ${best} ${first==='UTG'?'se joue de partout':`se jette en tête de table et s'ouvre à partir de ${first}`}.`}}},
+{id:'cs16',grp:'post',title:'Couleur + quinte : un tirage à 15 outs face à un tapis',tag:'Tournoi · 30 bb',sum:'Un tirage monstre qui paie un tapis presque comme une main faite.',build(){
+  const hand=sc(['8h','7h']),board=sc(['9h','6c','2h']),pot=20,shove=30,need=needPct(pot,shove),e=eq2(15),e9=eq2(9),o=outsOf(hand,board);
+  return {hand,board,steps:[
+    {intro:'Tu as 8♥ 7♥ sur 9♥ 6♣ 2♥. Pot : 20 bb. Ton adversaire fait tapis pour 30 bb.',cards:true,q:'Combien d\'outs as-tu ?',opts:['9','8','15','17'],ans:String(o.tot),why:`Couleur : 9 cœurs restants. Quinte par les deux bouts : un 10 ou un 5, soit 8 cartes. Mais le 10♥ et le 5♥ sont déjà comptés dans les cœurs : 9 + 8 − 2 = <b>${o.tot}</b>.`},
+    {q:'Quelle equity minimale te faut-il pour payer ce tapis ?',opts:['≈ 25 %','≈ 33 %','≈ 38 %','≈ 50 %'],ans:'≈ '+P0(need),why:`Tu paies 30 pour un pot final de 20 + 30 + 30 = 80. 30 ÷ 80 = <b>${P1(need)}</b>.`},
+    {q:'Quelle equity as-tu, avec deux cartes à venir ?',opts:['≈ 32 %','≈ 45 %','≈ 54 %','≈ 75 %'],ans:'≈ '+P0(e),why:`${o.tot} outs sur deux cartes : <b>${P0(e)}</b> (la règle 4 × ${o.tot} = 60 % surestime ; avec « retire (outs − 8) » : 60 − 7 = 53 %).`},
+    {q:'Que fais-tu ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`${P0(e)} ≥ ${P0(need)} : l'appel est largement rentable. Un tirage à 15 outs est à peine moins fort qu'une main faite.`},
+    {intro:'Même tapis, même flop, mais tu as maintenant 7♥ 3♥ : un tirage couleur sans la quinte, 9 outs.',cards:cardsRow(sc(['7h','3h']),'Ta main')+cardsRow(board,'Flop'),q:'Tu paies le tapis de 30 bb ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`9 outs sur deux cartes : ${P0(e9)}, sous les ${P0(need)} demandés. Et face à un tapis il n'y a <b>aucune cote implicite</b> : on ne peut plus rien gagner derrière. Couche-toi.`}
+  ],lesson:`À tapis, seule la cote directe compte. Un tirage à <b>15 outs (${P0(e)})</b> paie facilement ${P0(need)} ; un simple tirage couleur (${P0(e9)}) ne le paie pas.`}}},
+{id:'cs17',grp:'post',title:'Le tirage à la turn : jusqu\'où peut-on payer ?',tag:'Tournoi · tapis variable',sum:'Les cotes implicites dépendent de ce qui reste derrière.',build(){
+  const hand=sc(['Jd','Tc']),board=sc(['Qs','9h','4d','2c']),pot=30,bet=20,need=needPct(pot,bet),e=eq1(8,46),X=impX(bet,pot+2*bet,e/100),pf=pot+2*bet;
+  return {hand,board,steps:[
+    {intro:'Tu as J♦ 10♣ sur Q♠ 9♥ 4♦ 2♣ (turn). Pot : 30 bb. Ton adversaire mise 20 bb.',cards:true,q:'Combien d\'outs as-tu pour la quinte ?',opts:['4','6','8','12'],ans:'8',why:`Un roi (9-10-J-Q-K) ou un 8 (8-9-10-J-Q) : 2 hauteurs × 4 cartes = <b>8 outs</b>, un tirage par les deux bouts.`},
+    {q:'Quelle equity minimale te faut-il pour payer ?',opts:['≈ 20 %','≈ 29 %','≈ 33 %','≈ 40 %'],ans:'≈ '+P0(need),why:`20 ÷ (30 + 20 + 20) = <b>${P1(need)}</b>.`},
+    {q:'Quelle equity as-tu sur la river (une seule carte) ?',opts:['≈ 9 %','≈ 17 %','≈ 29 %','≈ 35 %'],ans:'≈ '+P0(e),why:`8 ÷ 46 = <b>${P1(e)}</b>. Sous ${P0(need)} : la cote directe refuse.`},
+    {q:'Combien devrais-tu gagner de plus quand la quinte arrive, pour que l\'appel soit rentable ?',opts:['≈ 10 bb','≈ 25 bb','≈ 45 bb','≈ 90 bb'],ans:'≈ '+Math.round(X)+' bb',why:`X = 20 ÷ ${f3(e/100)} − ${pf} = ${n1(20/(e/100))} − ${pf} = <b>${n1(X)} bb</b>.`},
+    {intro:'Il reste 120 bb derrière après ton appel (tapis profonds).',q:'Tu paies ?',opts:['Payer','Se coucher'],ans:'Payer',fixed:true,why:`Il faut gagner environ ${Math.round(X)} bb de plus, et il en reste 120 : c'est largement possible, d'autant que ta quinte sera cachée. Payer est rentable.`},
+    {intro:'Même situation, mais il ne reste que 30 bb derrière après ton appel.',q:'Tu paies ?',opts:['Payer','Se coucher'],ans:'Se coucher',fixed:true,why:`Il faut ${Math.round(X)} bb de plus, il n'y en a que 30 : impossible. Avec un tapis court, il ne reste que la cote directe, et elle est insuffisante.`}
+  ],lesson:`Le même tirage à ${P0(e)} paie ${P0(need)} <b>quand il reste de quoi gagner ${Math.round(X)} bb derrière</b>, et ne le paie pas sinon.`}}},
+{id:'cs18',grp:'post',title:'La river : combien de bluffs pour une mise donnée ?',tag:'Théorie · équilibre',sum:'La taille de la mise fixe la part de bluffs qui rend l\'adversaire indifférent.',build(){
+  const share=(p,b)=>b/(p+2*b)*100;
+  return {hand:[],board:[],steps:[
+    {intro:'River. Le pot fait 100 bb. Tu parles en premier avec une range de mains fortes et quelques bluffs.',q:'Tu mises 100 bb (le pot). Quelle equity minimale faut-il à ton adversaire pour payer ?',opts:['25 %','33 %','40 %','50 %'],ans:'33 %',why:'Il paie 100 pour gagner 200 : 100 ÷ 300 = <b>33 %</b>.'},
+    {q:'Quelle part de tes mises doit être des bluffs pour qu\'il soit indifférent entre payer et se coucher ?',opts:['10 %','25 %','33 %','50 %'],ans:'33 %',why:`Il gagne quand tu bluffes. Pour qu'il ait exactement ${P0(share(100,100))} de chances de gagner en payant, un tiers de tes mises doit être des bluffs : <b>1 bluff pour 2 mains de valeur</b>.`},
+    {q:'Tu as 12 combinaisons de valeur. Combien de bluffs peux-tu ajouter ?',opts:['3','6','9','12'],ans:'6',why:'1 bluff pour 2 mains de valeur : 12 ÷ 2 = <b>6</b>. Au-delà, tu bluffes trop et il peut payer en toute sécurité.'},
+    {q:'Même situation, mais tu mises la moitié du pot (50 bb). Quelle est la part de bluffs ?',opts:['10 %','20 %','25 %','40 %'],ans:'25 %',why:`50 ÷ (100 + 2 × 50) = 50 ÷ 200 = <b>${P0(share(100,50))}</b> : 1 bluff pour 3 mains de valeur.`},
+    {q:'Que dit cette formule sur la taille de ta mise ?',opts:['Plus la mise est grosse, plus tu peux bluffer','Plus la mise est petite, plus tu peux bluffer','Elle n\'a aucun effet sur le nombre de bluffs','Il faut toujours 50 % de bluffs'],ans:'Plus la mise est grosse, plus tu peux bluffer',why:`1/3 du pot : ${P0(share(100,100/3))} de bluffs. 1/2 pot : ${P0(share(100,50))}. Pot : ${P0(share(100,100))}. 2 pots : ${P0(share(100,200))}. Une grosse mise demande moins d'equity à toi, mais plus de mains fortes de ton côté.`}
+  ],lesson:'<b>Plus tu mises gros, plus ta range peut contenir de bluffs</b> : pot = 1 bluff pour 2 mains de valeur, demi-pot = 1 pour 3. Ces rapports servent de repère, pas de dogme : contre un joueur qui paie trop, ne bluffe pas du tout.'}}},
+{id:'cs19',grp:'icm',title:'ICM : le même call pour deux tapis différents',tag:'Bulle · 4 joueurs, 3 payés',sum:'Le stack moyen paie bien plus cher que le chip leader.',build(){
+  const st=[5000,3000,1200,800],pay=[50,30,20];
+  const need=(iH,iV)=>{const a=Math.min(st[iH],st[iV]),f=icm(st,pay)[iH],w=st.map(x=>x),l=st.map(x=>x);w[iH]+=a;w[iV]-=a;l[iH]-=a;l[iV]+=a;return (f-icm(l,pay)[iH])/(icm(w,pay)[iH]-icm(l,pay)[iH])*100};
+  const nA=need(0,1),nB=need(1,0);
+  return {hand:[],board:[],steps:[
+    {intro:'Bulle : 4 joueurs, 3 payés (50 / 30 / 20). Tapis : toi 5000, un adversaire 3000, les deux autres 1200 et 800. L\'adversaire à 3000 fait tapis, tu le couvres.',q:'En jetons seuls (pas d\'ICM), quelle equity faut-il pour payer ?',opts:['40 %','50 %','60 %','70 %'],ans:'50 %',why:'Tu paies 3000 pour gagner 3000 de plus : 3000 ÷ 6000 = 50 %.'},
+    {q:'Avec l\'ICM, quelle equity te faut-il vraiment (tu as 5000, il en a 3000) ?',opts:pctOpts(nA,[50]),ans:Math.round(nA)+' %',why:`Fold : ${n1(icm(st,pay)[0])} de valeur. Si tu gagnes : tu as 8000. Si tu perds : il te reste 2000 contre 6000. Equity requise = (fold − perdre) ÷ (gagner − perdre) = <b>${n1(nA)} %</b>.`},
+    {intro:'Maintenant, c\'est toi qui as 3000 et le chip leader (5000) fait tapis. Tu paies 3000.',q:'Quelle equity te faut-il ?',opts:pctOpts(nB,[50]),ans:Math.round(nB)+' %',why:`Cette fois, perdre te coûte ton tournoi (tu sors 4e, avec 0). Equity requise = <b>${n1(nB)} %</b>.`},
+    {q:'Quel call demande le plus d\'equity ?',opts:['Le stack moyen contre le chip leader','Le chip leader contre le stack moyen','Les deux autant','Cela dépend de la main seulement'],ans:'Le stack moyen contre le chip leader',why:`${n1(nB)} % contre ${n1(nA)} %. Quand tu risques ton tournoi, ton ICM baisse bien plus que ne monte ton gain : c'est la <b>prime de risque</b>.`},
+    {q:'Avec A♠ J♦ (≈ 56 % contre un tapis large), tu paies en tant que stack moyen ?',opts:['Payer','Se coucher'],ans:56>=nB?'Payer':'Se coucher',fixed:true,why:`56 % ${56>=nB?'≥':'&lt;'} ${n1(nB)} % : ${56>=nB?'payer':'se coucher'}. En jetons seuls, 56 % suffirait largement.`}
+  ],lesson:`<b>La prime de risque dépend de ton tapis.</b> Le chip leader n'a besoin que de ${P0(nA)} ; le stack moyen, ${P0(nB)}. Près des paliers de prix, tu peux et tu dois te coucher avec des mains que tu paierais volontiers au début du tournoi.`}}},
+{id:'cs20',grp:'push',title:'Défendre la grosse blinde : paires et suited',tag:'Tournoi · 10 et 20 bb',sum:'Une paire ne paie pas toujours : tout dépend de qui pousse.',build(){
+  const sets=[[10,'UTG','K9s'],[10,'BTN','K9s'],[20,'UTG','77'],[20,'CO','55']];
+  const steps=sets.map(([S,p,h],i)=>bbStep(S,p,h,i===0?'Tu es en grosse blinde. Un joueur fait tapis, tous les autres se couchent. Compare ce que tu dois payer avec ce que ta main vaut contre sa range.':null));
+  return {hand:[],board:[],steps,lesson:`<b>Une paire ne se paie pas automatiquement</b> : à 20 bb, 77 contre un début de table (qui ne pousse que ${n0(RM().EQR[20].UTG.pct)} % des mains) a ${n1(eqrOf(20,'UTG','77'))} %, sous les ${n1(19/41.5*100)} % requis.`}}},
+{id:'cs21',grp:'post',title:'Faut-il c-better ce flop ?',tag:'Théorie · bluffs',sum:'Les folds dont tu as besoin selon la taille de ta mise.',build(){
+  const pot=5.5,b1=1.8,b2=3.7,f1=b1/(pot+b1)*100,f2=b2/(pot+b2)*100,mdf=pot/(pot+b1)*100;
+  return {hand:sc(['Ah','5h']),board:sc(['Ks','7d','2c']),steps:[
+    {intro:'Tu as ouvert au cutoff, la grosse blinde a payé. Flop K♠ 7♦ 2♣. Pot : 5,5 bb. Tu as A♥ 5♥ : rien, mais deux cartes pour un tirage.',cards:true,q:`Tu mises 1/3 du pot (${n1(b1)} bb). Quel pourcentage de folds te faut-il pour que ce bluff soit rentable, sans compter ton equity ?`,opts:['10 %','25 %','33 %','50 %'],ans:'25 %',why:`${n1(b1)} ÷ (${n1(pot)} + ${n1(b1)}) = <b>${P0(f1)}</b>. Tu risques ${n1(b1)} pour gagner ${n1(pot)}.`},
+    {q:`Et avec ${n1(b2)} bb (2/3 du pot) ?`,opts:['25 %','33 %','40 %','60 %'],ans:'40 %',why:`${n1(b2)} ÷ (${n1(pot)} + ${n1(b2)}) = <b>${P0(f2)}</b>. Une plus grosse mise demande plus de folds.`},
+    {q:'Ton adversaire se couche 30 % du temps sur ce type de flop. Quelle mise est rentable en bluff pur ?',opts:['1/3 du pot','2/3 du pot','Aucune des deux','Les deux'],ans:'1/3 du pot',why:'30 % dépasse les 25 % de la petite mise, mais pas les 40 % de la grosse. Avec ton tirage en plus, la grosse pourrait quand même convenir.'},
+    {q:`Pour ne pas être exploité face à une mise de 1/3 du pot, quelle part de sa range doit-il défendre ?`,opts:['50 %','60 %','75 %','90 %'],ans:'75 %',why:`MDF = pot ÷ (pot + mise) = ${n1(pot)} ÷ ${n1(pot+b1)} = <b>${P0(mdf)}</b>. C'est le « minimum defense frequency ».`}
+  ],lesson:`<b>Petite mise = peu de folds nécessaires (25 %), grosse mise = plus (40 %).</b> Tu choisis la taille selon la fréquence de coucher de l'adversaire sur ce flop.`}}},
+{id:'cs22',grp:'pre',title:'Payer une ouverture avec une paire, à quatre tapis',tag:'Préflop · 100 à 20 bb',sum:'Miner un brelan, c\'est rentable seulement si le tapis est assez profond.',build(){
+  const R=2.2,rows=[[100,'55'],[40,'55'],[25,'55']];
+  const steps=rows.map(([S,h],i)=>{const r=S/R,call=r>=15;return {intro:i===0?'Un joueur ouvre à 2,2 bb en début de table. Tu es au bouton avec une petite paire. La règle : on paie quand le tapis effectif fait au moins 15 fois le prix de l\'appel.':null,
+    q:`Tapis effectif : ${S} bb. Tu as ${RM().handName(h)}. Tu paies 2,2 bb ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,why:`${S} ÷ 2,2 = <b>${n1(r)}</b> ${call?'≥':'&lt;'} 15 : ${call?'tu peux gagner assez quand tu touches ton brelan (1 fois sur 8,5).':'il manque de quoi gagner quand tu touches. Se coucher (ou pousser selon ton tableau de tapis).'}`}});
+  steps.push(rangeStep('20','BTN','55','Tapis de 20 bb. Cette fois, tout le monde se couche jusqu\'à toi : tu ne paies pas, tu ouvres.'));
+  return {hand:[],board:[],steps,lesson:'<b>Payer pour miner un brelan demande un tapis profond</b> (au moins 15 fois l\'appel). À tapis court, la même paire devient une main à pousser : regarde ton tableau.'}}},
+{id:'cs23',grp:'push',title:'Plus le tapis est court, plus on pousse large',tag:'Préflop · 20 puis 10 bb',sum:'La même main, au même endroit, passe de coucher à tapis.',build(){
+  const cand=['K9s','A7o','Q9s','K8o','T9s','A4o','J9s','K7s','A6o'],ps=['BTN','CO','SB'];
+  let hand=cand[0],pos='BTN';
+  outer:for(const p of ps)for(const h of cand){if(!inRange('20',p,h)&&inRange('10',p,h)){hand=h;pos=p;break outer}}
+  const R=RM(),a=R.state('20',R.D['20'].pos.findIndex(x=>x.id===pos)).pct,b=R.state('10',R.D['10'].pos.findIndex(x=>x.id===pos)).pct;
+  return {hand:[],board:[],steps:[
+    rangeStep('20',pos,hand,'Tapis de 20 bb, ante de grosse blinde. Tout le monde se couche avant toi.'),
+    rangeStep('10',pos,hand,'Même main, même place, mais le tapis n\'est plus que de 10 bb.'),
+    {q:`En ${pos}, la range de tapis fait ${n1(a)} % des mains à 20 bb et ${n1(b)} % à 10 bb. Pourquoi plus large à 10 bb ?`,opts:['Les blindes et les antes pèsent plus lourd par rapport à ton tapis : voler vaut plus, et ta main vaut moins après le flop','Les adversaires paient moins souvent','Il y a moins de cartes dans le paquet','C\'est une convention sans raison'],ans:'Les blindes et les antes pèsent plus lourd par rapport à ton tapis : voler vaut plus, et ta main vaut moins après le flop',why:`À 10 bb, le pot de départ (2,5 bb) vaut un quart de ton tapis : gagner les blindes pèse lourd. Ta main a aussi peu de marge de manœuvre après le flop. À 20 bb, un tapis perdu coûte deux fois plus cher.`}],
+    lesson:`<b>${hand} en ${pos} : coucher à 20 bb, tapis à 10 bb.</b> Le tableau s'élargit de ${n1(a)} % à ${n1(b)} % des mains quand le tapis raccourcit.`}}}
+);
+
+/* ===== études aléatoires : un nouveau scénario à chaque fois ===== */
+const SKS=['100','50','40','20','10'];
+function pickHand(min,max){const R=RM();for(let t=0;t<500;t++){const h=pick(R.labs),e=R.EQ[h]&&R.EQ[h][0];if(e>=min&&e<=max)return h}return 'A9o'}
+CASES.push(
+{id:'g1',grp:'rnd',title:'Cinq décisions préflop au hasard',tag:'Aléatoire · ranges',sum:'Tapis, place et main tirés au hasard : tu réponds avec les tableaux en tête.',build(){
+  const steps=[];for(let i=0;i<5;i++){const sk=pick(SKS),ids=posIds(sk),pos=pick(ids),h=pickHand(42,66);steps.push(rangeStep(sk,pos,h,i===0?'Cinq situations, cinq décisions. Tout le monde s\'est couché avant toi à chaque fois.':null))}
+  return {hand:[],board:[],steps,lesson:'Chaque réponse vient de ton tableau. Si tu hésites toujours sur les mêmes mains, retourne les revoir dans l\'onglet Tableau puis refais cette série.'}}},
+{id:'g2',grp:'rnd',title:'Défendre la grosse blinde : série au hasard',tag:'Aléatoire · 10 et 20 bb',sum:'Cinq tapis adverses, cinq mains : paie ou couche-toi.',build(){
+  const R=RM(),steps=[];
+  for(let i=0;i<5;i++){let S,pos,h;for(let t=0;t<300;t++){S=pick([10,20]);pos=pick(['UTG','UTG+1','LJ','HJ','CO','BTN','SB']);h=pick(R.labs);const need=(S-1)/(2*S+1.5)*100,eq=eqrOf(S,pos,h);if(Math.abs(eq-need)>=2.5&&eq>=26&&eq<=62)break}
+    steps.push(bbStep(S,pos,h,i===0?'Tu es en grosse blinde. À chaque fois, un joueur fait tapis et tous les autres se couchent.':null))}
+  return {hand:[],board:[],steps,lesson:'<b>Equity contre la range qui pousse, pas contre une main.</b> Plus la place est tardive, plus la range qui pousse est large et plus tu peux payer large.'}}},
+{id:'g3',grp:'rnd',title:'Un tirage, une mise, un tapis : à toi de décider',tag:'Aléatoire · post-flop',sum:'Un nouveau tirage à chaque fois : outs, cote, equity, cotes implicites.',build(){
+  for(let t=0;t<400;t++){
+    const s=genOutsScenario();if(!s)continue;const turn=s.street==='turn',pot=pick([20,30,40,60]),bet=Math.round(pot*pick([1/3,1/2,2/3,1])),need=needPct(pot,bet),e=eq1(s.outs,turn?46:47),Pf=pot+2*bet,X=impX(bet,Pf,e/100),behind=pick([bet,2*bet,4*bet,8*bet]);
+    let ans;if(e>=need+1.5)ans='Payer';else if(e<need&&behind>=X*1.6)ans='Payer';else if(e<need&&behind<=X*.7)ans='Se coucher';else continue;
+    const nm=s.kind==='draw'?s.name:s.kind==='over'?'deux overcards':s.kind==='set'?'paire en main':'double paire';
+    const steps=[
+      {intro:`Tu as ${nm}. Pot : ${pot} bb. Ton adversaire mise ${bet} bb. ${turn?'Turn : une carte reste.':'Flop : une carte à venir (une autre mise suivra).'}`,cards:true,q:'Combien d\'outs as-tu ?',opts:distinctOpts(s.outs,[s.outs+2,s.outs-2,s.outs+3,s.outs-1,s.outs+5].filter(x=>x>0),4,0,null).map(String),ans:String(s.outs),why:whyOuts(s)},
+      {q:'Quelle equity minimale te faut-il ?',opts:pctOpts(need).map(x=>'≈ '+x),ans:'≈ '+P0(need),why:`${bet} ÷ (${pot} + ${bet} + ${bet}) = <b>${P1(need)}</b>.`},
+      {q:`Quelle est ton equity (${turn?'turn : ÷ 46':'flop, une carte : ÷ 47'}) ?`,opts:pctOpts(e).map(x=>'≈ '+x),ans:'≈ '+P0(e),why:`${s.outs} ÷ ${turn?46:47} = <b>${P1(e)}</b>.`},
+      {intro:`Après ton appel, il reste ${behind} bb derrière.`,q:'Que fais-tu ?',opts:['Payer','Se coucher'],ans,fixed:true,why:e>=need+1.5?`${P0(e)} ≥ ${P0(need)} : la cote directe suffit.`:ans==='Payer'?`${P0(e)} &lt; ${P0(need)}, mais il faut gagner ${n1(X)} bb de plus et il en reste ${behind} : les cotes implicites suffisent.`:`${P0(e)} &lt; ${P0(need)} et il faudrait gagner ${n1(X)} bb de plus alors qu'il en reste ${behind} : ni la cote directe ni les cotes implicites ne suffisent.`}];
+    return {hand:s.hand,board:s.board,steps,lesson:`Ordre à suivre : <b>1</b> compter les outs, <b>2</b> calculer l'equity requise, <b>3</b> calculer la tienne, <b>4</b> regarder ce qu'il reste derrière.`}}
+  return CASES.find(c=>c.id==='cs5').build()}},
+{id:'g4',grp:'rnd',title:'La bulle : calcule la prime de risque',tag:'Aléatoire · ICM',sum:'Des tapis différents à chaque fois : l\'equity requise change.',build(){
+  const pay=[50,30,20];
+  for(let t=0;t<300;t++){
+    const st=[ri(5,12)*500,ri(6,14)*500,ri(3,10)*500,ri(2,6)*500],H=st[0],V=st[1];if(V<=H*.55||V>H*2)continue;
+    const a=Math.min(H,V),f=icm(st,pay)[0],w=[...st],l=[...st];w[0]+=a;w[1]-=a;l[0]-=a;l[1]+=a;const wv=icm(w,pay)[0],lv=icm(l,pay)[0],need=(f-lv)/(wv-lv)*100;if(need<52||need>82)continue;
+    const eq=Math.round(need+pick([-7,-4,4,7])),call=eq>=need;
+    return {hand:[],board:[],steps:[
+      {intro:`Bulle : 4 joueurs, 3 payés (50 / 30 / 20). Tes jetons : ${H}. Celui qui fait tapis en a ${V}, les deux autres ${st[2]} et ${st[3]}. ${H>=V?'Tu le couvres.':'Il te couvre : tu paies pour tout ton tapis.'}`,q:'En jetons seuls, quelle equity faut-il ?',opts:['40 %','50 %','60 %','70 %'],ans:'50 %',why:`Tu paies ${a} pour en gagner ${a} : 50 %.`},
+      {q:'Avec l\'ICM, quelle equity te faut-il ?',opts:pctOpts(need,[50]),ans:Math.round(need)+' %',why:`Fold : ${n1(f)}. Gagner : ${n1(wv)}. Perdre : ${n1(lv)}. (fold − perdre) ÷ (gagner − perdre) = <b>${n1(need)} %</b>.`},
+      {q:`Tu estimes ton equity à ${eq} % contre son tapis. Que fais-tu ?`,opts:['Payer','Se coucher'],ans:call?'Payer':'Se coucher',fixed:true,why:`${eq} % ${call?'≥':'&lt;'} ${P0(need)} : ${call?'payer':'se coucher'}. En jetons seuls, ${eq>=50?'tu paierais':'tu ne paierais pas'}.`}],
+      lesson:'<b>Près des prix, l\'equity requise dépasse 50 %.</b> Plus tu as de jetons à perdre par rapport au gain, plus la prime de risque grandit.'}}
+  return CASES.find(c=>c.id==='cs19').build()}},
+{id:'g5',grp:'rnd',title:'Tapis ou coucher : calcule l\'EV',tag:'Aléatoire · tapis courts',sum:'Un tapis, une probabilité de fold, une equity : est-ce rentable ?',build(){
+  const S=pick([8,10,12,15,18]),f=pick([.5,.55,.6,.65,.7,.75]),e=pick([.3,.33,.36,.4,.44]),D=2.5,tot=2*S+D-1,Ec=e*tot-S,ev=f*D+(1-f)*Ec,fmin=-Ec/(D-Ec);
+  const evs=distinctOpts(r1(ev),[r1(ev)+1.5,r1(ev)-1.5,r1(Ec),r1(ev)+3,-r1(ev)].filter(x=>Math.abs(x-ev)>.3),4,.4,x=>x);
+  return {hand:[],board:[],steps:[
+    {intro:`Tu as ${S} bb au bouton. Le pot de départ est de ${n1(D)} bb (blindes + antes). Tu envisages de faire tapis. Les blindes se couchent ${Math.round(f*100)} % du temps ; quand elles paient, tu as ${Math.round(e*100)} % d'equity.`,q:`Quel est le pot final quand on te paie ?`,opts:distinctOpts(r1(tot),[r1(tot)+S,r1(tot)-5,2*S,r1(tot)+2],4,.4,x=>x).map(n1),ans:n1(tot),why:`2 × ${S} + ${n1(D)} − 1 = <b>${n1(tot)}</b> (ton tapis, celui de la blinde, le pot de départ, moins la grosse blinde déjà comptée).`},
+    {q:'Quelle est ton EV quand on te paie ?',opts:distinctOpts(r1(Ec),[r1(Ec)+2,r1(Ec)-2,r1(Ec)+4,-r1(Ec)],4,.4,x=>x).map(x=>sgn(x)),ans:sgn(r1(Ec)),why:`${Math.round(e*100)} % × ${n1(tot)} − ${S} = <b>${sgn(Ec)} bb</b>.`},
+    {q:'Quelle est l\'EV totale du tapis ?',opts:evs.map(x=>sgn(x)),ans:sgn(r1(ev)),why:`${n2(f)} × ${n1(D)} + ${n2(1-f)} × (${sgn(Ec)}) = <b>${sgn(ev)} bb</b>.`},
+    {q:'Pousses-tu ?',opts:['Oui','Non'],ans:ev>0?'Oui':'Non',fixed:true,why:`${sgn(ev)} bb ${ev>0?'&gt; 0':'&lt; 0'} : ${ev>0?'tapis':'coucher'}. Il faut au minimum <b>${P0(fmin*100)}</b> de folds avec cette main.`}],
+    lesson:`Un tapis est rentable si les autres se couchent <b>assez souvent</b> : ici il en faut ${P0(fmin*100)}, tu en as ${Math.round(f*100)} %.`}}},
+{id:'g6',grp:'rnd',title:'Valeur et bluffs à la river : série au hasard',tag:'Aléatoire · équilibre',sum:'Une taille de mise différente à chaque fois.',build(){
+  const [fr,fn]=pick(FR.filter(x=>x[0]>=.33&&x[0]<=2)),pot=pick([60,80,100,120]),bet=Math.round(pot*fr),sh=bet/(pot+2*bet)*100,need=sh,mdf=pot/(pot+bet)*100,val=pick([6,8,9,12]),bl=val*sh/(100-sh);
+  return {hand:[],board:[],steps:[
+    {intro:`River. Le pot fait ${pot} bb. Tu mises ${bet} bb (${fn}).`,q:'Quelle equity minimale faut-il à ton adversaire pour payer ?',opts:pctOpts(need).map(x=>'≈ '+x),ans:'≈ '+P0(need),why:`${bet} ÷ (${pot} + ${bet} + ${bet}) = <b>${P1(need)}</b>.`},
+    {q:'Quelle part de ses mains doit-il défendre pour ne pas être exploité (MDF) ?',opts:pctOpts(mdf).map(x=>'≈ '+x),ans:'≈ '+P0(mdf),why:`${pot} ÷ (${pot} + ${bet}) = <b>${P1(mdf)}</b>.`},
+    {q:`Tu as ${val} combinaisons de valeur. Combien de bluffs (arrondi) peux-tu ajouter pour le rendre indifférent ?`,opts:distinctOpts(Math.round(bl),[Math.round(bl)+2,Math.max(1,Math.round(bl)-2),Math.round(bl)+4,val].filter(x=>x>0),4,0,null).map(String),ans:String(Math.round(bl)),why:`Part de bluffs ${P1(sh)} : ${val} × ${n1(sh)} ÷ ${n1(100-sh)} = <b>${n1(bl)}</b>, soit ${Math.round(bl)}.`}],
+    lesson:'Deux chiffres pour une mise : <b>ce qu\'il doit avoir pour payer</b> (equity requise) et <b>ce que tu dois avoir pour bluffer</b> (part de bluffs). Ils sont égaux.'}}}
+);
+
 /* ===== INTERFACE ===== */
-let os={ok:0,tot:0,type:'all',ch:0,by:{},cases:{}},cur=null,cs=null,started=false;
+let os={ok:0,tot:0,type:'all',ch:0,by:{},cases:{},limit:0,auto:false,ms:0,nms:0},cur=null,cs=null,started=false,otimer=null,oauto=null;
 try{const v=JSON.parse(localStorage.getItem('rm_odds')||'null');if(v)Object.assign(os,v)}catch(e){}
 os.by=os.by||{};os.cases=os.cases||{};
 const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){}};
 /* sous-onglets */
-function subShow(k){['th','calc','ex','cs'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex'&&!cur)render();if(k==='cs')csList();if(k==='calc')calc()}
+function subShow(k){if(k==='cs'){os.type='cases';k='ex'}['th','calc','ex'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex')render();if(k==='calc')calc()}
 /* théorie */
 function showChap(i){i=Math.max(0,Math.min(CH.length-1,i));os.ch=i;save();$('chnav').innerHTML=CH.map((c,k)=>`<button data-ch="${k}" aria-pressed="${k===i}">${c.t}</button>`).join('');
   $('chbody').innerHTML=CH[i].h();$('chprev').disabled=i===0;$('chnext').disabled=i===CH.length-1;$('chpos').textContent=`${i+1} / ${CH.length}`}
@@ -1297,23 +1752,35 @@ function calc(){
   $('cOut').innerHTML=`${verdict}<div class="nums" style="margin-top:12px"><div class="num"><b>${P1(need)}</b><span>equity minimale (${bet} ÷ ${Pf})</span></div><div class="num"><b>${P1(e)}</b><span>ton equity (${o} outs, ${st==='flopAll'?'2 cartes':'1 carte'})</span></div><div class="num"><b>${P1(fe)}</b><span>folds requis si tu bluffes cette mise sur ce pot</span></div><div class="num"><b>${P1(mdf)}</b><span>défense minimale face à cette mise</span></div></div>${imp}<p class="hyp">${st==='flop'?'Flop sans tapis : une seule carte compte, car il y aura une autre mise à la turn.':st==='flopAll'?'Flop avec tapis : tu verras turn et river sans payer.':'Turn : une seule carte à venir.'}</p>`}
 /* exercices */
 function render(){
+  if(os.type==='cs')os.type='cases';
+  clearTimeout(otimer);clearTimeout(oauto);
   $('otypes').innerHTML=TYPES.map(([k,l])=>`<button data-ot="${k}" aria-pressed="${os.type===k}">${l}</button>`).join('');
+  const isCs=os.type==='cases';$('oq-mode').hidden=isCs;$('cs-mode').hidden=!isCs;
+  if(isCs){if(!cs||$('csrun').hidden)csList();stats();return}
+  clearTimeout(otimer);clearTimeout(oauto);
+  $('olim').innerHTML=[[0,'Sans chrono'],[15,'15 s'],[8,'8 s'],[4,'4 s']].map(([k,l])=>`<button data-ol="${k}" aria-pressed="${(os.limit||0)===k}">${k?'Chrono '+l:l}</button>`).join('')+`<button data-oauto="1" aria-pressed="${!!os.auto}">Enchaîner si juste : ${os.auto?'oui':'non'}</button>`;
   const t=os.type==='all'?pick(Object.keys(MAKERS)):os.type;
-  cur=MAKERS[t]();cur.t=KEYOF[cur.kind]||t;
+  cur=MAKERS[t]();cur.t=KEYOF[cur.kind]||t;cur.t0=performance.now();
   $('okind').textContent=cur.kind;$('ocards').innerHTML=cur.cards||'';$('ocards').hidden=!cur.cards;$('oq').textContent=cur.q;
   $('oans').innerHTML=cur.opts.map(o=>`<button class="oopt" data-oa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('');
-  $('ofb').hidden=true;$('onext').hidden=true;stats()}
-function stats(){$('oOk').textContent=os.ok;$('oTot').textContent=os.tot;$('oPct').textContent=os.tot?Math.round(os.ok/os.tot*100)+' %':'0 %';
-  $('oby').innerHTML=TYPES.slice(1).map(([k,l])=>{const b=os.by[k]||{ok:0,tot:0},p=b.tot?Math.round(b.ok/b.tot*100):null;return `<li><span>${l}</span><i><em style="width:${p||0}%;background:${p===null?'transparent':p>=80?'#2e8b47':p>=60?'#f2c230':'#d93a3a'}"></em></i><b>${p===null?'—':p+' %'}</b></li>`}).join('')}
-function answer(a){if(!cur||cur.done)return;cur.done=true;const goods=[].concat(cur.ans),good=goods.includes(a);os.tot++;if(good)os.ok++;
+  $('ofb').hidden=true;$('onext').hidden=true;
+  const tb=$('otbar');tb.parentNode.hidden=!os.limit;
+  if(os.limit){tb.style.transition='none';tb.style.width='100%';void tb.offsetWidth;tb.style.transition=`width ${os.limit}s linear`;tb.style.width='0';otimer=setTimeout(()=>answer(null),os.limit*1000)}
+  stats()}
+function stats(){$('oOk').textContent=os.ok;$('oTot').textContent=os.tot;$('oPct').textContent=os.tot?Math.round(os.ok/os.tot*100)+' %':'0 %';$('oAvg').textContent=os.nms?n1(os.ms/os.nms/1000)+' s':'—';
+  $('oby').innerHTML=TYPES.slice(1).filter(x=>x[0]!=='cases').map(([k,l])=>{const b=os.by[k]||{ok:0,tot:0},p=b.tot?Math.round(b.ok/b.tot*100):null;return `<li><span>${l}</span><i><em style="width:${p||0}%;background:${p===null?'transparent':p>=80?'#2e8b47':p>=60?'#f2c230':'#d93a3a'}"></em></i><b>${p===null?'—':p+' %'}</b></li>`}).join('')}
+function answer(a){if(!cur||cur.done)return;cur.done=true;clearTimeout(otimer);const late=a===null,el=performance.now()-(cur.t0||performance.now());const goods=[].concat(cur.ans),good=!late&&goods.includes(a);os.tot++;if(good)os.ok++;if(!late){os.ms=(os.ms||0)+el;os.nms=(os.nms||0)+1}$('otbar').parentNode.hidden=true;
   const b=os.by[cur.t]||(os.by[cur.t]={ok:0,tot:0});b.tot++;if(good)b.ok++;save();
   document.querySelectorAll('#oans .oopt').forEach(x=>{x.disabled=true;if(goods.includes(x.dataset.oa))x.classList.add('ok');else if(x.dataset.oa===a)x.classList.add('ko')});
-  $('ofb').innerHTML=`<h3 class="${good?'okh':'koh'}">${good?'Juste':'Raté'} : ${goods.join(' ou ')}</h3><div class="why2">${cur.why}</div>`;
-  $('ofb').hidden=false;$('onext').hidden=false;$('onext').focus();stats()}
+  $('ofb').innerHTML=`<h3 class="${good?'okh':'koh'}">${late?'Trop tard':good?'Juste':'Raté'} : ${goods.join(' ou ')}${late?'':` <small>(${n1(el/1000)} s)</small>`}</h3><div class="why2">${cur.why}</div>`;
+  $('ofb').hidden=false;$('onext').hidden=false;$('onext').focus();stats();
+  if(os.auto&&good)oauto=setTimeout(render,1300)}
 /* études de cas */
+const GRPS=[['pre','Préflop et ranges'],['push','Tapis courts'],['post','Après le flop'],['icm','ICM et bulle'],['rnd','Au hasard : un nouveau scénario à chaque fois']];
 function csList(){
-  $('cslist').hidden=false;$('csrun').hidden=true;
-  $('cslist').innerHTML=CASES.map(c=>{const r=os.cases[c.id];return `<button class="case" data-case="${c.id}"><span class="ctag">${c.tag}</span><b>${c.title}</b><span>${c.sum}</span><em>${r?`Fait : ${r.ok} / ${r.tot}`:'Pas encore fait'}</em></button>`}).join('')}
+  $('cslist').hidden=false;$('csrun').hidden=true;cs=null;
+  const done=CASES.filter(c=>os.cases[c.id]).length;
+  $('cslist').innerHTML=`<p class="read" style="margin:0 0 4px"><b>${CASES.length} études de cas</b>, ${done} déjà faites. Chacune suit une main du début à la fin, avec tes tableaux de ranges.</p>`+GRPS.map(([g,l])=>{const cc=CASES.filter(c=>c.grp===g);if(!cc.length)return '';return `<h3 class="cgrp">${l} <small>${cc.length}</small></h3><div class="cases">`+cc.map(c=>{const r=os.cases[c.id];return `<button class="case" data-case="${c.id}"><span class="ctag">${c.tag}</span><b>${c.title}</b><span>${c.sum}</span><em>${r?`Dernier score : ${r.ok} / ${r.tot}`:'Pas encore fait'}</em></button>`}).join('')+'</div>'}).join('')}
 function csOpen(id){
   const def=CASES.find(c=>c.id===id);const b=def.build();
   cs={def,b,i:0,ok:0,done:false};$('cslist').hidden=true;$('csrun').hidden=false;csStep()}
@@ -1343,18 +1810,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.ch!==undefined)showChap(+b.dataset.ch);
   else if(b.id==='chprev')showChap(os.ch-1);
   else if(b.id==='chnext')showChap(os.ch+1);
-  else if(b.dataset.go){os.type=b.dataset.go;save();subShow('ex');render()}
+  else if(b.dataset.go){os.type=b.dataset.go;if(b.dataset.lim!==undefined)os.limit=+b.dataset.lim;save();subShow('ex');render()}
+  else if(b.dataset.ol!==undefined){os.limit=+b.dataset.ol;save();render()}
+  else if(b.dataset.oauto){os.auto=!os.auto;save();render()}
   else if(b.dataset.ot){os.type=b.dataset.ot;save();render()}
   else if(b.dataset.oa!==undefined)answer(b.dataset.oa);
   else if(b.id==='onext')render();
-  else if(b.id==='oreset'){os.ok=0;os.tot=0;os.by={};os.cases={};save();stats();csList()}
+  else if(b.id==='oreset'){os.ok=0;os.tot=0;os.ms=0;os.nms=0;os.by={};os.cases={};save();stats();csList()}
   else if(b.dataset.case)csOpen(b.dataset.case);
   else if(b.dataset.ca!==undefined)csAnswer(b.dataset.ca);
   else if(b.id==='csnext'){cs.i++;csStep()}
   else if(b.id==='csback')csList();
   else if(b.id==='csagain')csOpen(cs.def.id)});
 ['cPot','cBet','cOuts','cBehind'].forEach(id=>$(id).addEventListener('input',calc));$('cStreet').addEventListener('change',calc);
-document.addEventListener('keydown',e=>{if($('v-odds').hidden)return;if(e.key==='Enter'){if(!$('o-ex').hidden&&cur&&cur.done){e.preventDefault();render()}else if(!$('o-cs').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
+document.addEventListener('keydown',e=>{if($('v-odds').hidden)return;if(/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){const sel=!$('o-ex').hidden&&$('oq-mode').hidden===false?'#oans .oopt':!$('cs-mode').hidden&&!$('csrun').hidden?'#csans .oopt':null;if(sel){const bs=document.querySelectorAll(sel),b=bs[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}if(e.key==='Enter'){if(!$('o-ex').hidden&&cur&&cur.done){e.preventDefault();render()}else if(!$('cs-mode').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
 window.oddsInit=()=>{if(!started){started=true;showChap(os.ch||0);subShow(os.sub||'th')}};
 window.__odds={MAKERS,CASES,CH,genOutsScenario,outsOf,icm,get os(){return os}};
 }
