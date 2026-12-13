@@ -12,7 +12,8 @@ Le programme vérifie au démarrage s'il existe une nouvelle version dans ce dé
 
 ## Sources et calculs
 
-- Ouvertures à 100, 50 et 40 bb : Preflop Wizard, « MTT Preflop Strategy » (septembre 2026).
+- Ouvertures à 100 bb : ranges de solveur 9 joueurs de RangeConverter (cash, sans ante), recoupées avec Preflop Wizard (MTT).
+- Ouvertures à 50 et 40 bb : limites de Preflop Wizard, paires et as complétés avec RangeConverter.
 - Tapis ou coucher à 20, 15 et 10 bb : équilibre de Nash calculé (9 joueurs, tapis égaux, ante de grosse blinde, chip EV, sans ICM, relances multiples ignorées), comparé à Preflop Wizard et PokerExplore.
 - Pourcentages de victoire : simulation, 30 000 donnes par main contre une main au hasard et contre les 10 % meilleures mains ; matrice main contre main à 12 000 donnes par paire.
 
