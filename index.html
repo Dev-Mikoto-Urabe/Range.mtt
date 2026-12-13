@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='1.5.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='1.6.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -370,7 +370,8 @@ function render(){
 
 /* entraînement */
 const SUITS=[['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
-const QS=['50','40','20','15','10'];
+const QS=['all','50','40','20','10'];
+const QALL=['50','40','20','10'];
 let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],delay:10},cur=null,timer=null;
 try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
 if(!QS.includes(q.stack))q.stack='40';
@@ -378,18 +379,20 @@ const save=()=>{try{localStorage.setItem('rangesmtt',JSON.stringify(q))}catch(e)
 const rk=c=>c==='T'?'10':c;
 function deal(){
   clearTimeout(timer);$('qnextwrap').hidden=true;$('qbar').style.transition='none';$('qbar').style.width='0';
-  const S=D[q.stack];
-  const k=q.pos==='all'?Math.floor(Math.random()*S.pos.length):Math.min(+q.pos,S.pos.length-1);
-  const s=state(q.stack,k);
+  const sk=q.stack==='all'?QALL[Math.floor(Math.random()*QALL.length)]:q.stack;
+  const S=D[sk];
+  const qp=q.stack==='all'?'all':q.pos;
+  const k=qp==='all'?Math.floor(Math.random()*S.pos.length):Math.min(+qp,S.pos.length-1);
+  const s=state(sk,k);
   const pool=[];let w=0;
   for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);if(s.cls[l]==='chk')continue;w+=combos(l);pool.push([l,w])}
   const r=Math.random()*w;const hand=pool.find(p=>r<p[1])[0];
   const a=Math.floor(Math.random()*4);let b=a;
   if(hand.length===2||hand[2]==='o'){while(b===a)b=Math.floor(Math.random()*4)}
-  cur={k,hand,s,suits:[a,b],done:false};
+  cur={sk,k,hand,s,suits:[a,b],done:false};
   $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name}`;
   $('qcards').innerHTML=[hand[0],hand[1]].map((c,n)=>{const su=SUITS[cur.suits[n]];return `<div class="card ${su[1]}"><span class="r">${rk(c)}</span><span class="s">${su[0]}</span></div>`}).join('');
-  $('qyes').textContent=D[q.stack].push?'Tapis':'Ouvrir';
+  $('qyes').textContent=S.push?'Tapis':'Ouvrir';
   $('qyes').disabled=$('qno').disabled=false;
   $('qfb').innerHTML='';
   $('qgridwrap').hidden=true;$('qwhy').hidden=true;$('qintro').hidden=false;
@@ -448,13 +451,13 @@ function answer(play){
   if(!cur||cur.done)return;cur.done=true;
   const inR=['in','prem'].includes(cur.s.cls[cur.hand]);
   const good=play===inR;
-  q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[q.stack].pos[cur.k].id} ${D[q.stack].name}`,...q.miss].slice(0,12)}
+  q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[cur.sk].pos[cur.k].id} ${D[cur.sk].name}`,...q.miss].slice(0,12)}
   save();
-  const verb=D[q.stack].push?'tapis':'ouverture';
-  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(D[q.stack].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
-  $('qwhy').innerHTML=explain(q.stack,cur.k,cur.hand,inR,good);$('qwhy').hidden=false;
+  const verb=D[cur.sk].push?'tapis':'ouverture';
+  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${handName(cur.hand)} : ${inR?(D[cur.sk].push?'tapis':'on ouvre'):'on se couche'}.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''} Voir l'explication.`;
+  $('qwhy').innerHTML=explain(cur.sk,cur.k,cur.hand,inR,good);$('qwhy').hidden=false;
   $('qyes').disabled=$('qno').disabled=true;
-  $('qgridlab').innerHTML=`<b>Toutes les mains, ${D[q.stack].pos[cur.k].name.toLowerCase()} à ${D[q.stack].name}</b><br>Couleur = force. Couleur pleine et encadrée = jouée ici, pâle = pas jouée. Ta main est entourée.${tierLegend(D[q.stack].floor)}`;
+  $('qgridlab').innerHTML=`<b>Toutes les mains, ${D[cur.sk].pos[cur.k].name.toLowerCase()} à ${D[cur.sk].name}</b><br>Couleur = force. Couleur pleine et encadrée = jouée ici, pâle = pas jouée. Ta main est entourée.${tierLegend(D[cur.sk].floor)}`;
   $('qgrid').innerHTML=gridHTML(cur.s.cls,cur.hand,true);
   $('qgridwrap').hidden=false;$('qintro').hidden=true;
   stats();
@@ -470,8 +473,8 @@ function stats(){
   $('qmiss').innerHTML=q.miss.length?q.miss.map(m=>`<span>${m}</span>`).join(''):'<span>Aucune pour l\'instant</span>';
 }
 function qctrls(){
-  $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${D[k].name}</button>`).join('');
-  $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'}">Toutes</button>`+D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join('');
+  $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${k==='all'?'Tous les tapis':D[k].name}</button>`).join('');
+  $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'}">Toutes les places</button>`+(q.stack==='all'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
 }
 
 let view='tab';
