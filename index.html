@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranges MTT</title>
+<script>
+var APP_VERSION='1.1.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
+(function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1310);--ink:light-dark(#111614,#e9efeb);--soft:light-dark(#5b6661,#9fb0a7);--line:light-dark(#dfe5e1,#24322b);--off:light-dark(#f1f4f2,#16211c);--felt:light-dark(#0b6b3a,#1f9a5a);--feltdeep:light-dark(#08502b,#0d3d24);--red:light-dark(#d0152f,#ff4d63);--gold:light-dark(#e0a400,#f2c230);--onfelt:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.inner{max-width:1240px;margin:0 auto}
+.top{background:var(--feltdeep);color:var(--onfelt);padding-bottom:0}
+.top .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0 0 18px;max-width:62ch;opacity:.9}
+.tabs{display:flex;gap:4px}
+.tabs button{font-family:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 22px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+h2{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+.main{display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.ctrls{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font-family:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover,.btn:hover{border-color:var(--felt)}
+.seg button[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:var(--onfelt)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;aspect-ratio:1;width:100%;max-width:640px}
+.c{display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--off);color:var(--soft);font-weight:600;font-size:clamp(9px,1.2vw,14px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.c.p{box-shadow:inset 0 0 0 1.5px var(--line)}
+.c.in{background:var(--felt);color:var(--onfelt)}
+.c.new{background:var(--red);color:#fff}
+.c.prem{background:var(--gold);color:#111}
+.c.chk{background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold);color:var(--ink)}
+.c.hit{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.panel{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+.big{font-weight:800;font-size:clamp(44px,5vw,60px);line-height:1;letter-spacing:-.03em;color:var(--felt);white-space:nowrap}
+.sub{color:var(--soft);font-size:15px;margin:4px 0 16px}
+.tok{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.tok span{font-weight:600;font-size:14px;padding:3px 9px;border-radius:999px;background:var(--off)}
+.leg{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none;font-size:15px}
+.leg li{display:flex;gap:10px;align-items:center}
+.sw{width:18px;height:18px;border-radius:4px;flex:none}
+.warn{border-left:3px solid var(--gold);padding:8px 12px;background:var(--off);border-radius:0 8px 8px 0;font-size:15px;margin:0}
+.read{font-size:14px;color:var(--soft);margin-top:12px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.mini{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.mini[aria-pressed=true]{border-color:var(--felt);box-shadow:0 0 0 2px var(--felt)}
+.mini .g{display:grid;grid-template-columns:repeat(13,1fr);gap:1px;aspect-ratio:1;margin-bottom:8px}
+.mini .g i{background:var(--off);border-radius:1px}
+.mini .g i.in{background:var(--felt)}
+.mini .g i.new{background:var(--red)}
+.mini .g i.prem{background:var(--gold)}
+.mini .g i.chk{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+.mini b{display:block;font-size:15px}
+.mini small{color:var(--soft);font-size:13px}
+.cols{display:grid;gap:clamp(20px,3vw,36px)}
+@media(min-width:720px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.alt{background:var(--off)}
+footer{font-size:14px;color:var(--soft)}
+footer a{color:inherit}
+/* entraînement */
+.felt{background:radial-gradient(ellipse at 50% 40%,#13834a,#08502b 75%);color:#fff;border-radius:18px;padding:clamp(20px,3vw,36px);text-align:center}
+.pos{font-size:15px;opacity:.85}
+.posn{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:2px 0 18px}
+.cards{display:flex;justify-content:center;gap:14px;margin-bottom:22px}
+.card{width:clamp(78px,10vw,108px);aspect-ratio:5/7;background:#fff;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.card .r{font-size:clamp(34px,4.4vw,48px)}
+.card .s{font-size:clamp(28px,3.6vw,40px)}
+.card.red{color:#d0152f}.card.blk{color:#111}
+.ans{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ans button{font-family:inherit;font-weight:800;font-size:18px;min-height:56px;min-width:150px;border-radius:12px;border:0;cursor:pointer}
+.ans .yes{background:#fff;color:#08502b}
+.ans .no{background:rgba(0,0,0,.35);color:#fff}
+.ans button:disabled{opacity:.45;cursor:default}
+.keys{font-size:14px;opacity:.8;margin-top:12px}
+.fb{margin-top:18px;min-height:64px;font-size:17px}
+.fb b{font-size:22px;display:block}
+.why{text-align:left;max-width:540px;margin:10px auto 0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px;line-height:1.45}
+.why li{background:rgba(0,0,0,.22);border-radius:8px;padding:8px 12px}
+.why li span{display:block;font-size:13px;opacity:.8;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--off);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.miss span{font-size:14px;padding:3px 9px;border-radius:999px;background:var(--off);white-space:nowrap}
+.next{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.nextb{background:#fff;color:#08502b;border:0;font-weight:800;min-width:200px}
+.bar{width:200px;height:4px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.auto{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;cursor:pointer}
+.auto input{width:18px;height:18px}
+.upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+.upd button{font-family:inherit;font-weight:700;font-size:14px;min-height:36px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.upd button:hover{background:rgba(255,255,255,.12)}
+.upd .v{opacity:.75}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="inner">
+<div class="upd" id="upd" hidden><span class="v" id="updVer"></span><button id="updBtn">Mettre à jour</button><span id="updMsg" role="status"></span></div>
+<h1>Ranges MTT</h1>
+<p>Les mains à jouer avant le flop selon ta position et ton tapis, pour des tournois à 9 joueurs avec antes. À utiliser pour étudier, hors des tables.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-v="tab" aria-selected="true">Tableau</button>
+<button role="tab" data-v="quiz" aria-selected="false">Entraînement</button>
+</div>
+</div></header>
+
+<div id="v-tab">
+<main class="band"><div class="inner main">
+<section>
+<div class="ctrls">
+<div class="seg" id="stacks"></div>
+<div class="seg" id="poss"></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="read">En haut à droite de la diagonale : mains assorties (s). En bas à gauche : dépareillées (o). Sur la diagonale : les paires.</p>
+</section>
+<aside class="panel" id="panel"></aside>
+</div></main>
+
+<section class="band alt"><div class="inner">
+<h2>Toutes les places d'un coup d'œil</h2>
+<div class="minis" id="minis"></div>
+</div></section>
+
+<section class="band"><div class="inner cols">
+<div>
+<h2>Que faire selon ton tapis</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tapis</th><th>Ce que tu fais</th></tr></thead>
+<tbody>
+<tr><td>Plus de 40 bb</td><td>Jeu normal : tu ouvres tes ranges et tu joues après le flop.</td></tr>
+<tr><td>20 à 40 bb</td><td>Plus sélectif sur ce que tu paies, les petites paires deviennent difficiles en début de table.</td></tr>
+<tr><td>10 à 20 bb</td><td>Tapis ou coucher. Relancer puis se coucher coûte trop cher.</td></tr>
+<tr><td>Moins de 10 bb</td><td>Mode survie : tu pousses dès que tu as une main correcte.</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>Le raccourci à retenir</h2>
+<p style="margin-top:0">La plus petite carte assortie que tu ouvres baisse d'un cran à chaque place vers le bouton (repère donné à 40 bb) :</p>
+<div class="scroll"><table>
+<thead><tr><th>Place</th><th>Assortie la plus faible</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>UTG</td><td>un 9</td><td>T9s, J9s</td></tr>
+<tr><td>LJ</td><td>un 8</td><td>T8s, J8s</td></tr>
+<tr><td>HJ</td><td>un 7</td><td>T7s, J7s</td></tr>
+<tr><td>CO</td><td>un 6</td><td>T6s, 86s</td></tr>
+<tr><td>BTN</td><td>un 5</td><td>85s, 95s</td></tr>
+</tbody></table></div>
+<p class="read">Petite blinde : toujours relancer ou se coucher, jamais limper.</p>
+</div>
+</div></section>
+</div>
+
+<div id="v-quiz" hidden>
+<main class="band"><div class="inner main">
+<section>
+<div class="ctrls">
+<div class="seg" id="qstacks"></div>
+<div class="seg" id="qposs"></div>
+</div>
+<div class="felt">
+<div class="pos">Tout le monde s'est couché avant toi. Tu es</div>
+<div class="posn" id="qpos"></div>
+<div class="cards" id="qcards"></div>
+<div class="ans">
+<button class="yes" id="qyes"></button>
+<button class="no" id="qno">Se coucher</button>
+</div>
+<div class="fb" id="qfb"></div>
+<div class="next" id="qnextwrap" hidden><button class="btn nextb" id="qnext">Main suivante</button><div class="bar"><i id="qbar"></i></div></div>
+<label class="auto"><input type="checkbox" id="qauto"> Main suivante automatique</label>
+<div class="keys" id="qkeys">Touche O pour jouer, C pour se coucher, Entrée pour la main suivante</div>
+</div>
+</section>
+<aside class="panel">
+<div class="stats">
+<div class="stat"><b id="sOk">0</b><span>justes</span></div>
+<div class="stat"><b id="sTot">0</b><span>mains</span></div>
+<div class="stat"><b id="sPct">0 %</b><span>réussite</span></div>
+<div class="stat"><b id="sStreak">0</b><span>série</span></div>
+</div>
+<div id="qgridwrap" hidden>
+<div style="font-size:14px;color:var(--soft);margin-bottom:6px" id="qgridlab"></div>
+<div class="grid" id="qgrid" style="max-width:420px"></div>
+</div>
+<div id="qintro">
+<h2>Comment ça marche</h2>
+<p style="margin-top:0">Une main et une position tombent au hasard, avec la fréquence réelle des mains. Tu décides de jouer ou de te coucher, puis la grille de la position s'affiche avec ta main entourée.</p>
+<p class="read">L'entraînement couvre 40 et 20 bb, où la source donne des limites claires. À 100 bb, elle ne liste que les mains à toujours ouvrir, ce qui ne suffit pas pour noter une réponse « se coucher ». Les paires et as encadrés en or à 40 bb ne sont pas proposés.</p>
+</div>
+<h2 style="margin-top:18px;font-size:18px">Mains ratées récemment</h2>
+<div class="miss" id="qmiss"><span>Aucune pour l'instant</span></div>
+<p><button class="btn" id="qreset">Remettre le score à zéro</button></p>
+</aside>
+</div></main>
+</div>
+
+<footer class="band"><div class="inner">
+Source : Preflop Wizard, « MTT Preflop Strategy », mis à jour en septembre 2026 (preflopwizard.app/blog/mtt-preflop-strategy). Valeurs approximatives, à vérifier avec l'appli ou un second tableau. Les pourcentages « dans ce tableau » sont calculés sur les 1 326 combinaisons de départ.
+</div></footer>
+
+<script>
+{
+const R='AKQJT98765432';
+const ix=c=>R.indexOf(c);
+const lab=(i,j)=>i===j?R[i]+R[i]:i<j?R[i]+R[j]+'s':R[j]+R[i]+'o';
+const combos=l=>l.length===2?6:l[2]==='s'?4:12;
+function expand(t){
+  t=t.trim();const o=[];let m;
+  if(t==='broadways'){for(let i=0;i<5;i++)for(let j=0;j<5;j++)o.push(lab(i,j));return o}
+  if(m=t.match(/^([AKQJT2-9])\1(\+)?$/)){if(m[2])for(let i=ix(m[1]);i>=0;i--)o.push(R[i]+R[i]);else o.push(m[1]+m[1]);return o}
+  if(m=t.match(/^([AKQJT2-9])([AKQJT2-9])([so])-\1([AKQJT2-9])\3$/)){const a=ix(m[2]),b=ix(m[4]);for(let k=Math.min(a,b);k<=Math.max(a,b);k++)o.push(m[1]+R[k]+m[3]);return o}
+  if(m=t.match(/^([AKQJT2-9])([AKQJT2-9])([so])(\+)?$/)){const h=ix(m[1]),k=ix(m[2]);if(m[4])for(let i=k;i>h;i--)o.push(m[1]+R[i]+m[3]);else o.push(t);return o}
+  return o;
+}
+const D={
+  '100':{name:'100 bb',title:'Ouverture à 100 bb',cumul:true,pos:[
+    {id:'UTG',name:'Début de table',src:13,r:'TT+, AJs+, AQo+, KQs'},
+    {id:'HJ',name:'Hijack',src:17,r:'99+, ATs+, AQo+, KQs, KJs'},
+    {id:'CO',name:'Cutoff',src:24,r:'77+, ATs+, A5s-A2s, KQo, QJs'},
+    {id:'BTN',name:'Bouton',src:42,r:'22+, A2s+, K8s+, Q9s+, broadways'}]},
+  '40':{name:'40 bb',title:'Ouverture à 40 bb',floor:true,pos:[
+    {id:'UTG',name:'Début de table',src:17,s:'9',o:'J',r:'Assorties : petite carte 9 ou plus (T9s, J9s, Q9s), Dépareillées : petite carte valet ou plus (KJo, QJo)'},
+    {id:'UTG+1',name:'Début de table +1',src:19,s:'9',o:'J',r:'Assorties : petite carte 9 ou plus (T9s, J9s), Dépareillées : petite carte valet ou plus (KJo, QJo)'},
+    {id:'LJ',name:'Lojack',src:23,s:'8',o:'T',r:'Assorties : petite carte 8 ou plus (T8s, J8s, Q8s), Dépareillées : petite carte 10 ou plus (KTo, QTo, JTo)'},
+    {id:'HJ',name:'Hijack',src:28,s:'7',o:'T',r:'Assorties : petite carte 7 ou plus (T7s, J7s, Q7s), Dépareillées : petite carte 10 ou plus (KTo, QTo, JTo)'},
+    {id:'CO',name:'Cutoff',src:36,s:'6',o:'9',r:'Assorties : petite carte 6 ou plus (T6s, J6s, 86s), Dépareillées : petite carte 9 ou plus (K9o, Q9o, J9o, T9o)'},
+    {id:'BTN',name:'Bouton',src:51,s:'5',o:'8',r:'Assorties : petite carte 5 ou plus (85s, 95s, T5s, J5s), Dépareillées : petite carte 8 ou plus (Q8o, J8o, T8o, 98o)'},
+    {id:'SB',name:'Petite blinde',src:35,s:'7',o:'T',x:['J9o'],r:'Relance ou couche, Assorties : petite carte 7 ou plus (T7s, J7s, Q7s), Dépareillées : KTo+, QTo+, J9o+'}]},
+  '20':{name:'20 bb',title:'Tapis ou coucher à 20 bb',pos:[
+    {id:'UTG',name:'Début de table',src:12,r:'66+, ATs+, AJo+, KQs'},
+    {id:'LJ',name:'Lojack',src:16,r:'55+, A9s+, ATo+, KJs+, KQo'},
+    {id:'HJ',name:'Hijack',src:22,r:'44+, A5s+, A8o+, KTs+, KJo+'},
+    {id:'CO',name:'Cutoff',src:32,r:'22+, A2s+, A7o+, KTs+, KTo+, QJs+, Q9o+'},
+    {id:'BTN',name:'Bouton',src:50,r:'22+, A2s+, A3o+, K2s+, K7o+, Q8s+, Q9o+, J9s+'},
+    {id:'SB',name:'Petite blinde',src:40,r:'22+, A2s+, A5o+, K5s+, K9o+, Q9s+, QTo+'}]}
+};
+const PREM=new Set(['AA','KK','QQ','AKs']);
+const ORDER=['100','40','20'];
+const setOf=p=>new Set(p.r.split(',').flatMap(expand));
+function state(sk,k){
+  const S=D[sk],P=S.pos[k],cls={};
+  let own,prev=new Set();
+  if(S.floor){own=new Set(P.x||[]);for(let i=0;i<13;i++)for(let j=0;j<13;j++){if(i!==j&&Math.max(i,j)<=ix(i<j?P.s:P.o))own.add(lab(i,j))}}
+  else{own=setOf(P);if(S.cumul)for(let q=0;q<k;q++)setOf(S.pos[q]).forEach(h=>prev.add(h))}
+  const all=new Set([...prev,...own]);
+  all.forEach(h=>{cls[h]=sk==='20'&&PREM.has(h)?'prem':(S.cumul&&k>0&&!prev.has(h))?'new':'in'});
+  if(S.floor)for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);if(!all.has(l)&&(i===j||i===0||j===0))cls[l]='chk'}
+  let n=0;all.forEach(h=>n+=combos(h));
+  return {cls,pct:Math.round(n/1326*1000)/10,added:S.cumul&&k>0?[...all].filter(h=>!prev.has(h)).length:0};
+}
+const fmt=x=>String(x).replace('.',',');
+const $=id=>document.getElementById(id);
+function gridHTML(cls,hit){let g='';for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);g+=`<div class="c${i===j?' p':''} ${cls[l]||''}${l===hit?' hit':''}">${l}</div>`}return g}
+
+/* tableau */
+let st='100',pi=0;
+function render(){
+  const S=D[st];if(pi>=S.pos.length)pi=0;
+  const P=S.pos[pi],s=state(st,pi);
+  $('stacks').innerHTML=ORDER.map(k=>`<button data-s="${k}" aria-pressed="${k===st}">${D[k].name}</button>`).join('');
+  $('poss').innerHTML=S.pos.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===pi}">${p.id}</button>`).join('');
+  $('grid').innerHTML=gridHTML(s.cls);
+  const grey='<li><span class="sw" style="background:var(--off);box-shadow:inset 0 0 0 1px var(--line)"></span>';
+  const leg=st==='40'
+    ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance), d'après la règle de la carte la plus faible</li><li><span class="sw" style="box-shadow:inset 0 0 0 2px var(--gold)"></span>Paires et as que la règle ne couvre pas : souvent jouables, à vérifier dans l'appli</li>${grey}Se coucher</li>`
+    :st==='100'
+    ?`<li><span class="sw" style="background:var(--felt)"></span>Ouvrir (relance), déjà ouvert depuis une place plus tôt</li>${pi>0?'<li><span class="sw" style="background:var(--red)"></span>Mains ajoutées à cette place</li>':''}${grey}Se coucher ou non listé par la source</li>`
+    :`<li><span class="sw" style="background:var(--felt)"></span>Tapis (all-in) en premier</li><li><span class="sw" style="background:var(--gold)"></span>AA, KK, QQ, AKs : tu peux aussi relancer petit et payer le tapis</li>${grey}Se coucher</li>`;
+  const warn=st==='40'
+    ?`<p class="warn">La source donne seulement la limite basse des mains assorties et dépareillées, et précise que tout ce qui est au-dessus s'ouvre aussi. Elle ne détaille pas les paires ni les petits as : ce tableau montre ${fmt(s.pct)} % contre environ ${P.src} % annoncés, l'écart vient surtout des cases encadrées en or. En début de table, les petites paires (22 à 55) se jouent plutôt tapis ou coucher à ce tapis.</p>`
+    :st==='100'
+    ?`<p class="warn">La source annonce environ ${P.src} % mais ne liste que le noyau des mains : ce tableau en montre ${fmt(s.pct)} %. Ce qui est en vert, tu l'ouvres toujours. Pour les cases grises proches de la limite, vérifie avec l'appli. Petite blinde à 100 bb : environ 35 %, relance ou couche, sans liste dans la source.</p>`
+    :`<p class="warn">À 20 bb, si une main est assez bonne pour ouvrir, pousse-la à tapis. Près de la bulle, resserre un peu ces ranges.</p>`;
+  $('panel').innerHTML=`
+    <h2>${S.title} · ${P.name} (${P.id})</h2>
+    <div class="big">${fmt(s.pct)} %</div>
+    <p class="sub">des mains dans ce tableau, la source indique environ ${P.src} %${s.added?` · ${s.added} mains ajoutées ici`:''}</p>
+    <ul class="leg">${leg}</ul>
+    <div style="font-size:14px;color:var(--soft)">Ce que dit la source pour cette place</div>
+    <div class="tok">${P.r.replace('broadways','toutes les grosses cartes').split(',').map(t=>`<span>${t.trim()}</span>`).join('')}</div>
+    ${warn}`;
+  $('minis').innerHTML=S.pos.map((p,k)=>{const m=state(st,k);let c='';for(let i=0;i<13;i++)for(let j=0;j<13;j++)c+=`<i class="${m.cls[lab(i,j)]||''}"></i>`;return `<button class="mini" data-p="${k}" aria-pressed="${k===pi}"><div class="g">${c}</div><b>${p.id} · ${p.name}</b><small>${fmt(m.pct)} % ici · ~${p.src} % source</small></button>`}).join('');
+}
+
+/* entraînement */
+const SUITS=[['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
+const QS=['40','20'];
+let q={stack:'40',pos:'all',ok:0,tot:0,streak:0,miss:[],auto:true},cur=null,timer=null;
+try{const sv=JSON.parse(localStorage.getItem('rangesmtt')||'null');if(sv)Object.assign(q,sv)}catch(e){}
+if(!QS.includes(q.stack))q.stack='40';
+const save=()=>{try{localStorage.setItem('rangesmtt',JSON.stringify(q))}catch(e){}};
+const rk=c=>c==='T'?'10':c;
+function deal(){
+  clearTimeout(timer);$('qnextwrap').hidden=true;$('qbar').style.transition='none';$('qbar').style.width='0';
+  const S=D[q.stack];
+  const k=q.pos==='all'?Math.floor(Math.random()*S.pos.length):Math.min(+q.pos,S.pos.length-1);
+  const s=state(q.stack,k);
+  const pool=[];let w=0;
+  for(let i=0;i<13;i++)for(let j=0;j<13;j++){const l=lab(i,j);if(s.cls[l]==='chk')continue;w+=combos(l);pool.push([l,w])}
+  const r=Math.random()*w;const hand=pool.find(p=>r<p[1])[0];
+  const a=Math.floor(Math.random()*4);let b=a;
+  if(hand.length===2||hand[2]==='o'){while(b===a)b=Math.floor(Math.random()*4)}
+  cur={k,hand,s,suits:[a,b],done:false};
+  $('qpos').textContent=`${S.pos[k].name} (${S.pos[k].id}) · ${S.name}`;
+  $('qcards').innerHTML=[hand[0],hand[1]].map((c,n)=>{const su=SUITS[cur.suits[n]];return `<div class="card ${su[1]}"><span class="r">${rk(c)}</span><span class="s">${su[0]}</span></div>`}).join('');
+  $('qyes').textContent=q.stack==='20'?'Tapis':'Ouvrir';
+  $('qyes').disabled=$('qno').disabled=false;
+  $('qfb').innerHTML='';
+  $('qgridwrap').hidden=true;$('qintro').hidden=false;
+}
+const NM={A:'as',K:'roi',Q:'dame',J:'valet',T:'10'};
+const nm=c=>NM[c]||c;
+const BEHIND={'UTG':8,'UTG+1':7,'LJ':6,'HJ':5,'CO':4,'BTN':2,'SB':1};
+function explain(sk,k,hand,inR){
+  const S=D[sk],P=S.pos[k],out=[];
+  const pair=hand.length===2,suited=hand[2]==='s',hi=hand[0],lo=hand[1],gap=ix(lo)-ix(hi);
+  const type=pair?'paire':suited?'assortie':'dépareillée';
+  if(S.floor){
+    const f=suited?P.s:P.o;
+    out.push(['La règle à cette place',`${S.name} depuis ${P.id} : les mains ${type}s s'ouvrent à partir d'une petite carte ${nm(f)}. Ici ta petite carte est ${nm(lo)}, ${inR?'donc tu ouvres.':'trop basse, donc tu te couches.'}`]);
+  }else{
+    const toks=P.r.split(',').map(t=>t.trim());
+    const hit=toks.find(t=>expand(t).includes(hand));
+    const same=toks.filter(t=>pair?/^(.)\1/.test(t):t[0]===hi&&t[2]===hand[2]);
+    let txt;
+    if(hit)txt=`ta main fait partie de « ${hit} », donc tu pousses à tapis.`;
+    else if(same.length)txt=`pour ce type de main, la limite ici est « ${same.join(', ')} ». ${hand} est en dessous, donc tu te couches.`;
+    else txt=`aucune main ${pair?'de ce type':hi+'x '+type} n'est poussée depuis cette place, donc tu te couches.`;
+    out.push([`La règle à cette place`,`${S.name} depuis ${P.id} : ${txt}`]);
+  }
+  const n=BEHIND[P.id]??4;
+  out.push(['La position',`Il reste ${n} joueur${n>1?'s':''} à parler derrière toi. ${n>=6?'Plus il y en a, plus il y a de chances que l\'un d\'eux ait mieux, donc on joue serré.':n<=2?'Avec si peu d\'adversaires derrière, tu peux voler les blindes avec beaucoup de mains.':'Ta range s\'élargit à mesure que tu te rapproches du bouton.'}`]);
+  let q;
+  if(pair)q='Une paire part légèrement devant contre deux cartes plus hautes, et nettement devant contre les plus basses.';
+  else if(hi==='A')q='Un as part devant contre les mains à roi et à dame, et il rend moins probables les gros as chez l\'adversaire.';
+  else if(!suited&&ix(hi)<=3&&ix(lo)>=5)q='Une grosse carte avec une petite à côté est souvent dominée : si on te paie, c\'est souvent avec la même grosse carte et une meilleure seconde carte.';
+  else if(!suited&&gap>1)q='Dépareillée et pas connectée : pas de couleur possible, peu de suites, elle touche rarement un bon flop.';
+  else if(!suited)q='Dépareillée : sans couleur possible, elle a besoin de cartes hautes pour être jouée.';
+  else q='Assortie : la couleur possible lui donne un petit bonus, c\'est pour ça que son seuil est plus bas que celui des dépareillées.';
+  out.push(['La main',q]);
+  const first=S.pos.find((p,j)=>['in','prem'].includes(state(sk,j).cls[hand]));
+  out.push(['Où elle se joue',first?`À ${S.name}, elle se joue à partir de : ${first.name} (${first.id}).`:`À ${S.name}, elle ne se joue depuis aucune place. C'est le cas de beaucoup de petites mains dépareillées : même au bouton, elles perdent plus qu'elles ne rapportent.`]);
+  return '<ul class="why">'+out.map(([t,x])=>`<li><span>${t}</span>${x}</li>`).join('')+'</ul>';
+}
+function answer(play){
+  if(!cur||cur.done)return;cur.done=true;
+  const inR=['in','prem'].includes(cur.s.cls[cur.hand]);
+  const good=play===inR;
+  q.tot++;if(good){q.ok++;q.streak++}else{q.streak=0;q.miss=[`${cur.hand} ${D[q.stack].pos[cur.k].id} ${D[q.stack].name}`,...q.miss].slice(0,12)}
+  save();
+  const verb=q.stack==='20'?'tapis':'ouverture';
+  $('qfb').innerHTML=`<b>${good?'Juste':'Raté'}</b>${cur.hand} est ${inR?'dans':'hors de'} la range (${verb}) depuis cette place.${cur.s.cls[cur.hand]==='prem'?' Tu peux aussi relancer petit et payer le tapis.':''}${explain(q.stack,cur.k,cur.hand,inR)}`;
+  $('qyes').disabled=$('qno').disabled=true;
+  $('qgridlab').textContent=`${D[q.stack].pos[cur.k].name} · ${D[q.stack].name} : ta main est entourée`;
+  $('qgrid').innerHTML=gridHTML(cur.s.cls,cur.hand);
+  $('qgridwrap').hidden=false;$('qintro').hidden=true;
+  stats();
+  $('qnextwrap').hidden=false;$('qnext').focus();
+  if(q.auto){const ms=good?3000:9000;const b=$('qbar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width='100%';timer=setTimeout(deal,ms)}
+  $('qbar').parentNode.hidden=!q.auto;
+}
+function stats(){
+  $('sOk').textContent=q.ok;$('sTot').textContent=q.tot;
+  $('sPct').textContent=q.tot?Math.round(q.ok/q.tot*100)+' %':'0 %';
+  $('sStreak').textContent=q.streak;
+  $('qmiss').innerHTML=q.miss.length?q.miss.map(m=>`<span>${m}</span>`).join(''):'<span>Aucune pour l\'instant</span>';
+}
+function qctrls(){
+  $('qstacks').innerHTML=QS.map(k=>`<button data-qs="${k}" aria-pressed="${k===q.stack}">${D[k].name}</button>`).join('');
+  $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'}">Toutes</button>`+D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join('');
+}
+
+let view='tab';
+function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v)show(b.dataset.v);
+  else if(b.dataset.s){st=b.dataset.s;pi=0;render()}
+  else if(b.dataset.p!==undefined){pi=+b.dataset.p;render()}
+  else if(b.dataset.qs){q.stack=b.dataset.qs;q.pos='all';save();qctrls();deal()}
+  else if(b.dataset.qp!==undefined){q.pos=b.dataset.qp;save();qctrls();deal()}
+  else if(b.id==='qyes')answer(true);
+  else if(b.id==='qno')answer(false);
+  else if(b.id==='qnext')deal();
+  else if(b.id==='qreset'){q.ok=0;q.tot=0;q.streak=0;q.miss=[];save();stats()}
+});
+document.addEventListener('keydown',e=>{
+  if(view!=='quiz'||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='o'||k==='t')answer(true);
+  else if(k==='c')answer(false);
+  else if((k==='enter'||k===' ')&&cur&&cur.done){e.preventDefault();deal()}
+});
+$('qauto').checked=q.auto!==false;
+$('qauto').addEventListener('change',e=>{q.auto=e.target.checked;save();if(!q.auto)clearTimeout(timer)});
+render();
+}
+{
+const upd=document.getElementById('upd'),msg=document.getElementById('updMsg');
+const isApp=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
+async function getRemote(path){
+  try{const r=await fetch(`https://api.github.com/repos/${RM_REPO}/contents/${path}?ref=main`,{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'});if(r.ok)return await r.text()}catch(e){}
+  const r=await fetch(`https://raw.githubusercontent.com/${RM_REPO}/main/${path}?t=${Date.now()}`,{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);return r.text();
+}
+async function checkUpdate(manual){
+  if(manual)msg.textContent='Recherche en cours…';
+  try{
+    const remote=JSON.parse(await getRemote('version.json'));
+    if(!rmNewer(remote.version,APP_VERSION)){msg.textContent=manual?'Tu as déjà la dernière version.':'';return}
+    msg.textContent=`Installation de la version ${remote.version}…`;
+    const h=await getRemote('index.html');
+    if(!h.includes('APP_VERSION'))throw new Error('fichier invalide');
+    try{localStorage.setItem('rm_html',h);localStorage.setItem('rm_ver',remote.version)}catch(e){}
+    document.open();document.write(h);document.close();
+  }catch(e){msg.textContent=manual?'Impossible de vérifier : pas de connexion ?':''}
+}
+if(isApp&&!window.__rmSwap){
+  upd.hidden=false;
+  document.getElementById('updVer').textContent='Version '+APP_VERSION;
+  document.getElementById('updBtn').addEventListener('click',()=>checkUpdate(true));
+  setTimeout(()=>checkUpdate(false),800);
+}
+}
+</script>
+</body>
+</html>
