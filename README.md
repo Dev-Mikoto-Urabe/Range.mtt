@@ -6,6 +6,8 @@ Logiciel d'étude des ranges préflop pour les tournois de poker (MTT) : une gri
 
 Le programme Windows est dans le dossier [`telecharger`](telecharger/). Double-clic pour le lancer, rien à installer. Windows peut afficher un avertissement : « Informations complémentaires », puis « Exécuter quand même ».
 
+**Si la fenêtre ne s'ouvre pas** : le programme .exe utilise le composant Microsoft Edge WebView2, qui doit être présent sur le PC (sinon un message d'erreur s'affiche). Dans ce cas, ou si un antivirus bloque le .exe, ouvre à la place le fichier `Ranges MTT.html` du même dossier : double-clic, il s'ouvre dans ton navigateur et fonctionne pareil (hors ligne, avec le bouton « Mettre à jour »). Pour télécharger un fichier depuis GitHub, ouvre-le puis clique sur le bouton de téléchargement (« Download raw file »), pas un clic droit sur la page. Le .exe écrit un fichier `neutralinojs.log` à côté de lui : s'il y a un problème, ce fichier dit pourquoi.
+
 ## Mises à jour
 
 Le programme vérifie au démarrage s'il existe une nouvelle version dans ce dépôt (`version.json`), et le bouton « Mettre à jour » fait la même vérification à la demande. Sans connexion, il garde la dernière version installée.
