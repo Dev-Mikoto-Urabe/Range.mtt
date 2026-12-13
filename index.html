@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranges MTT</title>
 <script>
-var APP_VERSION='2.4.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
+var APP_VERSION='2.5.0',RM_REPO='Dev-Mikoto-Urabe/Range.mtt';
 function rmNewer(a,b){var x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 (function(){try{var v=localStorage.getItem('rm_ver'),h=localStorage.getItem('rm_html');if(v&&h&&rmNewer(v,APP_VERSION)){window.__rmSwap=h;document.documentElement.style.visibility='hidden';document.addEventListener('DOMContentLoaded',function(){var x=window.__rmSwap;window.__rmSwap=null;document.open();document.write(x);document.close()})}}catch(e){}})();
 </script>
@@ -284,13 +284,16 @@ details.more p{margin:8px 0}
 <h1>Ranges MTT</h1>
 <p>Les mains à jouer avant le flop selon ta position et ton tapis, pour des tournois à 9 ou 6 joueurs avec antes. À utiliser pour étudier, hors des tables.</p>
 <div class="tabs" role="tablist">
-<button role="tab" data-v="tab" aria-selected="true">Tableau</button>
-<button role="tab" data-v="quiz" aria-selected="false">Entraînement</button>
+<button role="tab" data-v="th" aria-selected="true">Théorie</button>
+<button role="tab" data-v="range" aria-selected="false">Range</button>
 <button role="tab" data-v="odds" aria-selected="false">Cotes et equity</button>
+<button role="tab" data-v="ex" aria-selected="false">Exercices et études de cas</button>
 <button role="tab" data-v="src" aria-selected="false">Sources</button>
 </div>
 </div></header>
 
+<div id="v-range" hidden>
+<div class="band"><div class="inner"><div class="seg" id="rsub" style="margin:18px 0 0"><button data-rs="tab" aria-pressed="true">Tableau des ranges</button><button data-rs="quiz" aria-pressed="false">Entraînement</button></div></div></div>
 <div id="v-tab">
 <main class="band"><div class="inner main">
 <section>
@@ -392,17 +395,21 @@ details.more p{margin:8px 0}
 </div></main>
 </div>
 
-<div id="v-odds" hidden>
+</div>
+<div id="v-th">
 <main class="band"><div class="inner">
-<div class="seg" id="osub" style="margin-bottom:18px"><button data-os="th" aria-pressed="true">La théorie</button><button data-os="calc" aria-pressed="false">Calculateur</button><button data-os="ex" aria-pressed="false">Exercices et études de cas</button></div>
-
 <section id="o-th">
 <div class="seg chnav" id="chnav"></div>
 <article class="th" id="chbody"></article>
 <div class="chfoot"><button class="btn" id="chprev">Chapitre précédent</button><span id="chpos" class="read" style="margin:0"></span><button class="btn" id="chnext">Chapitre suivant</button></div>
 </section>
 
-<section id="o-calc" hidden>
+
+</div></main>
+</div>
+<div id="v-odds" hidden>
+<main class="band"><div class="inner">
+<section id="o-calc">
 <div class="main">
 <div class="panel">
 <h2>Calculateur de cotes</h2>
@@ -419,7 +426,15 @@ details.more p{margin:8px 0}
 </div>
 </section>
 
-<section id="o-ex" hidden>
+
+</div></main>
+</div>
+<div id="v-ex" hidden>
+<div class="band"><div class="inner"><div class="seg" id="xsub" style="margin:18px 0 0"><button data-xs="ranges" aria-pressed="true">Ranges préflop</button><button data-xs="odds" aria-pressed="false">Cotes et equity</button><button data-xs="cases" aria-pressed="false">Études de cas</button></div></div></div>
+<div id="x-ranges"></div>
+<div id="x-odds" hidden>
+<main class="band"><div class="inner">
+<section id="o-ex">
 <div class="seg" id="otypes" style="margin-bottom:14px"></div>
 <div id="oq-mode">
 <div class="main">
@@ -481,23 +496,25 @@ details.more p{margin:8px 0}
 </section>
 
 
+
 </div></main>
+</div>
 </div>
 <div id="v-src" hidden>
 <main class="band"><div class="inner src">
 <h2>Les sources, comparées : ranges à 6 joueurs</h2>
-<p class="read" style="margin-top:0">J'ai relevé tout ce que j'ai trouvé en ligne sur les ranges d'ouverture à 6 joueurs en tournoi : sites de ranges, guides, forums français et anglais. Chaque ligne est un pourcentage de mains ouvertes (sur les 1 326 combinaisons de départ). Choisis ton tapis.</p>
-<div class="seg" id="srcsk" style="margin:14px 0"></div>
+<p class="read" style="margin-top:0">Tout ce que j'ai trouvé en ligne sur les ranges d'ouverture à 6 joueurs en tournoi : sites de ranges, guides, forums français et anglais. Les pourcentages sont des parts des 1 326 combinaisons de départ.</p>
+<div class="seg" id="ssub" style="margin:14px 0 18px"><button data-ss="sum" aria-pressed="true">En bref</button><button data-ss="cmp" aria-pressed="false">Chiffres par tapis</button><button data-ss="lst" aria-pressed="false">Listes de mains</button><button data-ss="for" aria-pressed="false">Forums et guides</button></div>
+<section id="s-sum"><div id="srcsum" class="th"></div><p class="read">Limites : aucune source gratuite ne publie de solveur 6-max en tournoi pour chaque tapis ; les solveurs de tournoi (GTO Wizard, HRC) sont payants. Plusieurs pages ne montrent leurs ranges que sous forme d'images illisibles : je n'ai relevé que les chiffres écrits. Les chiffres des tables à 8 joueurs sont donnés pour les places qui ont le même nombre de joueurs derrière elles qu'à 6.</p></section>
+<section id="s-cmp" hidden><p class="read" style="margin-top:0">Choisis ton tapis : une ligne par source, avec la ligne de ce logiciel en jaune.</p><div class="seg" id="srcsk" style="margin:14px 0"></div>
 <div class="scroll"><table id="srctbl"></table></div>
-<div id="srcnote" class="tip"></div>
-<h3>Limites de mains à 100 bb, place par place</h3>
+<div id="srcnote" class="tip"></div></section>
+<section id="s-lst" hidden><h3 style="margin-top:0">Limites de mains à 100 bb, place par place</h3>
 <p class="read" style="margin-top:0">Les ranges, mot pour mot, telles que les sources les écrivent. « + » signifie cette main et toutes les plus fortes du même groupe.</p>
-<div class="scroll"><table id="srchands"></table></div>
-<h3>Forums et guides : ce qui s'y dit</h3>
-<div id="srcforum" class="sfor"></div>
-<h3>Ce qu'il faut en retenir</h3>
-<div id="srcsum" class="th"></div>
-<p class="read">Limites : aucune source gratuite ne publie de solveur 6-max en tournoi pour chaque tapis ; les solveurs de tournoi (GTO Wizard, HRC) sont payants. Plusieurs pages ne montrent leurs ranges que sous forme d'images illisibles : je n'ai relevé que les chiffres écrits. Les chiffres des tables à 8 joueurs sont donnés pour les places qui ont le même nombre de joueurs derrière elles qu'à 6.</p>
+<div class="scroll"><table id="srchands"></table></div></section>
+<section id="s-for" hidden><h3 style="margin-top:0">Forums et guides : ce qui s'y dit</h3>
+<div id="srcforum" class="sfor"></div></section>
+
 </div></main>
 </div>
 <footer class="band"><div class="inner">
@@ -819,9 +836,9 @@ function qctrls(){
   $('qposs').innerHTML=`<button data-qp="all" aria-pressed="${q.pos==='all'||q.stack==='all'||q.tmode==='mix'}">Toutes les places</button>`+(q.stack==='all'||q.tmode==='mix'?'':D[q.stack].pos.map((p,k)=>`<button data-qp="${k}" aria-pressed="${String(k)===String(q.pos)}">${p.id}</button>`).join(''));
 }
 
-let view='tab';
+let view='th';
 /* sources 6 joueurs */
-let srcSk='40';
+let srcSk='40',srcSub='sum';
 const SRC={
  '100':[
   ['RangerPro · tournoi 6 joueurs, ante de BB, ranges faites à la main (pas un solveur)',[24.9,29.7,36.7,57.2,'78,3 % *']],
@@ -865,10 +882,11 @@ const SFOR=[
  ['2+2 · fil sur les tapis de 15 bb et moins','À 12-15 bb : mini-relancer toutes ses ouvertures si tu es meilleur que les blindes, tout pousser si tu es moins bon. Range de tapis proposée : paires, as, KQo, JT et T9 assortis. Chiffres cités par l\'auteur pour le bouton : 43 % (avec ICM) ou 36 % (pour gagner) ; je n\'ai pas pu les vérifier.'],
  ['Preflop Wizard · page tournoi','« Dans un tournoi à 6 joueurs, la première place ouvre 22 à 26 % » (cinq joueurs derrière). C\'est le seul chiffre 6 joueurs de la page ; les autres sont donnés pour 9 joueurs.'],
  ['BBZ Poker · tournoi à 40 bb (places à 9)','UTG 17 %, UTG+1 19,4 %, LJ 23 %, HJ 28 %, CO 36 %, BTN 51 %. Limites : au hijack, assorties jusqu\'à 97s et T7s ; au cutoff jusqu\'à J6s, T6s, 96s, 86s, dépareillées jusqu\'à T9o, J9o, Q9o, K9o ; au bouton assorties jusqu\'à 75s, 85s, 95s, dépareillées jusqu\'à 98o, T8o, J8o, Q8o.']];
-const SRCSUM=`<ul class="li"><li><b>À 40-50 bb, les sources de tournoi se recoupent</b> (23-26 % en tête de table à 6 joueurs). À 6 joueurs, le tableau de ce logiciel est maintenant calé sur ces chiffres (ligne en jaune ci-dessus).</li><li><b>À 100 bb, c'est le point faible :</b> les solveurs cash (16-18 %) sont bien plus serrés que la source pratique de tournoi (25 %). À 6 joueurs, le logiciel vise 20 % en début de table : entre les deux, à cause de l'ante (+2 à 4 points).</li><li><b>À 20 bb, le tableau montre seulement le tapis.</b> Les ouvertures complètes (mini-relance et tapis) sont plus larges : 22-24 % en tête de table, 42-45 % au bouton.</li><li><b>À 10 bb,</b> la comparaison directe tient : 20-23 % en tête de table, 37-52 % au bouton selon le modèle.</li><li><b>Aucune source n'est un solveur de tournoi 6 joueurs par tapis.</b> Les ranges de RangerPro sont faites à la main ; Preflop Wizard et BeyondGTO donnent des pourcentages sans toutes les mains. Les guides de forum sont des repères, pas des preuves.</li></ul>`;
+const SRCSUM=`<ul class="li"><li><b>À 40-50 bb, les sources de tournoi se recoupent</b> (23-26 % en tête de table à 6 joueurs). À 6 joueurs, le tableau de ce logiciel est maintenant calé sur ces chiffres (ligne jaune de la page « Chiffres par tapis »).</li><li><b>À 100 bb, c'est le point faible :</b> les solveurs cash (16-18 %) sont bien plus serrés que la source pratique de tournoi (25 %). À 6 joueurs, le logiciel vise 20 % en début de table : entre les deux, à cause de l'ante (+2 à 4 points).</li><li><b>À 20 bb, le tableau montre seulement le tapis.</b> Les ouvertures complètes (mini-relance et tapis) sont plus larges : 22-24 % en tête de table, 42-45 % au bouton.</li><li><b>À 10 bb,</b> la comparaison directe tient : 20-23 % en tête de table, 37-52 % au bouton selon le modèle.</li><li><b>Aucune source n'est un solveur de tournoi 6 joueurs par tapis.</b> Les ranges de RangerPro sont faites à la main ; Preflop Wizard et BeyondGTO donnent des pourcentages sans toutes les mains. Les guides de forum sont des repères, pas des preuves.</li></ul>`;
 const cellTxt=v=>Array.isArray(v)?fmt(v[0])+' à '+fmt(v[1])+' %':typeof v==='number'?fmt(v)+' %':v;
 function appSix(sk){const old=TS;useTable('6');try{return D[sk].pos.map((p,k)=>state(sk,k).pct)}finally{useTable(old)}}
 function renderSrc(){
+  ['sum','cmp','lst','for'].forEach(x=>{$('s-'+x).hidden=x!==srcSub});document.querySelectorAll('[data-ss]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ss===srcSub));
   $('srcsk').innerHTML=['100','50','40','20','10'].map(k=>`<button data-sk="${k}" aria-pressed="${k===srcSk}">${k} bb</button>`).join('');
   const rows=SRC[srcSk],app=appSix(srcSk),P=['UTG','HJ','CO','BTN','SB'];
   let lo=[],hi=[];for(let c=0;c<5;c++){const v=[];rows.forEach(r=>{const x=r[1][c];if(Array.isArray(x))v.push(x[0],x[1]);else if(typeof x==='number')v.push(x)});lo[c]=v.length?Math.min(...v):null;hi[c]=v.length?Math.max(...v):null}
@@ -884,10 +902,16 @@ function renderSrc(){
   $('srchands').innerHTML=`<thead><tr><th>Place</th><th>Solveur cash (Pokerskill)</th><th>RangerPro (à la main, tournoi)</th><th>Ce logiciel (solveur, avant élargissement)</th></tr></thead><tbody>`+SRCH.map(r=>{const id=r[3]==='__app_LJ'?'LJ':'HJ';const R_=RC[id];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>Toujours :</b> ${R_.a}<br><b>Parfois :</b> ${R_.h}</td></tr>`}).join('')+'</tbody>';
   $('srcforum').innerHTML=SFOR.map(f=>`<div class="sf"><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
   $('srcsum').innerHTML=SRCSUM}
-function show(v){view=v;$('v-tab').hidden=v!=='tab';$('v-quiz').hidden=v!=='quiz';$('v-odds').hidden=v!=='odds';$('v-src').hidden=v!=='src';if(v==='src')renderSrc();if(v==='odds')window.oddsInit&&window.oddsInit();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='quiz'&&!cur){qctrls();deal();stats()}}
+let rsub='tab';
+function quizTo(where){const q=$('v-quiz');if(where==='ex'){$('x-ranges').appendChild(q);q.hidden=false;view='quiz';if(!cur){qctrls();deal();stats()}}else{$('v-range').appendChild(q)}}
+window.quizTo=quizTo;
+function rshow(s){rsub=s;view=s;if(s==='quiz')quizTo('range');$('v-tab').hidden=s!=='tab';$('v-quiz').hidden=s!=='quiz';document.querySelectorAll('[data-rs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rs===s));if(s==='quiz'&&!cur){qctrls();deal();stats()}}
+function show(v){view=v==='range'?rsub:v;['th','range','odds','ex','src'].forEach(x=>$('v-'+x).hidden=x!==v);if(v==='range')rshow(rsub);if(v==='src')renderSrc();if(v==='th'||v==='odds'||v==='ex')window.oddsInit&&window.oddsInit(v);if(v==='ex'&&window.exSub==='ranges')view='quiz';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)show(b.dataset.v);
+  else if(b.dataset.rs)rshow(b.dataset.rs);
+  else if(b.dataset.ss){srcSub=b.dataset.ss;renderSrc()}
   else if(b.dataset.sk){srcSk=b.dataset.sk;renderSrc()}
   else if(b.dataset.ts){const key=D[st].pos[pi].key||D[st].pos[pi].id;useTable(b.dataset.ts);q.tmode=b.dataset.ts;save();const i=D[st].pos.findIndex(p=>(p.key||p.id)===key);pi=i<0?0:i;cur=null;render()}
   else if(b.dataset.qt){q.tmode=b.dataset.qt;if(q.tmode!=='mix')useTable(q.tmode);q.pos='all';save();qctrls();deal()}
@@ -1305,7 +1329,7 @@ return `
 <p class="read">Tu es en grosse blinde (1 bb déjà posée), pot de départ 2,5 bb, un seul tapis à payer.</p>
 <p>Ton equity dépend de <b>la range qui pousse</b>. Même main, deux adversaires, à 20 bb (il te faut ${P1(19/41.5*100)}) :</p>
 <div class="calc">A9o contre le bouton (${P0(r[20].BTN.pct)} des mains) : <b>${P1(r[20].BTN.eq[g('A9o')])}</b> → ${r[20].BTN.eq[g('A9o')]>=19/41.5*100?'payer':'se coucher'}.<br>A9o contre le hijack (${P0(r[20].HJ.pct)}) : <b>${P1(r[20].HJ.eq[g('A9o')])}</b> → ${r[20].HJ.eq[g('A9o')]>=19/41.5*100?'payer':'se coucher'}.</div>
-${T('Lien avec tes ranges','Les tableaux de tapis de l\'onglet Tableau sont les mains que les autres poussent. Plus la place est tardive, plus leur range est large, et plus tu peux payer avec des mains moyennes.')}
+${T('Lien avec tes ranges','Les tableaux de tapis de l\'onglet Range (Tableau des ranges) sont les mains que les autres poussent. Plus la place est tardive, plus leur range est large, et plus tu peux payer avec des mains moyennes.')}
 </div>
 </div>
 ${EXs('S\'entraîner : valeur d\'un tapis','push')} ${EXs('S\'entraîner : défendre face à un tapis','bbcall')}`}},
@@ -1760,7 +1784,7 @@ try{const v=JSON.parse(localStorage.getItem('rm_odds')||'null');if(v)Object.assi
 os.by=os.by||{};os.cases=os.cases||{};
 const save=()=>{try{localStorage.setItem('rm_odds',JSON.stringify(os))}catch(e){}};
 /* sous-onglets */
-function subShow(k){if(k==='cs'){os.type='cases';k='ex'}['th','calc','ex'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex')render();if(k==='calc')calc()}
+function subShow(k){return;if(k==='cs'){os.type='cases';k='ex'}['th','calc','ex'].forEach(x=>{$('o-'+x).hidden=x!==k});document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===k));os.sub=k;save();if(k==='ex')render();if(k==='calc')calc()}
 /* théorie */
 function showChap(i){i=Math.max(0,Math.min(CH.length-1,i));os.ch=i;save();$('chnav').innerHTML=CH.map((c,k)=>`<button data-ch="${k}" aria-pressed="${k===i}">${c.t}</button>`).join('');
   $('chbody').innerHTML=CH[i].h();$('chprev').disabled=i===0;$('chnext').disabled=i===CH.length-1;$('chpos').textContent=`${i+1} / ${CH.length}`}
@@ -1779,7 +1803,7 @@ function calc(){
 function render(){
   if(os.type==='cs')os.type='cases';
   clearTimeout(otimer);clearTimeout(oauto);
-  $('otypes').innerHTML=TYPES.map(([k,l])=>`<button data-ot="${k}" aria-pressed="${os.type===k}">${l}</button>`).join('');
+  $('otypes').hidden=os.type==='cases';$('otypes').innerHTML=TYPES.filter(t=>t[0]!=='cases').map(([k,l])=>`<button data-ot="${k}" aria-pressed="${os.type===k}">${l}</button>`).join('');
   const isCs=os.type==='cases';$('oq-mode').hidden=isCs;$('cs-mode').hidden=!isCs;
   if(isCs){if(!cs||$('csrun').hidden)csList();stats();return}
   clearTimeout(otimer);clearTimeout(oauto);
@@ -1831,7 +1855,7 @@ function csAnswer(a){if(!cs||cs.done)return;cs.done=true;const s=cs.b.steps[cs.i
     $('csend').innerHTML=`<h3>Bilan : ${cs.ok} / ${n}</h3><p>${cs.b.lesson}</p><p><button class="btn" id="csback">Retour aux études de cas</button> <button class="btn" id="csagain">Refaire cette étude</button></p>`;$('csend').hidden=false}}
 /* événements */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.os)subShow(b.dataset.os);
+  if(b.dataset.xs)exShow(b.dataset.xs);else if(b.dataset.os)subShow(b.dataset.os);
   else if(b.dataset.ch!==undefined)showChap(+b.dataset.ch);
   else if(b.id==='chprev')showChap(os.ch-1);
   else if(b.id==='chnext')showChap(os.ch+1);
@@ -1848,8 +1872,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='csback')csList();
   else if(b.id==='csagain')csOpen(cs.def.id)});
 ['cPot','cBet','cOuts','cBehind'].forEach(id=>$(id).addEventListener('input',calc));$('cStreet').addEventListener('change',calc);
-document.addEventListener('keydown',e=>{if($('v-odds').hidden)return;if(/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){const sel=!$('o-ex').hidden&&$('oq-mode').hidden===false?'#oans .oopt':!$('cs-mode').hidden&&!$('csrun').hidden?'#csans .oopt':null;if(sel){const bs=document.querySelectorAll(sel),b=bs[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}if(e.key==='Enter'){if(!$('o-ex').hidden&&cur&&cur.done){e.preventDefault();render()}else if(!$('cs-mode').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
-window.oddsInit=()=>{if(!started){started=true;showChap(os.ch||0);subShow(os.sub||'th')}};
+document.addEventListener('keydown',e=>{if($('v-ex').hidden||window.exSub==='ranges')return;if(/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||''))){const sel=$('oq-mode').hidden===false?'#oans .oopt':!$('cs-mode').hidden&&!$('csrun').hidden?'#csans .oopt':null;if(sel){const bs=document.querySelectorAll(sel),b=bs[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}return}if(e.key==='Enter'){if(cur&&cur.done){e.preventDefault();render()}else if(!$('cs-mode').hidden&&cs&&cs.done&&!$('csnext').hidden){e.preventDefault();cs.i++;csStep()}}});
+window.exSub='ranges';
+function exShow(x){window.exSub=x;document.querySelectorAll('[data-xs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xs===x));
+  $('x-ranges').hidden=x!=='ranges';$('x-odds').hidden=x==='ranges';
+  if(x==='ranges'){window.quizTo('ex')}
+  else{window.quizTo('range');$('v-quiz').hidden=true;if(x==='cases')os.type='cases';else if(os.type==='cases')os.type='all';save();render()}}
+window.oddsInit=v=>{if(!started){started=true;showChap(os.ch||0)}if(v==='odds')calc();if(v==='ex')exShow(window.exSub)};
+if(!$('v-th').hidden)window.oddsInit('th');
 window.__odds={MAKERS,CASES,CH,genOutsScenario,outsOf,icm,get os(){return os}};
 }
 
