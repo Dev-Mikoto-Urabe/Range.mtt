@@ -1,6 +1,6 @@
 # Ranges MTT
 
-Logiciel d'étude des ranges préflop pour les tournois de poker (MTT) : une grille de mains par position et par tapis, pour des tables à 9 ou à 6 joueurs. Cinq onglets : **Théorie** (15 chapitres en 6 parties), **Range** (tableau des ranges + entraînement préflop, avec mode chrono 10 / 6 / 4 / 2 s), **Exercices et études de cas** (exercices de calcul avec de vraies cartes et chrono, 41 études de cas rangées par thème et par niveau, dont 6 aléatoires), **Cotes et equity** (calculateur, fiches de référence, equity des 169 mains à 2, 6 et 9 joueurs) et **Sources** (en bref, chiffres par tapis, listes de mains, forums) qui compare les ranges 6 joueurs publiées en ligne (sites, guides, forums).
+Logiciel d'étude des ranges préflop pour les tournois de poker (MTT) : une grille de mains par position et par tapis, pour des tables à 9 ou à 6 joueurs. Cinq onglets : **Théorie** (16 chapitres en 6 parties), **Range** (tableau des ranges ; **Face à une relance** : 192 situations de défense de la grosse blinde, 3-bet, payer, face à un 3-bet ou un 4-bet, squeeze, relance et paiement de tapis à 20 et 10 bb, avec leur entraînement ; entraînement préflop, avec mode chrono 10 / 6 / 4 / 2 s), **Exercices et études de cas** (exercices de calcul avec de vraies cartes et chrono, 41 études de cas rangées par thème et par niveau, dont 6 aléatoires), **Cotes et equity** (calculateur, fiches de référence, equity des 169 mains à 2, 6 et 9 joueurs) et **Sources** (en bref, chiffres par tapis, listes de mains, forums) qui compare les ranges 6 joueurs publiées en ligne (sites, guides, forums).
 
 ## Télécharger
 
@@ -24,3 +24,8 @@ Le programme vérifie au démarrage s'il existe une nouvelle version dans ce dé
 - Cotes implicites, SPR, ICM (Malmuth-Harville) : formules standard, calculées dans le programme.
 
 À utiliser pour étudier, hors des tables.
+
+
+## Ranges face à une relance (v2.7)
+
+À 100 et 40 bb, les ranges sont construites à partir des fréquences publiées (artgto, VIP-Grinders, Preflop Wizard) : l'ordre des mains pour atteindre ces fréquences est un choix, ce n'est pas une sortie de solveur. À 20 bb (relance tapis et paiement d'un tapis) et à 10 bb (payer un tapis), elles sont calculées (`calculs/relances/`, équilibre simplifié contre une seule range adverse, sans ICM). Les payes de la grosse blinde à 20 bb sont une estimation.
